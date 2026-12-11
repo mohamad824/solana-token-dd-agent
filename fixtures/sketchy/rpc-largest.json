@@ -1,1 +1,47 @@
- {"jsonrpc":"2.0","error":{"code": 429,"message":"Too many requests for a specific RPC call"}, "id": 1 } 
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": {
+      "apiVersion": "derived-via-getProgramAccounts",
+      "slot": 0
+    },
+    "value": [
+      {
+        "address": "ChsFd8SVnnRV5UxRne3GUoek6sMWKtKCwbWnzXUTYya2",
+        "amount": "1077393800977261",
+        "decimals": 6,
+        "uiAmount": 1077393800.977261,
+        "uiAmountString": "1077393800.977261"
+      },
+      {
+        "address": "Hd7BhMQWVCdbQEkamgVc918TJoxWikHhNgeZ9rEUxiB6",
+        "amount": "922606199022739",
+        "decimals": 6,
+        "uiAmount": 922606199.022739,
+        "uiAmountString": "922606199.022739"
+      },
+      {
+        "address": "5ydRU4APx18CXZrGEpzta6iDwhrr6YHEFjFpZY2w8CCg",
+        "amount": "0",
+        "decimals": 6,
+        "uiAmount": 0,
+        "uiAmountString": "0"
+      },
+      {
+        "address": "9ezVBontuckjc3faZeXW4FcLWKcgmVrb7gABtaNQiw4q",
+        "amount": "0",
+        "decimals": 6,
+        "uiAmount": 0,
+        "uiAmountString": "0"
+      },
+      {
+        "address": "HsuBrbBXFnE8v8g59dpnBM5qVUQKc6Wykc3mqDqpBjfK",
+        "amount": "0",
+        "decimals": 6,
+        "uiAmount": 0,
+        "uiAmountString": "0"
+      }
+    ]
+  },
+  "id": 1
+}
