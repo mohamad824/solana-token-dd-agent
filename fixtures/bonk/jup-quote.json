@@ -2,36 +2,50 @@
   "status": 200,
   "body": {
     "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
-    "inAmount": "18295382000",
+    "inAmount": "537213517407",
     "outputMint": "So11111111111111111111111111111111111111112",
-    "outAmount": "5944503",
-    "otherAmountThreshold": "5766168",
+    "outAmount": "175005543",
+    "otherAmountThreshold": "169755377",
     "swapMode": "ExactIn",
     "slippageBps": 300,
     "platformFee": null,
-    "priceImpactPct": "0",
+    "priceImpactPct": "0.0010365360180056718770477938",
     "routePlan": [
       {
         "swapInfo": {
-          "ammKey": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
-          "label": "Whirlpool",
+          "ammKey": "5ZWCKP2E8LqTUmo98xhq1YELjcqvxpNsv4xfzVbKGswc",
+          "label": "Scorch",
           "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "inAmount": "537213517407",
+          "outAmount": "10012800",
+          "updateContextSlot": "480208861"
+        },
+        "percent": 100,
+        "bps": null
+      },
+      {
+        "swapInfo": {
+          "ammKey": "HTvjzsfX3yU6BUodCjZ5vZkUrAxMDTrBs3CJaq43ashR",
+          "label": "Meteora DLMM",
+          "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
           "outputMint": "So11111111111111111111111111111111111111112",
-          "inAmount": "18295382000",
-          "outAmount": "5944503",
-          "updateContextSlot": "480173557"
+          "inAmount": "10012800",
+          "outAmount": "175005543",
+          "updateContextSlot": "480208861"
         },
         "percent": 100,
         "bps": null
       }
     ],
-    "contextSlot": 480173625,
-    "timeTaken": 0.001669986,
-    "swapUsdValue": "0.3395886954232686074283",
+    "contextSlot": 480208861,
+    "timeTaken": 0.00312404,
+    "swapUsdValue": "10.0087562880924906470451",
     "mostReliableAmmsQuoteReport": {
       "info": {
-        "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "5914213",
-        "8B8KYcFPMjZyDtJ1BENsqhW3fEmMrB4ekoEQJiM6z3SC": "TesseraV has been paused..."
+        "8B8KYcFPMjZyDtJ1BENsqhW3fEmMrB4ekoEQJiM6z3SC": "TesseraV has been paused...",
+        "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "174785572",
+        "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU": "10011446"
       }
     },
     "longtailMarketQuoteReport": null,

@@ -1,9 +1,9 @@
 {
-  "swapTransaction": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQAGCf+q31g1Z4Ugc4EIiJhmtYzsik8U/XhgTFhLsnrWUnDEZ0p6yjNGhVrGB/bppYCyeglpA7nhby5MiSwnM5uYDbPYOfA/WB/xVoSuZAEz/eb/d0ZYtqcN8k2O/gvemwpVrAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwZGb+UhFzL/7K26csOb57yM5bvF9xJrLEObOkAAAAAEedVb8jHAbu50xW7OaBUH/bGy3qP0jlECsc2iVrwTjwbd9uHXZaGT2cvhRs7reawctIXtX1s3kTqM9YV+/wCpjJclj04kifG7PRApFI4NgwtaE5na/xCEBI572Nvp+Fm0P/on9df2SnTAmx8pWHneSwmrNt/J3VFLMhqns4zl6Ivr1DKxdmYC51elPvdnPDam2azWMoMfQCyBjeeZ7Y5bBAQABQLb3QAABwYAAgAPAwYBAQUVBgABAgUPBQgFEAYACgINAQwOCwkRJOUXy5d6460qAQAAABEAZAAB+bQbAAAAAABwzhMAAAAAACwBAAYDAgAAAQkBe/nmUsX7wTvMMjMzwP8ij9nk8dPjChojfHE41YvBKpkGtrS1uL+8Awe5uw==",
-  "lastValidBlockHeight": 458182795,
+  "swapTransaction": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQAGCUMYQMvdpzraNoP6x7yX19cvnVfaONxl+pHX7XJ/qFQrODxV/da0ZVg2iJelgwDn8j33kSXgo42PVbXltHxBkTas3LYFDMykSiZtohn9h4LDYD5hikjOea5GiljkYxgl1gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwZGb+UhFzL/7K26csOb57yM5bvF9xJrLEObOkAAAAAEedVb8jHAbu50xW7OaBUH/bGy3qP0jlECsc2iVrwTjwbd9uHXZaGT2cvhRs7reawctIXtX1s3kTqM9YV+/wCpjJclj04kifG7PRApFI4NgwtaE5na/xCEBI572Nvp+Fm0P/on9df2SnTAmx8pWHneSwmrNt/J3VFLMhqns4zl6BZAlfhUP3ezfjzoR1bfkncDYPIfVJS8XLmUPWAP4M8jBAQABQLAXBUABwYAAQAPAwYBAQUVBgACAQUPBQgFEAYACgENAgwOCwkRJOUXy5d6460qAQAAABEAZAABF5yUDgAAAADS2msKAAAAACwBAAYDAQAAAQkBe/nmUsX7wTvMMjMzwP8ij9nk8dPjChojfHE41YvBKpkGtrS1uL+8Awe5uw==",
+  "lastValidBlockHeight": 458211357,
   "prioritizationFeeLamports": 0,
-  "computeUnitLimit": 56795,
-  "loadedAccountsDataSize": 13632515,
+  "computeUnitLimit": 1400000,
+  "loadedAccountsDataSize": 13632286,
   "loadedAccountsDataSizeLimit": null,
   "transactionVersion": 0,
   "prioritizationType": {
@@ -12,10 +12,13 @@
       "estimatedMicroLamports": 0
     }
   },
-  "simulationSlot": 480175069,
+  "simulationSlot": 480203639,
   "dynamicSlippageReport": null,
-  "simulationError": null,
+  "simulationError": {
+    "errorCode": "TRANSACTION_ERROR",
+    "error": "Error processing Instruction 2: custom program error: 0x1789"
+  },
   "addressesByLookupTableAddress": null,
-  "timeTaken": 0.015754158,
-  "createAtaTimeTaken": 0.007751686
+  "timeTaken": 0.196731691,
+  "createAtaTimeTaken": 0.076492282
 }

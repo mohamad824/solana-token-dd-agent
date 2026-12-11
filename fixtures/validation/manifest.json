@@ -1,1 +1,146 @@
-{"note":"Labeled backtest set for the risk scorer. Established = large, long-lived Solana tokens with deep liquidity. Rug/dead = tokens with documented scam/collapse histories or objectively dead markets (near-zero liquidity, >95% below peak) at recording time. Scores are computed offline from the recorded fixtures in each directory; regenerate with scripts/capture-fixtures.mjs.","recordedAt":"2026-12-11","tokens":[{"address":"DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263","dir":"../bonk","justification":"BONK — flagship Solana memecoin since Dec 2022, $100M+ market cap, deep multi-DEX liquidity.","label":"established","slug":"bonk"},{"address":"EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm","dir":"wif","justification":"dogwifhat (WIF) — top Solana memecoin since 2023, listed on major CEXs, deep liquidity.","label":"established","slug":"wif"},{"address":"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN","dir":"jup","justification":"Jupiter (JUP) — governance token of Solana's main DEX aggregator, launched Jan 2024.","label":"established","slug":"jup"},{"address":"HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3","dir":"pyth","justification":"Pyth Network (PYTH) — major oracle network token, multi-year operating history.","label":"established","slug":"pyth"},{"address":"4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R","dir":"ray","justification":"Raydium (RAY) — token of Solana's longest-running AMM (2021), deep liquidity.","label":"established","slug":"ray"},{"address":"Bo9jh3wsmcC2AjakLWzNmKJ3SgtZmXEcSaW7L2FAvUsU","dir":"libra","justification":"LIBRA — the Feb 2025 Milei-endorsed token; insiders extracted ~$100M within hours and the price collapsed >94%. Pool created 2025-02-14; residual liquidity ~$2.7k at recording.","label":"rug/dead","slug":"libra"},{"address":"HAWKThXRcNL9ZGZKqgUXLm4W8tnRZ7U6MVdEepSutj34","dir":"hawk","justification":"HAWK (Hawk Tuah) — Dec 2024 celebrity token; crashed >95% from its peak within hours amid insider-dump allegations and lawsuits. Pool created 2024-12-04.","label":"rug/dead","slug":"hawk"},{"address":"FYaQHavjXDbbLrHG4pzbbAr3ddvJUMx8ATszmuyMpump","dir":"enron","justification":"ENRON — Jan 2025 fake 'Enron relaunch' impersonation token (pump.fun); the real Enron brand owner disavowed it. Residual liquidity ~$2.6k at recording.","label":"rug/dead","slug":"enron"},{"address":"9trZZHiV2sxAoSqMQbCTmVpznXX4HH2MS2LzMTAcczn1","dir":"enronai","justification":"enronAI — dead impersonation-themed token; total pool reserve $0.39 at recording (objectively dead market).","label":"rug/dead","slug":"enronai"},{"address":"EruZxq4mKNF1xTyHEjN5qEBifDuSDrUjp6bGB6skpump","dir":"../sketchy","justification":"Solana Queen (SOLQUEEN) — pump.fun token created minutes before first capture on 2026-12-11; by re-capture its liquidity had collapsed to dust levels (dead launch).","label":"rug/dead","slug":"solqueen"}]}
+{
+  "note": "Labeled backtest set for the risk scorer (20 tokens). Established = large, long-lived Solana tokens with deep liquidity and sustained trading. Rug/dead = tokens with documented scam/collapse histories or objectively dead markets (near-zero volume and/or >95% below peak) at recording time. Scores are computed offline from the recorded fixtures in each directory; regenerate with scripts/capture-fixtures.mjs. Outcome columns (30d peak-to-now drawdown, current liquidity) are computed by scripts/validate.mjs from the same fixtures.",
+  "recordedAt": "2026-12-11",
+  "tokens": [
+    {
+      "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "dir": "../bonk",
+      "justification": "BONK \u2014 flagship Solana memecoin since Dec 2022, $100M+ market cap, deep multi-DEX liquidity.",
+      "label": "established",
+      "slug": "bonk"
+    },
+    {
+      "address": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+      "dir": "wif",
+      "justification": "dogwifhat (WIF) \u2014 top Solana memecoin since 2023, listed on major CEXs, deep liquidity.",
+      "label": "established",
+      "slug": "wif"
+    },
+    {
+      "address": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "dir": "jup",
+      "justification": "Jupiter (JUP) \u2014 governance token of Solana's main DEX aggregator, launched Jan 2024.",
+      "label": "established",
+      "slug": "jup"
+    },
+    {
+      "address": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+      "dir": "pyth",
+      "justification": "Pyth Network (PYTH) \u2014 major oracle network token, multi-year operating history.",
+      "label": "established",
+      "slug": "pyth"
+    },
+    {
+      "address": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+      "dir": "ray",
+      "justification": "Raydium (RAY) \u2014 token of Solana's longest-running AMM (2021), deep liquidity.",
+      "label": "established",
+      "slug": "ray"
+    },
+    {
+      "address": "Bo9jh3wsmcC2AjakLWzNmKJ3SgtZmXEcSaW7L2FAvUsU",
+      "dir": "libra",
+      "justification": "LIBRA \u2014 the Feb 2025 Milei-endorsed token; insiders extracted ~$100M within hours and the price collapsed >94%. Pool created 2025-02-14; residual liquidity ~$2.7k at recording.",
+      "label": "rug/dead",
+      "slug": "libra"
+    },
+    {
+      "address": "HAWKThXRcNL9ZGZKqgUXLm4W8tnRZ7U6MVdEepSutj34",
+      "dir": "hawk",
+      "justification": "HAWK (Hawk Tuah) \u2014 Dec 2024 celebrity token; crashed >95% from its peak within hours amid insider-dump allegations and lawsuits. Pool created 2024-12-04.",
+      "label": "rug/dead",
+      "slug": "hawk"
+    },
+    {
+      "address": "FYaQHavjXDbbLrHG4pzbbAr3ddvJUMx8ATszmuyMpump",
+      "dir": "enron",
+      "justification": "ENRON \u2014 Jan 2025 fake 'Enron relaunch' impersonation token (pump.fun); the real Enron brand owner disavowed it. Residual liquidity ~$2.6k at recording.",
+      "label": "rug/dead",
+      "slug": "enron"
+    },
+    {
+      "address": "9trZZHiV2sxAoSqMQbCTmVpznXX4HH2MS2LzMTAcczn1",
+      "dir": "enronai",
+      "justification": "enronAI \u2014 dead impersonation-themed token; total pool reserve $0.39 at recording (objectively dead market).",
+      "label": "rug/dead",
+      "slug": "enronai"
+    },
+    {
+      "address": "EruZxq4mKNF1xTyHEjN5qEBifDuSDrUjp6bGB6skpump",
+      "dir": "../sketchy",
+      "justification": "Solana Queen (SOLQUEEN) \u2014 pump.fun token created minutes before first capture on 2026-12-11; by re-capture its liquidity had collapsed to dust levels (dead launch).",
+      "label": "rug/dead",
+      "slug": "solqueen"
+    },
+    {
+      "address": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+      "dir": "popcat",
+      "justification": "POPCAT \u2014 Solana memecoin since Dec 2023 (top pool created 2023-12-12), $4.1M reserve and $228k 24h volume at recording; sustained multi-year trading.",
+      "label": "established",
+      "slug": "popcat"
+    },
+    {
+      "address": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
+      "dir": "mew",
+      "justification": "cat in a dogs world (MEW) \u2014 major Solana memecoin since Mar 2024, $2.9M reserve and $111k 24h volume at recording, CEX-listed.",
+      "label": "established",
+      "slug": "mew"
+    },
+    {
+      "address": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+      "dir": "jto",
+      "justification": "Jito (JTO) \u2014 governance token of Solana's largest liquid-staking/MEV infrastructure (Jito Labs), launched Dec 2023; $602k reserve, $227k 24h volume at recording.",
+      "label": "established",
+      "slug": "jto"
+    },
+    {
+      "address": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
+      "dir": "orca",
+      "justification": "Orca (ORCA) \u2014 token of Orca, a Solana DEX operating since 2021; $1.24M reserve, $292k 24h volume at recording.",
+      "label": "established",
+      "slug": "orca"
+    },
+    {
+      "address": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
+      "dir": "kmno",
+      "justification": "Kamino (KMNO) \u2014 token of Kamino Finance, a major Solana lending/liquidity protocol operating since 2022, token launched Apr 2024.",
+      "label": "established",
+      "slug": "kmno"
+    },
+    {
+      "address": "FUAfBo2jgks6gB4Z4LfZkqSZgzNucisEHqnNebaRxM1P",
+      "dir": "melania",
+      "justification": "MELANIA \u2014 Jan 2025 Melania Trump token; peaked ~$13, insiders sold into the launch, price collapsed >99% to ~$0.04. At recording: $4.98M headline reserve but only $1,714 24h volume \u2014 a dead market whose reserve is mostly unsold supply.",
+      "label": "rug/dead",
+      "slug": "melania"
+    },
+    {
+      "address": "3S8qX1MsMqRbiwKg2cQyx7nis1oHMgaCuc9c4VfvVdPN",
+      "dir": "mother",
+      "justification": "MOTHER \u2014 Iggy Azalea's May 2024 celebrity token; collapsed >98% from its peak amid team/insider disputes. At recording: $465k reserve, $1,004 24h volume.",
+      "label": "rug/dead",
+      "slug": "mother"
+    },
+    {
+      "address": "4Cnk9EPnW5ixfLZatCPJjDB1PUtcRpVVgTQukm9epump",
+      "dir": "daddy",
+      "justification": "DADDY \u2014 Andrew Tate's Jun 2024 pump.fun token; insiders dumped, price fell >98% from its ~$0.28 peak to ~$0.0043 at recording.",
+      "label": "rug/dead",
+      "slug": "daddy"
+    },
+    {
+      "address": "HeLp6NuQkmYB4pYWo2zYs22mESHXPQYzXbB8n4V98jwC",
+      "dir": "ai16z",
+      "justification": "ai16z \u2014 AI-agent token that peaked ~$2.40 in Jan 2025, then collapsed >99.9% to $0.00022 at recording; the project rebranded/migrated (elizaOS) and the original token was abandoned. $1.09M headline reserve but $2,316 24h volume.",
+      "label": "rug/dead",
+      "slug": "ai16z"
+    },
+    {
+      "address": "ECY31gWwxy4s2VnMkYhmqDkrV75KrwR2yTtsnrnSpump",
+      "dir": "barron",
+      "justification": "BARRON (Official Barron Meme) \u2014 Jan 2025 Trump-family impersonation token (no affiliation); collapsed >99% from peak. At recording: $122k reserve, $50 24h volume \u2014 objectively dead.",
+      "label": "rug/dead",
+      "slug": "barron"
+    }
+  ]
+}

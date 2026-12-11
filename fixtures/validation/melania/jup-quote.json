@@ -1,0 +1,72 @@
+{
+  "status": 200,
+  "body": {
+    "inputMint": "FUAfBo2jgks6gB4Z4LfZkqSZgzNucisEHqnNebaRxM1P",
+    "inAmount": "221968573",
+    "outputMint": "So11111111111111111111111111111111111111112",
+    "outAmount": "169182556",
+    "otherAmountThreshold": "164107080",
+    "swapMode": "ExactIn",
+    "slippageBps": 300,
+    "platformFee": null,
+    "priceImpactPct": "0.015447801403495609693920669",
+    "routePlan": [
+      {
+        "swapInfo": {
+          "ammKey": "9DiruRpjnAnzhn6ts5HGLouHtJrT1JGsPbXNYCrFz2ad",
+          "label": "Meteora DLMM",
+          "inputMint": "FUAfBo2jgks6gB4Z4LfZkqSZgzNucisEHqnNebaRxM1P",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "inAmount": "221968573",
+          "outAmount": "9684594",
+          "updateContextSlot": "480202161"
+        },
+        "percent": 100,
+        "bps": null
+      },
+      {
+        "swapInfo": {
+          "ammKey": "AfaA4CE8C2DWSHANCqvU9RWrxRiXCV7KKVSw4cHi68Wn",
+          "label": "BisonFi",
+          "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "outputMint": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
+          "inAmount": "9684594",
+          "outAmount": "669003",
+          "updateContextSlot": "480207523"
+        },
+        "percent": 100,
+        "bps": null
+      },
+      {
+        "swapInfo": {
+          "ammKey": "3nLR2KnqC4ZHmPbjJgZCmfKazPjyxZEeqQv77sctcs4P",
+          "label": "PancakeSwap",
+          "inputMint": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
+          "outputMint": "So11111111111111111111111111111111111111112",
+          "inAmount": "669003",
+          "outAmount": "169182556",
+          "updateContextSlot": "480207521"
+        },
+        "percent": 100,
+        "bps": null
+      }
+    ],
+    "contextSlot": 480207523,
+    "timeTaken": 0.001734992,
+    "swapUsdValue": "9.6824253286916158833512",
+    "mostReliableAmmsQuoteReport": {
+      "info": {
+        "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "169156816",
+        "HktfL7iwGKT5QHjywQkcDnZXScoh811k7akrMZJkCcEF": "167876294",
+        "9DiruRpjnAnzhn6ts5HGLouHtJrT1JGsPbXNYCrFz2ad": "9684594",
+        "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU": "9689477"
+      }
+    },
+    "longtailMarketQuoteReport": null,
+    "useIncurredSlippageForQuoting": null,
+    "useRewards": null,
+    "loadedLongtailToken": false,
+    "instructionVersion": null,
+    "transactionVersion": 0
+  }
+}

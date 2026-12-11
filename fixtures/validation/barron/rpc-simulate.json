@@ -1,0 +1,153 @@
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": {
+      "apiVersion": "4.5.0-rc.1",
+      "slot": 480208458
+    },
+    "value": {
+      "accounts": null,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6025
+          }
+        ]
+      },
+      "fee": 5000,
+      "innerInstructions": null,
+      "loadedAccountsDataSize": 4417946,
+      "loadedAddresses": {
+        "readonly": [
+          "So11111111111111111111111111111111111111112",
+          "675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8"
+        ],
+        "writable": [
+          "9hWEivKC2d1b8bcqdQKUspywMd7ETJ1JMq8U1y5WRRup",
+          "BJFPiZ79ShxyBX59GHZ7p9R9DfQpKsm4xzu46MNMSHcZ",
+          "FfZAEtXsUq2t5Y2AFJfLXQMtMNcNLdcz6qiuz6SR7Q4B"
+        ]
+      },
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 invoke [1]",
+        "Program log: Instruction: Route",
+        "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 consumed 882 of 1399850 compute units",
+        "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 failed: custom program error: 0x1789"
+      ],
+      "postBalances": [
+        34599439844,
+        4989168,
+        0,
+        1,
+        7039267256,
+        261230698,
+        6711053,
+        822142461881,
+        197124801,
+        2039280,
+        1940114576421,
+        6416493637
+      ],
+      "postTokenBalances": [
+        {
+          "accountIndex": 1,
+          "mint": "So11111111111111111111111111111111111111112",
+          "owner": "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+          "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "uiTokenAmount": {
+            "amount": "4234693",
+            "decimals": 9,
+            "uiAmount": 0.004234693,
+            "uiAmountString": "0.004234693"
+          }
+        },
+        {
+          "accountIndex": 7,
+          "mint": "So11111111111111111111111111111111111111112",
+          "owner": "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+          "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "uiTokenAmount": {
+            "amount": "822141707406",
+            "decimals": 9,
+            "uiAmount": 822.141707406,
+            "uiAmountString": "822.141707406"
+          }
+        },
+        {
+          "accountIndex": 9,
+          "mint": "ECY31gWwxy4s2VnMkYhmqDkrV75KrwR2yTtsnrnSpump",
+          "owner": "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+          "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "uiTokenAmount": {
+            "amount": "492626964732478",
+            "decimals": 6,
+            "uiAmount": 492626964.732478,
+            "uiAmountString": "492626964.732478"
+          }
+        }
+      ],
+      "preBalances": [
+        34599444844,
+        4989168,
+        0,
+        1,
+        7039267256,
+        261230698,
+        6711053,
+        822142461881,
+        197124801,
+        2039280,
+        1940114576421,
+        6416493637
+      ],
+      "preTokenBalances": [
+        {
+          "accountIndex": 1,
+          "mint": "So11111111111111111111111111111111111111112",
+          "owner": "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+          "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "uiTokenAmount": {
+            "amount": "4234693",
+            "decimals": 9,
+            "uiAmount": 0.004234693,
+            "uiAmountString": "0.004234693"
+          }
+        },
+        {
+          "accountIndex": 7,
+          "mint": "So11111111111111111111111111111111111111112",
+          "owner": "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+          "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "uiTokenAmount": {
+            "amount": "822141707406",
+            "decimals": 9,
+            "uiAmount": 822.141707406,
+            "uiAmountString": "822.141707406"
+          }
+        },
+        {
+          "accountIndex": 9,
+          "mint": "ECY31gWwxy4s2VnMkYhmqDkrV75KrwR2yTtsnrnSpump",
+          "owner": "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+          "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "uiTokenAmount": {
+            "amount": "492626964732478",
+            "decimals": 6,
+            "uiAmount": 492626964.732478,
+            "uiAmountString": "492626964.732478"
+          }
+        }
+      ],
+      "replacementBlockhash": {
+        "blockhash": "AvGzxiD7rkxahBbGjQChLL6gDVdFcd5mLRUoX8dAK4hc",
+        "lastValidBlockHeight": 458216208
+      },
+      "returnData": null,
+      "unitsConsumed": 1032
+    }
+  },
+  "id": 1
+}

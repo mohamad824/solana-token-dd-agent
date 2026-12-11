@@ -3,14 +3,21 @@
   "result": {
     "context": {
       "apiVersion": "4.5.0-rc.1",
-      "slot": 480175078
+      "slot": 480203649
     },
     "value": {
       "accounts": null,
-      "err": null,
+      "err": {
+        "InstructionError": [
+          2,
+          {
+            "Custom": 6025
+          }
+        ]
+      },
       "fee": 5000,
       "innerInstructions": null,
-      "loadedAccountsDataSize": 13632515,
+      "loadedAccountsDataSize": 13632286,
       "loadedAddresses": {
         "readonly": [
           "So11111111111111111111111111111111111111112",
@@ -32,46 +39,28 @@
         "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL invoke [1]",
         "Program log: CreateIdempotent",
         "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
-        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 179 of 51294 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 179 of 1394499 compute units",
         "Program return: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA pQAAAAAAAAA=",
         "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
         "Program 11111111111111111111111111111111 invoke [2]",
         "Program 11111111111111111111111111111111 success",
         "Program log: Initialize the associated token account",
         "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
-        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 37 of 46205 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 37 of 1389410 compute units",
         "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
         "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
-        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 229 of 43744 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 229 of 1386949 compute units",
         "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
-        "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL consumed 13413 of 56645 compute units",
+        "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL consumed 13413 of 1399850 compute units",
         "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL success",
         "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 invoke [1]",
         "Program log: Instruction: Route",
-        "Program whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc invoke [2]",
-        "Program log: Instruction: Swap",
-        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
-        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 18621 compute units",
-        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
-        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
-        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 83 of 16528 compute units",
-        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
-        "Program data: 4cpJr5MroJZxtB31QkQGHKsZYUgCtVnhCsazXzdaTZlh0bxLH6HPigBtxsuiAAS1LgEAAAAAAAAAHCSS4uUKtS4BAAAAAAAAAPm0GwAAAAAAcM4TAAAAAAAAAAAAAAAAAAAAAAAAAAAAFgMAAAAAAAB2AAAAAAAAAA==",
-        "Program whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc consumed 25718 of 39534 compute units",
-        "Program whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc success",
-        "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 invoke [2]",
-        "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 consumed 91 of 11939 compute units",
-        "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 success",
-        "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 consumed 32012 of 43232 compute units",
-        "Program return: JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 cM4TAAAAAAA=",
-        "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 success",
-        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [1]",
-        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 118 of 11220 compute units",
-        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success"
+        "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 consumed 937 of 1386437 compute units",
+        "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 failed: custom program error: 0x1789"
       ],
       "postBalances": [
-        28032212450,
-        2039280,
+        1080072,
+        0,
         0,
         1,
         1,
@@ -83,7 +72,7 @@
         5644289,
         70407360,
         2039290,
-        510296467564,
+        510047289458,
         70407360,
         1940114576421,
         103851581,
@@ -91,27 +80,15 @@
       ],
       "postTokenBalances": [
         {
-          "accountIndex": 1,
-          "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
-          "owner": "JD25qVdtd65FoiXNmR89JjmoJdYk9sjYQeSTZAALFiMy",
-          "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
-          "uiTokenAmount": {
-            "amount": "1815801",
-            "decimals": 6,
-            "uiAmount": 1.815801,
-            "uiAmountString": "1.815801"
-          }
-        },
-        {
           "accountIndex": 12,
           "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
           "owner": "8erNF5u3CHrqZJXtkfY8CjSxFYF1yqHmN8uDbAhk6tWM",
           "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
           "uiTokenAmount": {
-            "amount": "408980052149",
+            "amount": "409200572875",
             "decimals": 6,
-            "uiAmount": 408980.052149,
-            "uiAmountString": "408980.052149"
+            "uiAmount": 409200.572875,
+            "uiAmountString": "409200.572875"
           }
         },
         {
@@ -120,16 +97,16 @@
           "owner": "8erNF5u3CHrqZJXtkfY8CjSxFYF1yqHmN8uDbAhk6tWM",
           "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
           "uiTokenAmount": {
-            "amount": "510294419258",
+            "amount": "510045241152",
             "decimals": 9,
-            "uiAmount": 510.294419258,
-            "uiAmountString": "510.294419258"
+            "uiAmount": 510.045241152,
+            "uiAmountString": "510.045241152"
           }
         }
       ],
       "preBalances": [
-        28030919418,
-        2039280,
+        1085072,
+        0,
         0,
         1,
         1,
@@ -141,7 +118,7 @@
         5644289,
         70407360,
         2039290,
-        510297765596,
+        510047289458,
         70407360,
         1940114576421,
         103851581,
@@ -149,27 +126,15 @@
       ],
       "preTokenBalances": [
         {
-          "accountIndex": 1,
-          "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
-          "owner": "JD25qVdtd65FoiXNmR89JjmoJdYk9sjYQeSTZAALFiMy",
-          "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
-          "uiTokenAmount": {
-            "amount": "3631602",
-            "decimals": 6,
-            "uiAmount": 3.631602,
-            "uiAmountString": "3.631602"
-          }
-        },
-        {
           "accountIndex": 12,
           "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
           "owner": "8erNF5u3CHrqZJXtkfY8CjSxFYF1yqHmN8uDbAhk6tWM",
           "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
           "uiTokenAmount": {
-            "amount": "408978236348",
+            "amount": "409200572875",
             "decimals": 6,
-            "uiAmount": 408978.236348,
-            "uiAmountString": "408978.236348"
+            "uiAmount": 409200.572875,
+            "uiAmountString": "409200.572875"
           }
         },
         {
@@ -178,19 +143,19 @@
           "owner": "8erNF5u3CHrqZJXtkfY8CjSxFYF1yqHmN8uDbAhk6tWM",
           "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
           "uiTokenAmount": {
-            "amount": "510295717290",
+            "amount": "510045241152",
             "decimals": 9,
-            "uiAmount": 510.29571729,
-            "uiAmountString": "510.29571729"
+            "uiAmount": 510.045241152,
+            "uiAmountString": "510.045241152"
           }
         }
       ],
       "replacementBlockhash": {
-        "blockhash": "81w5hLFE7me4kuxtH6FhQAag8wjqQX5gjcrqFXtXSQ8T",
-        "lastValidBlockHeight": 458182836
+        "blockhash": "5pP1h2Gas2TBM56vNk41ikZNeuefXFAyVZfumEhUBpAe",
+        "lastValidBlockHeight": 458211399
       },
       "returnData": null,
-      "unitsConsumed": 45693
+      "unitsConsumed": 14500
     }
   },
   "id": 1

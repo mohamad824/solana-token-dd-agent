@@ -2,36 +2,50 @@
   "status": 200,
   "body": {
     "inputMint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
-    "inAmount": "5495",
+    "inAmount": "8728128",
     "outputMint": "So11111111111111111111111111111111111111112",
-    "outAmount": "110503",
-    "otherAmountThreshold": "107188",
+    "outAmount": "174740000",
+    "otherAmountThreshold": "169497800",
     "swapMode": "ExactIn",
     "slippageBps": 300,
     "platformFee": null,
-    "priceImpactPct": "0.0013960650091476256610247106",
+    "priceImpactPct": "0.0017645713785316331464105977",
     "routePlan": [
       {
         "swapInfo": {
-          "ammKey": "2AXXcN6oN9bBT5owwmTH53C7QHUXvhLeu718Kqt8rvY2",
+          "ammKey": "61R1ndXxvsWXXkWSyNkCxnzwd3zUNB8Q2ibmkiLPC8ht",
           "label": "Raydium CLMM",
           "inputMint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "inAmount": "8728128",
+          "outAmount": "9990027",
+          "updateContextSlot": "480203609"
+        },
+        "percent": 100,
+        "bps": null
+      },
+      {
+        "swapInfo": {
+          "ammKey": "FnhxUP3dcQbypCUmGWw55ijxPBxifPT558UQSCYDfcCU",
+          "label": "Scorch",
+          "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
           "outputMint": "So11111111111111111111111111111111111111112",
-          "inAmount": "5495",
-          "outAmount": "110503",
-          "updateContextSlot": "480175637"
+          "inAmount": "9990027",
+          "outAmount": "174740000",
+          "updateContextSlot": "480204472"
         },
         "percent": 100,
         "bps": null
       }
     ],
-    "contextSlot": 480175649,
-    "timeTaken": 0.002361762,
-    "swapUsdValue": "0.0063457632282435922996",
+    "contextSlot": 480204472,
+    "timeTaken": 0.001600033,
+    "swapUsdValue": "9.986457905164086778",
     "mostReliableAmmsQuoteReport": {
       "info": {
-        "2AXXcN6oN9bBT5owwmTH53C7QHUXvhLeu718Kqt8rvY2": "110503",
-        "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "110039"
+        "2AXXcN6oN9bBT5owwmTH53C7QHUXvhLeu718Kqt8rvY2": "174693979",
+        "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU": "9995071",
+        "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "174629901"
       }
     },
     "longtailMarketQuoteReport": null,
