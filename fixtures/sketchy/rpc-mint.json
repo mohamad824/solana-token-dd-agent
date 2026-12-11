@@ -1,0 +1,51 @@
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": {
+      "apiVersion": "4.5.0-rc.1",
+      "slot": 480166572
+    },
+    "value": {
+      "data": {
+        "parsed": {
+          "info": {
+            "decimals": 6,
+            "extensions": [
+              {
+                "extension": "metadataPointer",
+                "state": {
+                  "authority": null,
+                  "metadataAddress": "EruZxq4mKNF1xTyHEjN5qEBifDuSDrUjp6bGB6skpump"
+                }
+              },
+              {
+                "extension": "tokenMetadata",
+                "state": {
+                  "additionalMetadata": [],
+                  "mint": "EruZxq4mKNF1xTyHEjN5qEBifDuSDrUjp6bGB6skpump",
+                  "name": "Solana Queen",
+                  "symbol": "SOLQUEEN",
+                  "updateAuthority": null,
+                  "uri": "https://ipfs.io/ipfs/QmNkD1DPQJqy1rNPamkzLMvyMe2kDEf8SDCEHo7cKQbDz9"
+                }
+              }
+            ],
+            "freezeAuthority": null,
+            "isInitialized": true,
+            "mintAuthority": null,
+            "supply": "2000000000000000"
+          },
+          "type": "mint"
+        },
+        "program": "spl-token-2022",
+        "space": 405
+      },
+      "executable": false,
+      "lamports": 1372475,
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "rentEpoch": 18446744073709552000,
+      "space": 405
+    }
+  },
+  "id": 1
+}
