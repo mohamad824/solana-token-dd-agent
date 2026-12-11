@@ -118,6 +118,29 @@ export function base58Decode(s: string): Uint8Array | null {
   return out;
 }
 
+/** Encode bytes as base58 (for pubkeys decoded from account data). */
+export function base58Encode(bytes: Uint8Array): string {
+  let zeros = 0;
+  while (zeros < bytes.length && bytes[zeros] === 0) zeros++;
+  if (zeros === bytes.length) return "1".repeat(bytes.length);
+  const digits: number[] = [0];
+  for (const b of bytes) {
+    let carry = b;
+    for (let i = 0; i < digits.length; i++) {
+      carry += digits[i] << 8;
+      digits[i] = carry % 58;
+      carry = (carry / 58) | 0;
+    }
+    while (carry > 0) {
+      digits.push(carry % 58);
+      carry = (carry / 58) | 0;
+    }
+  }
+  let out = "1".repeat(zeros);
+  for (let i = digits.length - 1; i >= 0; i--) out += BASE58_ALPHABET[digits[i]];
+  return out;
+}
+
 const ED_P = (1n << 255n) - 19n;
 const ED_D = (() => {
   // d = -121665 / 121666 (mod p)
@@ -260,11 +283,11 @@ export class SolanaRpc {
     throw lastError ?? new RpcError(`${method} failed on all ${order.length} RPC endpoints`, method);
   }
 
-  async getMintInfo(mint: string): Promise<Sourced<MintInfo>> {
+  async getMintInfo(mint: string, fixtureKey = "rpcMint"): Promise<Sourced<MintInfo>> {
     const { value, source } = await this.call<{ value: { owner?: string; data?: { parsed?: { type?: string; info?: Record<string, unknown> } } } | null }>(
       "getAccountInfo",
       [mint, { encoding: "jsonParsed" }],
-      "rpcMint",
+      fixtureKey,
     );
     if (!value.value) throw new RpcError(`Mint account ${mint} not found on Solana mainnet`, "getAccountInfo");
     const owner = value.value.owner;
@@ -315,11 +338,11 @@ export class SolanaRpc {
     };
   }
 
-  async getLargestAccounts(mint: string, supplyUi: number | null): Promise<Sourced<LargestAccount[]>> {
+  async getLargestAccounts(mint: string, supplyUi: number | null, fixtureKey = "rpcLargest"): Promise<Sourced<LargestAccount[]>> {
     const { value, source } = await this.call<{ value: Array<{ address: string; amount: string; decimals: number; uiAmount: number | null }> }>(
       "getTokenLargestAccounts",
       [mint],
-      "rpcLargest",
+      fixtureKey,
     );
     return {
       source,
@@ -331,11 +354,101 @@ export class SolanaRpc {
     };
   }
 
+  /**
+   * Largest accounts via getProgramAccounts (memcmp on the mint field).
+   * Public RPCs throttle getTokenLargestAccounts hard; GPA with a data slice
+   * (owner + amount only) is the fallback that keeps LP-holder analysis live.
+   * Returns accounts sorted by balance descending, capped at 20, plus the
+   * total holder-account count observed.
+   */
+  async getLargestAccountsViaGpa(
+    mint: string,
+    supplyUi: number | null,
+    decimals: number | null,
+    fixtureKey = "rpcLargestGpa",
+  ): Promise<Sourced<{ accounts: LargestAccount[]; totalAccounts: number }>> {
+    const { value, source } = await this.call<Array<{ pubkey: string; account: { data: [string, string] } }>>(
+      "getProgramAccounts",
+      [
+        TOKEN_PROGRAM,
+        {
+          encoding: "base64",
+          dataSlice: { offset: 32, length: 40 },
+          filters: [{ dataSize: 165 }, { memcmp: { offset: 0, bytes: mint } }],
+        },
+      ],
+      fixtureKey,
+    );
+    const rows = value.map((r) => {
+      const data = Buffer.from(r.account.data[0], "base64");
+      const amountRaw = data.length >= 40 ? data.readBigUInt64LE(32) : 0n;
+      const uiAmount = decimals !== null ? Number(amountRaw) / 10 ** decimals : null;
+      return {
+        address: r.pubkey,
+        uiAmount,
+        pctOfSupply: uiAmount !== null && supplyUi ? (uiAmount / supplyUi) * 100 : null,
+        amountRaw,
+      };
+    });
+    rows.sort((a, b) => (b.amountRaw > a.amountRaw ? 1 : b.amountRaw < a.amountRaw ? -1 : 0));
+    return {
+      source,
+      value: {
+        accounts: rows.slice(0, 20).map(({ address, uiAmount, pctOfSupply }) => ({ address, uiAmount, pctOfSupply })),
+        totalAccounts: rows.length,
+      },
+    };
+  }
+
+  /** Raw account data (base64) + owning program — pool-state decoding. */
+  async getAccountData(address: string, fixtureKey?: string): Promise<Sourced<{ owner: string | null; data: Uint8Array }>> {
+    const { value, source } = await this.call<{ value: { owner?: string; data?: [string, string] } | null }>(
+      "getAccountInfo",
+      [address, { encoding: "base64" }],
+      fixtureKey ?? `rpcAccountData:${address}`,
+    );
+    if (!value.value) throw new RpcError(`Account ${address} not found on Solana mainnet`, "getAccountInfo");
+    return {
+      source,
+      value: {
+        owner: value.value.owner ?? null,
+        data: value.value.data ? Buffer.from(value.value.data[0], "base64") : new Uint8Array(),
+      },
+    };
+  }
+
+  /** Program that owns each account (e.g. is this PDA a locker-program account?). */
+  async getAccountProgramOwners(addresses: string[], fixtureKey = "rpcAccountPrograms"): Promise<Sourced<Array<{ address: string; programOwner: string | null }>>> {
+    const { value, source } = await this.call<{ value: Array<{ owner?: string } | null> }>(
+      "getMultipleAccounts",
+      [addresses, { encoding: "base64", dataSlice: { offset: 0, length: 0 } }],
+      fixtureKey,
+    );
+    return { source, value: addresses.map((address, i) => ({ address, programOwner: value.value[i]?.owner ?? null })) };
+  }
+
+  /** Mints a wallet holds with a positive balance (both token programs). */
+  async getWalletTokenMints(wallet: string): Promise<Sourced<string[]>> {
+    const mints = new Set<string>();
+    let lastSource: SourceRef | null = null;
+    for (const programId of [TOKEN_PROGRAM, TOKEN_2022_PROGRAM]) {
+      const { value, source } = await this.call<{
+        value: Array<{ account: { data: { parsed: { info: { mint?: string; tokenAmount: { uiAmount: number | null } } } } } }>;
+      }>("getTokenAccountsByOwner", [wallet, { programId }, { encoding: "jsonParsed" }], `rpcWalletMints:${wallet}`);
+      lastSource = source;
+      for (const acc of value.value) {
+        const info = acc.account.data.parsed.info;
+        if (info.mint && (info.tokenAmount.uiAmount ?? 0) > 0) mints.add(info.mint);
+      }
+    }
+    return { source: lastSource as SourceRef, value: [...mints] };
+  }
+
   /** Owner wallet of each token account (for pool-vault labeling). */
-  async getAccountOwners(addresses: string[]): Promise<Sourced<AccountOwnerInfo[]>> {
+  async getAccountOwners(addresses: string[], fixtureKey = "rpcOwners"): Promise<Sourced<AccountOwnerInfo[]>> {
     const { value, source } = await this.call<{
       value: Array<{ owner?: string; data?: { parsed?: { info?: { owner?: string } } } } | null>;
-    }>("getMultipleAccounts", [addresses, { encoding: "jsonParsed" }], "rpcOwners");
+    }>("getMultipleAccounts", [addresses, { encoding: "jsonParsed" }], fixtureKey);
     return {
       source,
       value: addresses.map((address, i) => {
@@ -350,13 +463,13 @@ export class SolanaRpc {
   }
 
   /** Read-only: does `wallet` hold `mint`, how much, what share of supply? */
-  async getWalletExposure(wallet: string, mint: string, supplyUi: number | null, priceUsd: number | null): Promise<Sourced<WalletExposure>> {
+  async getWalletExposure(wallet: string, mint: string, supplyUi: number | null, priceUsd: number | null, fixtureKey = "rpcWallet"): Promise<Sourced<WalletExposure>> {
     const { value, source } = await this.call<{
       value: Array<{ account: { data: { parsed: { info: { tokenAmount: { uiAmount: number | null } } } } } }>;
     }>(
       "getTokenAccountsByOwner",
       [wallet, { mint }, { encoding: "jsonParsed" }],
-      "rpcWallet",
+      fixtureKey,
     );
     let balance = 0;
     let found = false;

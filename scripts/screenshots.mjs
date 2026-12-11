@@ -36,6 +36,13 @@ await shot("web-bonk");
 await page.click('[data-sample="sketchy"]');
 await shot("web-sketchy");
 
+// Discovery sample view (ranked shortlist + flagged).
+await page.click("#discover-sample");
+await page.waitForFunction(() => document.querySelector("#out table") !== null, { timeout: 120_000 });
+await sleep(800);
+await page.screenshot({ path: "screenshots/web-discover.png", fullPage: true });
+console.log("saved web-discover");
+
 const live = process.argv[2];
 if (live) {
   await page.$eval("#q", (el, v) => { el.value = v; }, live);

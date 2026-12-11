@@ -79,6 +79,11 @@ export const PAGE_HTML = `<!doctype html>
       <button class="ghost" data-sample="bonk">Sample: BONK</button>
       <button class="ghost" data-sample="sketchy">Sample: sketchy token</button>
     </div>
+    <div class="row" style="margin-top:10px">
+      <button id="discover">🔭 Discover tokens</button>
+      <button class="ghost" id="discover-sample">Discover (sample)</button>
+      <span class="hint" style="margin:0;align-self:center">Scans new + trending pools, runs the full dual-score pipeline on each candidate, ranks by momentum. Takes a few minutes live.</span>
+    </div>
     <div class="hint">Live mode uses the CoinGecko API when COINGECKO_API_KEY is set, otherwise the keyless GeckoTerminal mirror of CoinGecko onchain data. Sample buttons replay recorded responses offline. Nothing is signed; wallet checks are read-only.</div>
   </section>
   <div id="out"></div>
@@ -126,7 +131,7 @@ function render(r){
   if(r.risk.redFlags.length)h+='<ul class="tight flags">'+r.risk.redFlags.map(f=>"<li>🚩 "+esc(f)+"</li>").join("")+"</ul>";
   else h+='<p class="ok">No red flags triggered by the scoring rules. That is not a safety guarantee.</p>';
   h+='<details><summary style="cursor:pointer;color:var(--muted)">Risk score breakdown</summary><ul class="tight">'
-    +r.risk.items.map(i=>"<li><strong>+"+i.points+"</strong> "+esc(i.label)+" — "+esc(i.evidence)+"</li>").join("")+"</ul></details></section>";
+    +r.risk.items.map(i=>"<li><strong>"+(i.points>=0?"+":"")+i.points+"</strong> "+esc(i.label)+" — "+esc(i.evidence)+"</li>").join("")+"</ul></details></section>";
 
   h+='<div class="grid">';
   h+='<section class="card"><h2>Key figures</h2><dl class="kv">';
@@ -179,6 +184,22 @@ function render(r){
   } else h+='<div class="sub">Unavailable — see data gaps.</div>';
   h+="</section>";
 
+  h+='<section class="card"><h2>LP structure — who can pull the liquidity?'+(r.lp?src(r.lp.source):"")+"</h2>";
+  if(r.lp?.value?.pools?.length){
+    for(const lp of r.lp.value.pools){
+      h+='<div class="mono" style="margin-bottom:4px">'+esc(lp.poolAddress.slice(0,10))+"…"+esc(lp.poolAddress.slice(-6))+" · "+esc(lp.dexId||"")+(r.lp.value.main?.poolAddress===lp.poolAddress?" · main pool":"")+"</div>";
+      if(lp.lpMint){
+        h+='<dl class="kv"><dt>LP burned</dt><dd>'+pct(lp.burnedPct)+"</dd><dt>LP locked (locker programs)</dt><dd>"+pct(lp.lockedPct)
+          +'</dd><dt>Creator LP share</dt><dd class="'+(lp.creatorLpPct>=20?"bad":lp.creatorLpPct>=5?"warn":"ok")+'">'+pct(lp.creatorLpPct)
+          +"</dd><dt>Largest LP holder</dt><dd>"+pct(lp.topLpHolderPct)+"</dd><dt>LP supply</dt><dd>"+num(lp.lpSupplyUi)+"</dd></dl>";
+      } else if(lp.kind==="pump-fun-curve"){
+        h+='<dl class="kv"><dt>Bonding-curve progress</dt><dd>'+pct(lp.curveProgressPct)+"</dd><dt>Graduated</dt><dd>"+(lp.curveComplete?"yes":"no")+"</dd></dl>";
+      }
+      h+='<div class="sub" style="margin:6px 0 10px">'+esc(lp.note)+"</div>";
+    }
+  } else h+='<div class="sub">Unavailable — see data gaps.</div>';
+  h+="</section>";
+
   h+='<section class="card"><h2>Buy/sell pressure &amp; insider signals'+(r.pressure?src(r.pressure.source):"")+"</h2>";
   if(r.pressure){
     const p=r.pressure.value;
@@ -193,6 +214,8 @@ function render(r){
     else if(sn.earlyBuyerGap)h+='<div class="sub" style="margin-top:8px">Early-buyer share unavailable: '+esc(sn.earlyBuyerGap)+"</div>";
     if(sn.fundingClusters.length)h+='<ul class="tight">'+sn.fundingClusters.map(c=>'<li>🚩 '+c.wallets.length+' top wallet(s) share funder <span class="mono">'+esc(c.funder.slice(0,10))+"…</span>"+(c.funderIsDeveloper?" (developer wallet)":"")+"</li>").join("")+"</ul>";
     else h+='<div class="sub" style="margin-top:8px">No shared-funder cluster among '+sn.walletsChecked+" checked top wallets.</div>";
+    if(sn.earlyBuyerTrackRecord?.length)h+='<div class="sub" style="margin-top:8px">Early-buyer track record (weak proxy, low confidence): '
+      +sn.earlyBuyerTrackRecord.map(t=>'<span class="mono">'+esc(t.wallet.slice(0,8))+"…</span> "+(t.holdsEstablished.length?"holds "+esc(t.holdsEstablished.join(", ")):"holds no BONK/WIF/JUP")).join(" · ")+"</div>";
   }
   h+="</section>";
 
@@ -245,6 +268,48 @@ async function run(url){
   }catch(e){ out.innerHTML='<div class="err">'+esc(e.message)+"</div>"; }
   $("#go").disabled=false;
 }
+function discRow(e,i,flagged){
+  const age=e.ageHours==null?"n/a":e.ageHours<1?Math.max(1,Math.round(e.ageHours*60))+"m":e.ageHours<48?e.ageHours.toFixed(1)+"h":(e.ageHours/24).toFixed(1)+"d";
+  return "<tr><td>"+(i+1)+"</td><td><strong>"+esc(e.tokenName||e.candidate.tokenName)+" ("+esc(e.tokenSymbol||"?")+")</strong>"
+    +'<div class="mono">'+esc(e.candidate.tokenAddress)+"</div></td><td>"+age+"</td><td>"+usd(e.liquidityUsd)+"</td>"
+    +'<td><span class="band band-'+e.riskBand+'">'+e.riskScore+" "+esc(e.riskBand.toUpperCase())+"</span></td>"
+    +"<td>"+e.momentumScore+" ("+esc(e.momentumBand)+")</td><td>"+esc(e.sellability)+"</td><td>"+esc(e.reason)+"</td>"
+    +'<td><button class="ghost" data-analyze="'+esc(e.candidate.tokenAddress)+'">Analyze</button></td></tr>';
+}
+function renderDiscovery(d){
+  let h='<section class="card" style="margin-top:16px"><h2>Token discovery — ranked shortlist</h2>'
+    +'<div class="sub" style="margin-bottom:10px">Generated '+esc(d.generatedAt)+" · mode: "+esc(d.providerMode)+" · "+d.candidatesConsidered+" candidates analyzed. Momentum = accumulation signals, not predictions.</div>";
+  if(d.shortlist.length){
+    h+="<table><tr><th>#</th><th>Token</th><th>Age</th><th>Liquidity</th><th>Risk</th><th>Momentum</th><th>Sellable</th><th>Why it ranks here</th><th></th></tr>"
+      +d.shortlist.map((e,i)=>discRow(e,i,false)).join("")+"</table>";
+  } else h+='<div class="sub">No candidate passed the sellable + risk filters this run — see flagged below.</div>';
+  h+="</section>";
+  if(d.flagged.length){
+    h+='<section class="card" style="margin-top:16px"><h2>Flagged — analyzed but excluded (nothing hidden)</h2>'
+      +"<table><tr><th>#</th><th>Token</th><th>Age</th><th>Liquidity</th><th>Risk</th><th>Momentum</th><th>Sellable</th><th>Why excluded</th><th></th></tr>"
+      +d.flagged.map((e,i)=>discRow(e,i,true)).join("")+"</table></section>";
+  }
+  if(d.failures?.length)h+='<section class="card" style="margin-top:16px"><h2>Analysis failures</h2><ul class="tight">'+d.failures.map(f=>'<li><span class="mono">'+esc(f.tokenAddress)+"</span>: "+esc(f.reason)+"</li>").join("")+"</ul></section>";
+  if(d.sources?.length)h+='<section class="card" style="margin-top:16px"><h2>Discovery sources</h2><ul class="sources">'+d.sources.map(s=>"<li><strong>["+esc(s.id)+"]</strong> "+esc(s.provider)+" — <span class='mono'>"+esc(s.endpoint)+"</span> — "+esc(s.retrievedAt)+"</li>").join("")+"</ul></section>";
+  return h;
+}
+async function runDiscover(sample){
+  const out=$("#out"); out.innerHTML='<div class="loading">Scanning new + trending pools and running the full dual-score pipeline on each candidate… (live runs take a few minutes)</div>';
+  $("#discover").disabled=true; $("#discover-sample").disabled=true;
+  try{
+    const res=await fetch("/api/discover?limit=8"+(sample?"&sample=1":"")); const body=await res.json();
+    if(!res.ok)throw new Error(body.error||("HTTP "+res.status));
+    out.innerHTML=renderDiscovery(body);
+    out.querySelectorAll("[data-analyze]").forEach(b=>b.addEventListener("click",()=>{
+      $("#q").value=b.dataset.analyze;
+      run("/api/dd?address="+encodeURIComponent(b.dataset.analyze));
+      window.scrollTo({top:0,behavior:"smooth"});
+    }));
+  }catch(e){ out.innerHTML='<div class="err">'+esc(e.message)+"</div>"; }
+  $("#discover").disabled=false; $("#discover-sample").disabled=false;
+}
+$("#discover").addEventListener("click",()=>runDiscover(false));
+$("#discover-sample").addEventListener("click",()=>runDiscover(true));
 $("#go").addEventListener("click",()=>{
   const q=$("#q").value.trim(); if(!q)return;
   const w=$("#wallet").value.trim();
@@ -260,7 +325,8 @@ document.querySelectorAll("[data-sample]").forEach(b=>b.addEventListener("click"
   const p=new URLSearchParams(location.search);
   const w=p.get("wallet")||"";
   if(w)$("#wallet").value=w;
-  if(p.get("sample"))run("/api/dd?sample="+encodeURIComponent(p.get("sample"))+(w?"&wallet="+encodeURIComponent(w):""));
+  if(p.get("discover"))runDiscover(p.get("discover")==="sample");
+  else if(p.get("sample"))run("/api/dd?sample="+encodeURIComponent(p.get("sample"))+(w?"&wallet="+encodeURIComponent(w):""));
   else if(p.get("address")){$("#q").value=p.get("address");run("/api/dd?address="+encodeURIComponent(p.get("address"))+(w?"&wallet="+encodeURIComponent(w):""));}
 })();
 </script>

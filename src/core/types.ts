@@ -163,6 +163,92 @@ export interface SniperInfo {
   }>;
   walletsChecked: number;
   fundingNote: string;
+  /**
+   * Weak smart-money proxy: for up to 3 first-hour buyer wallets, whether the
+   * wallet also holds established tokens (BONK/WIF/JUP). Holding established
+   * tokens is not proof of skill or intent — confidence is labeled low.
+   */
+  earlyBuyerTrackRecord: Array<{
+    wallet: string;
+    holdsEstablished: string[];
+  }> | null;
+  earlyBuyerTrackRecordNote: string;
+}
+
+export type LpPoolKind = "raydium-v4" | "raydium-cpmm" | "pumpswap" | "pump-fun-curve" | "no-fungible-lp" | "unknown";
+
+export interface LpPoolAnalysis {
+  poolAddress: string;
+  dexId: string | null;
+  /** Program that owns the pool account (read from chain). */
+  programId: string | null;
+  kind: LpPoolKind;
+  lpMint: string | null;
+  lpSupplyUi: number | null;
+  /** Largest single LP holder share of LP supply (any holder kind). */
+  topLpHolderPct: number | null;
+  topLpHolder: string | null;
+  /** LP share held by burn addresses. */
+  burnedPct: number | null;
+  /** LP share held by known locker-program PDAs. */
+  lockedPct: number | null;
+  /** LP share held by other program PDAs (staking/farm programs etc.). */
+  programHeldPct: number | null;
+  /** Largest wallet (non-program) LP holder share — the scoring input. */
+  topFreeLpHolderPct: number | null;
+  /** LP share held by the token creator / pool creator wallet. */
+  creatorLpPct: number | null;
+  creatorAddress: string | null;
+  /** pump.fun bonding-curve progress toward graduation, percent. */
+  curveProgressPct: number | null;
+  curveComplete: boolean | null;
+  note: string;
+}
+
+export interface LpInfo {
+  pools: LpPoolAnalysis[];
+  /** Highest-reserve pool that could be analyzed (drives scoring). */
+  main: LpPoolAnalysis | null;
+  note: string;
+}
+
+export interface DiscoveryCandidate {
+  tokenAddress: string;
+  tokenName: string;
+  poolAddress: string;
+  dexId: string | null;
+  reserveUsd: number | null;
+  poolCreatedAt: string | null;
+  source: "new" | "trending";
+}
+
+export interface DiscoveryEntry {
+  candidate: DiscoveryCandidate;
+  tokenName: string | null;
+  tokenSymbol: string | null;
+  ageHours: number | null;
+  liquidityUsd: number | null;
+  riskScore: number;
+  riskBand: DueDiligenceReport["risk"]["band"];
+  momentumScore: number;
+  momentumBand: MomentumInfo["band"];
+  sellability: SellabilityInfo["status"] | "unknown";
+  /** One-line reason: top momentum signal or top red flag. */
+  reason: string;
+  report: DueDiligenceReport;
+}
+
+export interface DiscoveryResult {
+  generatedAt: string;
+  providerMode: ProviderMode;
+  candidatesConsidered: number;
+  /** Sellable + risk below threshold, ranked by momentum descending. */
+  shortlist: DiscoveryEntry[];
+  /** Everything else (high risk / no sell route / analysis failed), shown so nothing is hidden. */
+  flagged: DiscoveryEntry[];
+  failures: Array<{ tokenAddress: string; reason: string }>;
+  sources: SourceRef[];
+  dataGaps: DataGap[];
 }
 
 export interface MomentumSignal {
@@ -257,6 +343,7 @@ export interface DueDiligenceReport {
   sellability: Sourced<SellabilityInfo> | null;
   pressure: Sourced<PressureInfo> | null;
   sniper: Sourced<SniperInfo> | null;
+  lp: Sourced<LpInfo> | null;
   momentum: MomentumInfo;
   risk: {
     score: number;

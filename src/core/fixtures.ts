@@ -55,11 +55,29 @@ export function loadFixturesFromDir(dir: string): { market: Map<string, unknown>
   if (owners !== undefined) rpc.set("rpcOwners", owners);
   const simulate = readIfExists(dir, "rpc-simulate.json");
   if (simulate !== undefined) rpc.set("rpcSimulate", simulate);
+  // LP-analysis fixtures (pool account data, LP mint/holders/owners).
+  const accountData = readIfExists(dir, "rpc-account-data.json") as Record<string, unknown> | undefined;
+  if (accountData) for (const [addr, body] of Object.entries(accountData)) rpc.set(`rpcAccountData:${addr}`, body);
+  const lpMint = readIfExists(dir, "rpc-lp-mint.json");
+  if (lpMint !== undefined) rpc.set("rpcLpMint", lpMint);
+  const lpLargest = readIfExists(dir, "rpc-lp-largest.json");
+  if (lpLargest !== undefined) rpc.set("rpcLpLargest", lpLargest);
+  const lpLargestGpa = readIfExists(dir, "rpc-lp-largest-gpa.json");
+  if (lpLargestGpa !== undefined) rpc.set("rpcLpLargestGpa", lpLargestGpa);
+  const lpOwners = readIfExists(dir, "rpc-lp-owners.json");
+  if (lpOwners !== undefined) rpc.set("rpcLpOwners", lpOwners);
+  const lpPrograms = readIfExists(dir, "rpc-lp-owner-programs.json");
+  if (lpPrograms !== undefined) rpc.set("rpcLpOwnerPrograms", lpPrograms);
+  const creatorLp = readIfExists(dir, "rpc-creator-lp.json");
+  if (creatorLp !== undefined) rpc.set("rpcCreatorLp", creatorLp);
   // Per-address signature/tx fixtures for funding-cluster checks.
   const sigs = readIfExists(dir, "rpc-signatures.json") as Record<string, unknown> | undefined;
   if (sigs) for (const [addr, body] of Object.entries(sigs)) rpc.set(`rpcSignatures:${addr}`, body);
   const txs = readIfExists(dir, "rpc-txs.json") as Record<string, unknown> | undefined;
   if (txs) for (const [sig, body] of Object.entries(txs)) rpc.set(`rpcTx:${sig}`, body);
+  // Early-buyer holdings fixtures (wallet -> getTokenAccountsByOwner body).
+  const walletMints = readIfExists(dir, "rpc-wallet-mints.json") as Record<string, unknown> | undefined;
+  if (walletMints) for (const [addr, body] of Object.entries(walletMints)) rpc.set(`rpcWalletMints:${addr}`, body);
   const jupiter = new Map<string, unknown>();
   const jupQuote = readIfExists(dir, "jup-quote.json");
   if (jupQuote !== undefined) jupiter.set("jupQuote", jupQuote);
@@ -70,6 +88,34 @@ export function loadFixturesFromDir(dir: string): { market: Map<string, unknown>
 
 export function loadSampleFixtures(name: SampleName): { market: Map<string, unknown>; rpc: Map<string, unknown>; jupiter: Map<string, unknown> } {
   return loadFixturesFromDir(join(fixturesDir(), name));
+}
+
+export interface DiscoverySampleCandidate {
+  address: string;
+  /** Fixture directory relative to fixtures/ (e.g. "bonk", "validation/wif"). */
+  dir: string;
+  tokenName: string;
+  poolAddress: string;
+  dexId: string | null;
+  reserveUsd: number | null;
+  poolCreatedAt: string | null;
+  source: "new" | "trending";
+}
+
+/** Recorded discovery candidates for `dd discover --sample` (offline). */
+export function loadDiscoverySample(): { candidates: DiscoverySampleCandidate[]; dirFor: (address: string) => string } {
+  const base = fixturesDir();
+  const manifest = JSON.parse(readFileSync(join(base, "discovery", "candidates.json"), "utf8")) as {
+    candidates: DiscoverySampleCandidate[];
+  };
+  return {
+    candidates: manifest.candidates,
+    dirFor: (address: string) => {
+      const c = manifest.candidates.find((x) => x.address === address);
+      if (!c) throw new Error(`No discovery sample fixture for ${address}`);
+      return join(base, c.dir);
+    },
+  };
 }
 
 export function validationFixturesDir(): string {

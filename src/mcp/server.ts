@@ -15,6 +15,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 import { isSolanaAddress, runDueDiligence } from "../core/analyze.js";
 import { providerFromEnv } from "../core/coingecko.js";
+import { renderDiscovery, runDiscovery } from "../core/discover.js";
 import { JupiterClient } from "../core/jupiter.js";
 import { renderMemo } from "../core/memo.js";
 import { SolanaRpc } from "../core/solana.js";
@@ -72,6 +73,40 @@ server.tool(
     const text = e.holdsToken
       ? `Wallet ${wallet} holds ${e.uiBalance} of token ${address} = ${e.pctOfSupply?.toFixed(4)}% of supply${e.valueUsd !== null ? ` (≈$${e.valueUsd.toFixed(2)})` : ""}. Source: ${exposure.source.provider} ${exposure.source.endpoint} at ${exposure.source.retrievedAt}.`
       : `Wallet ${wallet} holds none of token ${address}. Source: ${exposure.source.provider} ${exposure.source.endpoint} at ${exposure.source.retrievedAt}.`;
+    return { content: [{ type: "text", text }] };
+  },
+);
+
+server.tool(
+  "discover_tokens",
+  "Token discovery: scan new + trending Solana pools from CoinGecko onchain data, run the full dual-score due-diligence pipeline (risk + momentum, sellability simulation, LP structure) on each candidate, and return a ranked shortlist — momentum descending among tokens that are sellable and below the risk threshold. Excluded high-risk / no-route tokens are listed in a flagged section so nothing is hidden. Momentum signals are observed accumulation, not price predictions. Takes a few minutes (candidates are analyzed sequentially with pacing). Follow up with token_due_diligence on any shortlisted address for the full cited memo.",
+  {
+    limit: z.number().int().positive().max(25).default(12).describe("Max candidates to analyze"),
+    minLiquidityUsd: z.number().nonnegative().default(1000).describe("Minimum pool reserve in USD for a candidate"),
+    maxRisk: z.number().min(0).max(100).default(60).describe("Shortlist requires risk score below this"),
+    format: z.enum(["markdown", "json"]).default("markdown").describe("markdown = ranked report; json = structured result (reports omitted)"),
+  },
+  async ({ limit, minLiquidityUsd, maxRisk, format }) => {
+    const provider = providerFromEnv();
+    const rpc = new SolanaRpc();
+    const jupiter = new JupiterClient();
+    const result = await runDiscovery(provider, (address) => runDueDiligence(provider, rpc, address, { jupiter }), {
+      limit,
+      minLiquidityUsd,
+      maxRisk,
+    });
+    const text =
+      format === "json"
+        ? JSON.stringify(
+            {
+              ...result,
+              shortlist: result.shortlist.map(({ report: _r, ...e }) => e),
+              flagged: result.flagged.map(({ report: _r, ...e }) => e),
+            },
+            null,
+            2,
+          )
+        : renderDiscovery(result);
     return { content: [{ type: "text", text }] };
   },
 );

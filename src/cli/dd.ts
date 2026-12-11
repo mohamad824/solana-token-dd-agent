@@ -11,11 +11,12 @@
 import { writeFileSync } from "node:fs";
 import { diffSnapshots, isSolanaAddress, runDueDiligence, snapshotOf, type Snapshot } from "../core/analyze.js";
 import { providerFromEnv } from "../core/coingecko.js";
-import { loadSampleFixtures, SAMPLE_TOKENS, type SampleName } from "../core/fixtures.js";
+import { renderDiscovery, runDiscovery } from "../core/discover.js";
+import { loadDiscoverySample, loadFixturesFromDir, loadSampleFixtures, SAMPLE_TOKENS, type SampleName } from "../core/fixtures.js";
 import { JupiterClient } from "../core/jupiter.js";
 import { renderMemo } from "../core/memo.js";
 import { SolanaRpc } from "../core/solana.js";
-import type { DueDiligenceReport } from "../core/types.js";
+import type { DiscoveryCandidate, DueDiligenceReport } from "../core/types.js";
 
 interface Args {
   query: string | null;
@@ -24,23 +25,56 @@ interface Args {
   json: boolean;
   sample: SampleName | null;
   watchMinutes: number | null;
+  discover: boolean;
+  sampleDiscover: boolean;
+  limit: number | null;
+  minLiquidity: number | null;
+  maxRisk: number | null;
 }
 
 function parseArgs(argv: string[]): Args {
-  const args: Args = { query: null, wallet: null, out: null, json: false, sample: null, watchMinutes: null };
+  const args: Args = {
+    query: null,
+    wallet: null,
+    out: null,
+    json: false,
+    sample: null,
+    watchMinutes: null,
+    discover: false,
+    sampleDiscover: false,
+    limit: null,
+    minLiquidity: null,
+    maxRisk: null,
+  };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (a === "--wallet") args.wallet = argv[++i] ?? null;
+    if (a === "discover" && !args.query && !args.discover) args.discover = true;
+    else if (a === "--wallet") args.wallet = argv[++i] ?? null;
     else if (a === "--out") args.out = argv[++i] ?? null;
     else if (a === "--json") args.json = true;
-    else if (a === "--watch") {
+    else if (a === "--limit") {
+      const v = Number(argv[++i]);
+      if (!Number.isInteger(v) || v <= 0) throw new Error("--limit needs a positive integer");
+      args.limit = v;
+    } else if (a === "--min-liquidity") {
+      const v = Number(argv[++i]);
+      if (!Number.isFinite(v) || v < 0) throw new Error("--min-liquidity needs a non-negative USD amount");
+      args.minLiquidity = v;
+    } else if (a === "--max-risk") {
+      const v = Number(argv[++i]);
+      if (!Number.isFinite(v) || v < 0 || v > 100) throw new Error("--max-risk needs a score between 0 and 100");
+      args.maxRisk = v;
+    } else if (a === "--watch") {
       const v = Number(argv[++i]);
       if (!Number.isFinite(v) || v <= 0) throw new Error("--watch needs a positive number of minutes");
       args.watchMinutes = v;
     } else if (a === "--sample") {
-      const v = argv[++i];
-      if (v !== "bonk" && v !== "sketchy") throw new Error("--sample must be bonk or sketchy");
-      args.sample = v;
+      const v = argv[i + 1];
+      if (v === "bonk" || v === "sketchy") {
+        args.sample = v;
+        i++;
+      } else if (args.discover) args.sampleDiscover = true;
+      else throw new Error("--sample must be bonk or sketchy (or use `dd discover --sample`)");
     } else if (a === "--help" || a === "-h") {
       printHelp();
       process.exit(0);
@@ -59,7 +93,16 @@ Usage:
   dd --sample bonk|sketchy           offline demo on recorded fixtures
   dd <token> --watch <minutes>       re-run every N minutes; prints a one-line
                                      status each cycle and ALERTS on risk-band
-                                     change or >20% liquidity drop (Ctrl+C stops)
+                                     change, >20% liquidity drop, or LP
+                                     withdrawal signals (Ctrl+C stops)
+  dd discover [--limit N] [--min-liquidity USD] [--max-risk N] [--json] [--out <file>]
+                                     scan new + trending Solana pools, run the
+                                     full dual-score pipeline on each candidate,
+                                     and print a ranked shortlist (momentum
+                                     desc among sellable, low-risk tokens);
+                                     excluded tokens are shown in a flagged
+                                     section — nothing is hidden
+  dd discover --sample               offline discovery on recorded fixtures
 
 Environment:
   COINGECKO_API_KEY   CoinGecko demo/pro key (without it, the keyless
@@ -83,11 +126,79 @@ function usd(n: number | null): string {
 }
 
 function statusLine(s: Snapshot): string {
-  return `[${s.at}] risk ${s.score}/100 (${s.band}) · momentum ${s.momentumScore}/100 · liquidity ${usd(s.totalReserveUsd)} · price ${s.priceUsd === null ? "n/a" : `$${s.priceUsd}`}`;
+  const lp =
+    s.lpSupplyUi !== null
+      ? ` · LP supply ${s.lpSupplyUi.toFixed(2)}${s.creatorLpPct !== null ? ` (creator ${s.creatorLpPct.toFixed(1)}%)` : ""}`
+      : s.curveProgressPct !== null
+        ? ` · curve ${s.curveProgressPct.toFixed(1)}%`
+        : "";
+  return `[${s.at}] risk ${s.score}/100 (${s.band}) · momentum ${s.momentumScore}/100 · liquidity ${usd(s.totalReserveUsd)} · price ${s.priceUsd === null ? "n/a" : `$${s.priceUsd}`}${lp}`;
+}
+
+async function runDiscoverCommand(args: Args): Promise<void> {
+  let result;
+  if (args.sampleDiscover) {
+    const sample = loadDiscoverySample();
+    const candidates: DiscoveryCandidate[] = sample.candidates.map((c) => ({
+      tokenAddress: c.address,
+      tokenName: c.tokenName,
+      poolAddress: c.poolAddress,
+      dexId: c.dexId,
+      reserveUsd: c.reserveUsd,
+      poolCreatedAt: c.poolCreatedAt,
+      source: c.source,
+    }));
+    console.error("[sample mode] discovery on recorded fixtures — not live data");
+    result = await runDiscovery(
+      providerFromEnv(new Map()),
+      async (address) => {
+        const fx = loadFixturesFromDir(sample.dirFor(address));
+        return runDueDiligence(providerFromEnv(fx.market), new SolanaRpc(undefined, fx.rpc), address, {
+          jupiter: new JupiterClient(fx.jupiter),
+        });
+      },
+      {
+        limit: args.limit ?? undefined,
+        minLiquidityUsd: args.minLiquidity ?? 0,
+        maxRisk: args.maxRisk ?? undefined,
+        paceMs: 0,
+        onProgress: (m) => console.error(m),
+      },
+      candidates,
+    );
+    result.providerMode = "sample";
+  } else {
+    const provider = providerFromEnv();
+    const rpc = new SolanaRpc();
+    const jupiter = new JupiterClient();
+    result = await runDiscovery(
+      provider,
+      (address) => runDueDiligence(provider, rpc, address, { jupiter }),
+      {
+        limit: args.limit ?? undefined,
+        minLiquidityUsd: args.minLiquidity ?? undefined,
+        maxRisk: args.maxRisk ?? undefined,
+        onProgress: (m) => console.error(m),
+      },
+    );
+  }
+  const out = args.json
+    ? JSON.stringify({ ...result, shortlist: result.shortlist.map(({ report: _r, ...e }) => e), flagged: result.flagged.map(({ report: _r, ...e }) => e) }, null, 2)
+    : renderDiscovery(result);
+  if (args.out) {
+    writeFileSync(args.out, out);
+    console.error(`Discovery report written to ${args.out} — ${result.shortlist.length} shortlisted, ${result.flagged.length} flagged, ${result.failures.length} failed`);
+  } else {
+    console.log(out);
+  }
 }
 
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
+  if (args.discover) {
+    await runDiscoverCommand(args);
+    return;
+  }
 
   let provider;
   let rpc: SolanaRpc;

@@ -69,7 +69,7 @@ export function renderMemo(r: DueDiligenceReport): string {
   lines.push("Risk score breakdown (points add up to the score; each line cites its evidence):");
   lines.push("");
   if (r.risk.items.length === 0) lines.push("- No risk points accrued.");
-  for (const i of r.risk.items) lines.push(`- **+${i.points}** ${i.label} — ${i.evidence}`);
+  for (const i of r.risk.items) lines.push(`- **${i.points >= 0 ? "+" : ""}${i.points}** ${i.label} — ${i.evidence}`);
   lines.push("");
 
   /* Key figures */
@@ -103,6 +103,16 @@ export function renderMemo(r: DueDiligenceReport): string {
     const s = `[${r.sellability.source.id}]`;
     lines.push(`| Sellability (simulated) | ${sell.status} | ${s} |`);
     if (sell.effectiveTaxPct !== null) lines.push(`| Effective sell tax (est.) | ${pct(sell.effectiveTaxPct)} | ${s} |`);
+  }
+  if (r.lp?.value.main) {
+    const lp = r.lp.value.main;
+    const s = `[${r.lp.source.id}]`;
+    if (lp.lpMint) {
+      lines.push(`| LP burned / locked | ${pct(lp.burnedPct)} / ${pct(lp.lockedPct)} | ${s} |`);
+      lines.push(`| Creator LP share | ${pct(lp.creatorLpPct)} | ${s} |`);
+    } else if (lp.kind === "pump-fun-curve") {
+      lines.push(`| Bonding-curve progress | ${pct(lp.curveProgressPct)} | ${s} |`);
+    }
   }
   lines.push(`| Momentum score | ${r.momentum.score}/100 (${r.momentum.band}) | see Momentum section |`);
   if (sec?.gtScore !== null && sec?.gtScore !== undefined) {
@@ -166,6 +176,30 @@ export function renderMemo(r: DueDiligenceReport): string {
     for (const a of r.largestAccounts.value.slice(0, 10)) {
       lines.push(`| \`${a.address}\` | ${num(a.uiAmount)} | ${pct(a.pctOfSupply, 2)} |`);
     }
+  }
+  lines.push("");
+
+  /* LP structure */
+  lines.push("## LP structure — who can pull the liquidity?");
+  lines.push("");
+  if (r.lp && r.lp.value.pools.length > 0) {
+    const s = `[${r.lp.source.id}]`;
+    for (const lp of r.lp.value.pools) {
+      const isMain = r.lp.value.main?.poolAddress === lp.poolAddress;
+      lines.push(`**Pool \`${lp.poolAddress}\`** (${lp.dexId ?? "unknown DEX"}${isMain ? ", main pool — drives scoring" : ""}) ${s}`);
+      if (lp.lpMint) {
+        lines.push(`- LP mint: \`${lp.lpMint}\` · LP supply: ${num(lp.lpSupplyUi)} ${s}`);
+        lines.push(`- Burned: **${pct(lp.burnedPct)}** · Locked (known locker programs): **${pct(lp.lockedPct)}** · Creator-held: **${pct(lp.creatorLpPct)}** ${s}`);
+        lines.push(`- Largest LP holder: ${pct(lp.topLpHolderPct)}${lp.topLpHolder ? ` (\`${lp.topLpHolder}\`)` : ""} ${s}`);
+      } else if (lp.kind === "pump-fun-curve") {
+        lines.push(`- Bonding curve progress: **${pct(lp.curveProgressPct)}** · complete: ${lp.curveComplete ? "yes" : "no"} ${s}`);
+      }
+      lines.push(`- ${lp.note}`);
+      lines.push("");
+    }
+    lines.push(`_${r.lp.value.note}_`);
+  } else {
+    lines.push("_LP analysis unavailable — see Data gaps._");
   }
   lines.push("");
 
@@ -288,6 +322,15 @@ export function renderMemo(r: DueDiligenceReport): string {
       lines.push(`- No shared-funder cluster found among the checked wallets ${s}`);
     }
     lines.push(`- ${sn.fundingNote}`);
+    if (sn.earlyBuyerTrackRecord && sn.earlyBuyerTrackRecord.length > 0) {
+      lines.push(`- Early-buyer track record (weak smart-money proxy, confidence low) ${s}:`);
+      for (const t of sn.earlyBuyerTrackRecord) {
+        lines.push(
+          `  - \`${t.wallet}\` ${t.holdsEstablished.length > 0 ? `also holds established token(s): ${t.holdsEstablished.join(", ")}` : "holds none of BONK/WIF/JUP"}`,
+        );
+      }
+    }
+    lines.push(`- ${sn.earlyBuyerTrackRecordNote}`);
   } else {
     lines.push("_Sniper/funding signals unavailable — see Data gaps._");
   }

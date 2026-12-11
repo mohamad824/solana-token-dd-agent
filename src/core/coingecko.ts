@@ -19,6 +19,7 @@
  */
 import type {
   Comparable,
+  DiscoveryCandidate,
   HolderDistribution,
   MarketFigures,
   OhlcvPoint,
@@ -374,15 +375,74 @@ export class MarketDataProvider {
     return { value: [...seen.values()].sort((a, b) => (b.reserveUsd ?? 0) - (a.reserveUsd ?? 0)), source };
   }
 
-  /** SOL/USD price (wrapped SOL token price) — used to value Jupiter sell quotes. */
+  private solPriceCache: { value: number | null; source: SourceRef; at: number } | null = null;
+
+  /** SOL/USD price (wrapped SOL token price) — used to value Jupiter sell quotes. Cached 60s (discovery runs analyze many tokens). */
   async getSolPriceUsd(): Promise<Sourced<number | null>> {
+    if (this.solPriceCache && Date.now() - this.solPriceCache.at < 60_000 && this.mode !== "sample") {
+      return { value: this.solPriceCache.value, source: this.solPriceCache.source };
+    }
     const WSOL = "So11111111111111111111111111111111111111112";
     const { value, source } = await this.get<Envelope<{ attributes: Attrs }>>(
       `/onchain/networks/solana/tokens/${WSOL}`,
       `/networks/solana/tokens/${WSOL}`,
       "solToken",
     );
-    return { value: num(value.data.attributes.price_usd), source };
+    const price = num(value.data.attributes.price_usd);
+    this.solPriceCache = { value: price, source, at: Date.now() };
+    return { value: price, source };
+  }
+
+  /** Quote-side mints that are never the discovery candidate themselves. */
+  private static readonly QUOTE_MINTS = new Set([
+    "So11111111111111111111111111111111111111112", // WSOL
+    "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", // USDC
+    "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB", // USDT
+  ]);
+
+  private parseDiscoveryPools(
+    value: Envelope<Array<{ attributes: Attrs; relationships?: Record<string, { data?: { id?: string } }> }>>,
+    source: "new" | "trending",
+  ): DiscoveryCandidate[] {
+    const stripNet = (id?: string) => (id ? id.replace(/^solana_/, "") : null);
+    const out: DiscoveryCandidate[] = [];
+    for (const p of value.data) {
+      const rel = p.relationships ?? {};
+      const base = stripNet(rel.base_token?.data?.id);
+      const quote = stripNet(rel.quote_token?.data?.id);
+      const tokenAddress = base && !MarketDataProvider.QUOTE_MINTS.has(base) ? base : quote;
+      if (!tokenAddress) continue;
+      out.push({
+        tokenAddress,
+        tokenName: str(p.attributes.name) ?? "",
+        poolAddress: str(p.attributes.address) ?? "",
+        dexId: rel.dex?.data?.id ?? null,
+        reserveUsd: num(p.attributes.reserve_in_usd),
+        poolCreatedAt: str(p.attributes.pool_created_at),
+        source,
+      });
+    }
+    return out;
+  }
+
+  /** Newly created Solana pools (discovery feed). */
+  async getNewPools(): Promise<Sourced<DiscoveryCandidate[]>> {
+    const { value, source } = await this.get<Envelope<Array<{ attributes: Attrs; relationships?: Record<string, { data?: { id?: string } }> }>>>(
+      `/onchain/networks/solana/new_pools?page=1`,
+      `/networks/solana/new_pools?page=1`,
+      "newPools",
+    );
+    return { value: this.parseDiscoveryPools(value, "new"), source };
+  }
+
+  /** Trending Solana pools (discovery feed). */
+  async getTrendingPools(): Promise<Sourced<DiscoveryCandidate[]>> {
+    const { value, source } = await this.get<Envelope<Array<{ attributes: Attrs; relationships?: Record<string, { data?: { id?: string } }> }>>>(
+      `/onchain/networks/solana/trending_pools?page=1`,
+      `/networks/solana/trending_pools?page=1`,
+      "trendingPools",
+    );
+    return { value: this.parseDiscoveryPools(value, "trending"), source };
   }
 
   /**

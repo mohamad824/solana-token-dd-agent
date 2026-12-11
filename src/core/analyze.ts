@@ -17,6 +17,7 @@
  */
 import { MarketDataProvider, ProviderError } from "./coingecko.js";
 import { checkSellability, JupiterClient } from "./jupiter.js";
+import { analyzeLp } from "./lp.js";
 import { funderFromTx, isOnCurve, RpcError, SolanaRpc, type AccountOwnerInfo } from "./solana.js";
 import type {
   ConcentrationInfo,
@@ -179,6 +180,26 @@ export function computeEarlyBuyers(
     gap: null,
   };
 }
+
+/** Wallets that first bought within the pool's first hour (by buy volume desc). */
+export function earlyBuyerWallets(trades: TradeInfo[], poolCreatedAt: string | null, limit = 3): string[] {
+  if (!poolCreatedAt || trades.length === 0) return [];
+  const firstHourEnd = new Date(poolCreatedAt).getTime() + 3_600_000;
+  const volByWallet = new Map<string, number>();
+  for (const t of trades) {
+    if (t.kind !== "buy" || !t.fromAddress) continue;
+    if (new Date(t.blockTimestamp).getTime() > firstHourEnd) continue;
+    volByWallet.set(t.fromAddress, (volByWallet.get(t.fromAddress) ?? 0) + (t.volumeUsd ?? 0));
+  }
+  return [...volByWallet.entries()].sort((a, b) => b[1] - a[1]).slice(0, limit).map(([w]) => w);
+}
+
+/** Established mints used as a weak smart-money proxy for early buyers. */
+export const ESTABLISHED_MINTS: Record<string, string> = {
+  BONK: "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  WIF: "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+  JUP: "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+};
 
 /* ------------------------------------------------------------------ */
 /* Main orchestration.                                                 */
@@ -385,6 +406,22 @@ export async function runDueDiligence(
     if (devFunded.length > 0 && !clusters.some((c) => c.funder === dev)) {
       clusters.push({ funder: dev as string, wallets: devFunded, funderIsDeveloper: true });
     }
+    // Early-buyer track record (weak smart-money proxy): do first-hour buyer
+    // wallets also hold established tokens? Bounded to 3 wallets × 2 RPC calls.
+    const earlyWallets = early.sharePct !== null ? earlyBuyerWallets(trades?.value ?? [], pools?.value[0]?.createdAt ?? null) : [];
+    const trackRecord: Array<{ wallet: string; holdsEstablished: string[] }> = [];
+    let trackChecked = 0;
+    for (const wallet of earlyWallets) {
+      const mintsRes = await attempt(() => rpc.getWalletTokenMints(wallet), `Early-buyer holdings for ${wallet}`, gaps);
+      if (!mintsRes) continue;
+      collect(mintsRes);
+      trackChecked++;
+      const held = new Set(mintsRes.value);
+      trackRecord.push({
+        wallet,
+        holdsEstablished: Object.entries(ESTABLISHED_MINTS).filter(([, mint]) => held.has(mint)).map(([sym]) => sym),
+      });
+    }
     sniper = {
       source: fundingSource ?? trades?.source ?? tokenRes.source,
       value: {
@@ -393,12 +430,28 @@ export async function runDueDiligence(
         earlyBuyerGap: early.gap,
         fundingClusters: clusters,
         walletsChecked: investorWallets.length,
+        earlyBuyerTrackRecord: trackChecked > 0 ? trackRecord : null,
+        earlyBuyerTrackRecordNote:
+          early.sharePct === null
+            ? "Not checked: first-hour buyers could not be identified from the indexed trades window."
+            : trackChecked === 0
+              ? "Not checked: early-buyer wallet holdings could not be read (see Data gaps)."
+              : `Checked ${trackChecked} first-hour buyer wallet(s) for holdings of established tokens (BONK/WIF/JUP) via Solana RPC. This is a weak smart-money proxy only — holding established tokens does not prove skill, and snipers/insiders often hold them too. Confidence: low.`,
         fundingNote:
           investorWallets.length === 0
             ? "No labeled investor wallets available for funding-cluster checks (largest-account labeling unavailable or empty)."
             : `Earliest inbound funder resolved for ${funderByWallet.size}/${investorWallets.length} top investor wallets from their oldest signature in the first 1,000-signature page${truncated ? " (at least one wallet has >1,000 signatures, so its true first funder may be older than the page reached)" : ""}. A shared funder is a coordination signal, not proof of common ownership.`,
       },
     };
+  }
+
+  /* --- LP structure (who can pull the liquidity?) --- */
+  const lp = pools?.value.length
+    ? await analyzeLp(rpc, pools.value, security?.value.developerAddress ?? null, (s) => sources.push(s), gaps)
+    : null;
+  if (lp && !sources.some((s) => s.id === lp.source.id)) sources.push(lp.source);
+  if (!lp && pools?.value.length) {
+    gaps.push({ section: "LP analysis", reason: "pool accounts could not be read (see per-pool gaps)" });
   }
 
   const report: DueDiligenceReport = {
@@ -420,6 +473,7 @@ export async function runDueDiligence(
     sellability,
     pressure,
     sniper,
+    lp,
     momentum: { score: 0, band: "dormant", signals: [], combinedRead: "" },
     risk: { score: 0, band: "low", items: [], redFlags: [], confidence: "low" },
     provenFacts: [],
@@ -502,9 +556,15 @@ export function scoreRisk(r: DueDiligenceReport): void {
     const ratio = vol / totalReserve;
     if (ratio > 3) add(8, "24h volume is >3× total liquidity", `volume ${fmtUsd(vol)} vs reserve ${fmtUsd(totalReserve)} — churn/wash pattern possible`);
     if (vol === 0) add(10, "Zero 24h volume", "no trades in the last 24h", true);
-    // Dead-market exit illusion: meaningful reported liquidity but almost no
-    // trading — the quoted reserve cannot be realized by sellers in practice.
-    else if (vol < 100 && totalReserve >= 1_000) {
+    // Exit-illiquidity tiers (mutually exclusive, strongest first): headline
+    // reserve is only real if the market turns over. Established Solana
+    // tokens turn over ≥~1% of reserve/day; post-collapse zombies sit under
+    // 0.05% — at that rate the quoted reserve cannot be realized by sellers.
+    else if (ratio < 0.001 && vol < 10_000 && totalReserve >= 10_000) {
+      add(24, "Exit-illiquid: daily turnover under 0.1% of liquidity", `24h volume ${fmtUsd(vol)} against ${fmtUsd(totalReserve)} reserve (${(ratio * 100).toFixed(3)}%/day) — the headline liquidity is not realizable at market`, true);
+    } else if (ratio < 0.0025 && vol < 10_000 && totalReserve >= 10_000) {
+      add(14, "Exit-illiquid: daily turnover under 0.25% of liquidity", `24h volume ${fmtUsd(vol)} against ${fmtUsd(totalReserve)} reserve (${(ratio * 100).toFixed(3)}%/day) — exits move the market severely`);
+    } else if (vol < 100 && totalReserve >= 1_000) {
       add(12, "Dead market: negligible 24h volume despite reported liquidity", `24h volume ${fmtUsd(vol)} against ${fmtUsd(totalReserve)} reserve — the exit is largely illusory`, true);
     } else if (ratio < 0.01 && vol < 1_000) {
       add(8, "Near-dead market: 24h volume under 1% of liquidity", `24h volume ${fmtUsd(vol)} vs reserve ${fmtUsd(totalReserve)}`);
@@ -518,6 +578,18 @@ export function scoreRisk(r: DueDiligenceReport): void {
     const traders24 = (topPool.windows.h24.buyers ?? 0) + (topPool.windows.h24.sellers ?? 0);
     if (ageDays > 7 && topPool.windows.h24.buyers !== null && traders24 < 10) {
       add(6, "Fewer than 10 unique traders in 24h on the top pool", `${traders24} unique trader(s) in 24h on a ${ageDays.toFixed(0)}-day-old pool — abandoned market`);
+    }
+  }
+  // Zombie holder base: a large holder count with almost none of them
+  // trading — the holders are bagholders of a finished story, not a market.
+  // Traders are summed across pools (per-pool uniques; an upper bound, so
+  // the ratio is conservative). Established tokens sit above ~0.15%.
+  const holderCount = r.holders?.value.count ?? null;
+  if (holderCount !== null && holderCount >= 10_000 && pools.length > 0 && pools.some((p) => p.windows.h24.buyers !== null)) {
+    const tradersAll = pools.reduce((s, p) => s + (p.windows.h24.buyers ?? 0) + (p.windows.h24.sellers ?? 0), 0);
+    const activeRatio = tradersAll / holderCount;
+    if (activeRatio < 0.001) {
+      add(8, "Zombie holder base: under 0.1% of holders traded in 24h", `${tradersAll} unique trader(s) across pools vs ${holderCount.toLocaleString("en-US")} holders (${(activeRatio * 100).toFixed(3)}%) — a finished market, not an active one`);
     }
   }
 
@@ -627,6 +699,33 @@ export function scoreRisk(r: DueDiligenceReport): void {
     }
   }
 
+  // LP structure — who can pull the liquidity? (main pool by reserve)
+  const lpMain = r.lp?.value.main;
+  if (lpMain && lpMain.lpMint) {
+    const burnedLocked = (lpMain.burnedPct ?? 0) + (lpMain.lockedPct ?? 0);
+    if (lpMain.creatorLpPct !== null) {
+      if (lpMain.creatorLpPct >= 50) {
+        add(18, "Creator holds ≥50% of LP supply (unlocked)", `creator ${lpMain.creatorAddress} holds ${lpMain.creatorLpPct.toFixed(1)}% of LP in the main pool — liquidity can be removed at will`, true);
+      } else if (lpMain.creatorLpPct >= 20) {
+        add(12, "Creator holds ≥20% of LP supply (unlocked)", `creator holds ${lpMain.creatorLpPct.toFixed(1)}% of LP in the main pool`, true);
+      } else if (lpMain.creatorLpPct >= 5) {
+        add(6, "Creator holds ≥5% of LP supply", `creator holds ${lpMain.creatorLpPct.toFixed(1)}% of LP in the main pool`);
+      }
+    }
+    // Single-wallet LP dominance counts wallet holders only; program-held LP
+    // (staking/farm PDAs) is disclosed in the LP section, not scored here.
+    if (lpMain.topFreeLpHolderPct !== null && lpMain.topFreeLpHolderPct >= 50 && (lpMain.creatorLpPct === null || lpMain.topFreeLpHolderPct > lpMain.creatorLpPct)) {
+      add(8, "One wallet holds ≥50% of LP supply", `${lpMain.topFreeLpHolderPct.toFixed(1)}% of LP in a single wallet — single-point liquidity-removal risk`);
+    }
+    if (burnedLocked >= 80) {
+      add(-5, "Majority of LP burned or locked", `${burnedLocked.toFixed(1)}% of LP supply is burned (${(lpMain.burnedPct ?? 0).toFixed(1)}%) or in locker programs (${(lpMain.lockedPct ?? 0).toFixed(1)}%) — liquidity removal is largely disabled`);
+    } else if (burnedLocked >= 50) {
+      add(-3, "Half or more of LP burned or locked", `${burnedLocked.toFixed(1)}% of LP supply is burned or locked`);
+    }
+  } else if (lpMain?.kind === "pump-fun-curve" && lpMain.curveComplete === false && lpMain.curveProgressPct !== null && lpMain.curveProgressPct >= 80) {
+    add(4, "Bonding curve near graduation", `curve at ${lpMain.curveProgressPct.toFixed(1)}% — migration to PumpSwap is imminent; post-migration LP structure is not yet observable`);
+  }
+
   // Price action
   const ohlcv = r.ohlcv?.value ?? [];
   if (ohlcv.length >= 5) {
@@ -644,7 +743,7 @@ export function scoreRisk(r: DueDiligenceReport): void {
     add(4, "No website or socials listed", "token info carries no public links");
   }
 
-  const score = Math.min(100, items.reduce((s, i) => s + i.points, 0));
+  const score = Math.max(0, Math.min(100, items.reduce((s, i) => s + i.points, 0)));
   const sectionsPresent = [
     r.market,
     r.pools,
@@ -653,6 +752,7 @@ export function scoreRisk(r: DueDiligenceReport): void {
     r.ohlcv?.value.length ? r.ohlcv : null,
     r.recentTrades?.value.length ? r.recentTrades : null,
     r.sellability && r.sellability.value.status !== "unknown" ? r.sellability : null,
+    r.lp?.value.main?.lpMint || r.lp?.value.main?.kind === "pump-fun-curve" ? r.lp : null,
   ].filter(Boolean).length;
   r.risk = {
     score,
@@ -775,7 +875,13 @@ export function scoreMomentum(r: DueDiligenceReport): MomentumInfo {
       if (ohlcv.length >= 8) {
         const lastVol = ohlcv[ohlcv.length - 1].volumeUsd;
         const avg7 = ohlcv.slice(-8, -1).reduce((s, p) => s + p.volumeUsd, 0) / 7;
-        if (avg7 > 0) evidence += `; latest daily volume ${fmtUsd(lastVol)} vs prior-7d average ${fmtUsd(avg7)}`;
+        if (avg7 > 0) {
+          const ratio7 = lastVol / avg7;
+          evidence += `; latest daily volume ${fmtUsd(lastVol)} vs prior-7d average ${fmtUsd(avg7)} (×${ratio7.toFixed(2)})`;
+          if (ratio7 >= 2 || accel >= 2) {
+            evidence = `abnormal volume vs 7d baseline — ${evidence}`;
+          }
+        }
       }
     }
     signals.push({ points, maxPoints: 15, label: "Volume acceleration", evidence });
@@ -836,12 +942,18 @@ export interface Snapshot {
   momentumScore: number;
   totalReserveUsd: number | null;
   priceUsd: number | null;
+  /** Main-pool LP supply (UI units) — drops signal LP burns/withdrawals. */
+  lpSupplyUi: number | null;
+  creatorLpPct: number | null;
+  topLpHolderPct: number | null;
+  curveProgressPct: number | null;
 }
 
 export function snapshotOf(r: DueDiligenceReport): Snapshot {
   const poolSum = r.pools?.value.length ? r.pools.value.reduce((s, p) => s + (p.reserveUsd ?? 0), 0) : null;
   const totalReserve =
     poolSum !== null && r.market?.value.totalReserveUsd != null ? Math.max(poolSum, r.market.value.totalReserveUsd) : (poolSum ?? r.market?.value.totalReserveUsd ?? null);
+  const lpMain = r.lp?.value.main;
   return {
     at: r.generatedAt,
     score: r.risk.score,
@@ -849,6 +961,10 @@ export function snapshotOf(r: DueDiligenceReport): Snapshot {
     momentumScore: r.momentum.score,
     totalReserveUsd: totalReserve,
     priceUsd: r.market?.value.priceUsd ?? null,
+    lpSupplyUi: lpMain?.lpSupplyUi ?? null,
+    creatorLpPct: lpMain?.creatorLpPct ?? null,
+    topLpHolderPct: lpMain?.topLpHolderPct ?? null,
+    curveProgressPct: lpMain?.curveProgressPct ?? null,
   };
 }
 
@@ -861,6 +977,21 @@ export function diffSnapshots(prev: Snapshot, curr: Snapshot): string[] {
     if (dropPct > 20) alerts.push(`LIQUIDITY DROP: ${fmtUsd(prev.totalReserveUsd)} -> ${fmtUsd(curr.totalReserveUsd)} (-${dropPct.toFixed(1)}%)`);
   }
   if (prev.momentumScore < 60 && curr.momentumScore >= 60) alerts.push(`Momentum crossed into strong: ${prev.momentumScore} -> ${curr.momentumScore}`);
+  // LP withdrawal signals: supply shrink (burn or removal), creator share
+  // falling (creator exiting LP), top holder share collapsing.
+  if (prev.lpSupplyUi && curr.lpSupplyUi !== null && prev.lpSupplyUi > 0) {
+    const dropPct = ((prev.lpSupplyUi - curr.lpSupplyUi) / prev.lpSupplyUi) * 100;
+    if (dropPct > 10) alerts.push(`LP SUPPLY DROP: ${prev.lpSupplyUi.toFixed(2)} -> ${curr.lpSupplyUi.toFixed(2)} (-${dropPct.toFixed(1)}%) — LP burned or withdrawn since last cycle`);
+  }
+  if (prev.creatorLpPct !== null && curr.creatorLpPct !== null && prev.creatorLpPct - curr.creatorLpPct >= 10) {
+    alerts.push(`CREATOR LP SHARE FELL: ${prev.creatorLpPct.toFixed(1)}% -> ${curr.creatorLpPct.toFixed(1)}% — creator is exiting LP (liquidity withdrawal in progress?)`);
+  }
+  if (prev.topLpHolderPct !== null && curr.topLpHolderPct !== null && prev.topLpHolderPct - curr.topLpHolderPct >= 15) {
+    alerts.push(`TOP LP HOLDER SHARE FELL: ${prev.topLpHolderPct.toFixed(1)}% -> ${curr.topLpHolderPct.toFixed(1)}% — large LP position moved`);
+  }
+  if (prev.curveProgressPct !== null && prev.curveProgressPct < 100 && curr.curveProgressPct === null) {
+    alerts.push(`BONDING CURVE GONE: curve was at ${prev.curveProgressPct.toFixed(1)}% — token likely graduated/migrated or the curve pool disappeared`);
+  }
   return alerts;
 }
 
@@ -925,6 +1056,16 @@ function buildFactSeparation(r: DueDiligenceReport): void {
         : `Wallet ${w.wallet} holds none of this token [${r.walletExposure.source.id}]`,
     );
   }
+  const lpMain = r.lp?.value.main;
+  if (lpMain?.lpMint && lpMain.lpSupplyUi !== null) {
+    proven.push(
+      `LP structure (main pool): LP supply ${lpMain.lpSupplyUi.toLocaleString("en-US", { maximumFractionDigits: 2 })}; burned ${(lpMain.burnedPct ?? 0).toFixed(1)}%, locked in known locker programs ${(lpMain.lockedPct ?? 0).toFixed(1)}%, creator-held ${lpMain.creatorLpPct?.toFixed(1) ?? "n/a"}%, largest holder ${lpMain.topLpHolderPct?.toFixed(1) ?? "n/a"}% [${r.lp!.source.id}]`,
+    );
+  } else if (lpMain?.kind === "pump-fun-curve" && lpMain.curveProgressPct !== null) {
+    proven.push(
+      `Liquidity sits on a pump.fun bonding curve at ${lpMain.curveProgressPct.toFixed(1)}% of graduation (complete: ${lpMain.curveComplete ? "yes" : "no"}) — no LP token exists to pull [${r.lp!.source.id}]`,
+    );
+  }
 
   const socials = r.socials?.value;
   if (socials?.description) {
@@ -935,6 +1076,12 @@ function buildFactSeparation(r: DueDiligenceReport): void {
   }
   unproven.push("Future price, listings, liquidity additions, or burns — no onchain evidence can prove these");
   unproven.push("Momentum signals describe observed accumulation only; they do not predict future price, and early buyers can be insiders rather than informed demand");
+  if (lpMain?.lpMint && (lpMain.lockedPct ?? 0) > 0) {
+    unproven.push("LP lock duration/expiry — locker-program holdings are proven, but when they unlock is not read by this agent");
+  }
+  if (r.sniper?.value.earlyBuyerTrackRecord?.some((t) => t.holdsEstablished.length > 0)) {
+    unproven.push("Early-buyer 'smart money' quality — holding established tokens (BONK/WIF/JUP) is a weak proxy, not evidence of informed demand");
+  }
   if (sec && sec.isHoneypot === "unknown" && sell?.status !== "sellable") {
     unproven.push(
       sell?.status === "no-route"
