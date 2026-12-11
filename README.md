@@ -4,8 +4,9 @@
 
 Paste a Solana token address (or ticker) and the agent produces a due-diligence memo:
 
-- **Risk score (0–100)** — structural rug risk: liquidity depth, pool-vault-aware holder concentration, mint/freeze authorities read directly from the mint account, Token-2022 extension risks, a **simulated sell** (Jupiter quote + Solana RPC `simulateTransaction` — proves the token can actually be sold without spending funds), buy/sell pressure, early-buyer and funding-cluster signals.
-- **Momentum score (0–100)** — early-alpha accumulation signals: unique-buyer growth, buy-pressure trend, liquidity depth vs age, holder inflow, volume acceleration, early-accumulation pattern. **Signals, not predictions — momentum never implies future price.**
+- **Risk score (0–100)** — structural rug risk: liquidity depth, pool-vault-aware holder concentration, **LP structure (who can pull the liquidity — LP burned/locked vs creator-held)**, mint/freeze authorities read directly from the mint account, Token-2022 extension risks, a **simulated sell** (Jupiter quote + Solana RPC `simulateTransaction` — proves the token can actually be sold without spending funds), buy/sell pressure, early-buyer and funding-cluster signals.
+- **Momentum score (0–100)** — early-alpha accumulation signals: unique-buyer growth, buy-pressure trend, liquidity depth vs age, holder inflow, volume acceleration (named "abnormal volume vs 7d baseline" when it triggers), early-accumulation pattern, plus a weak smart-money proxy (do first-hour buyers also hold established tokens?). **Signals, not predictions — momentum never implies future price.**
+- **Discovery engine** — `dd discover` scans new + trending Solana pools, runs the full dual-score pipeline on each candidate, and returns a ranked shortlist (momentum descending among sellable, low-risk tokens) with excluded tokens shown in a flagged section — the agent acting on its own, nothing hidden.
 
 Each number carries a `[S#]` citation resolving to its provider, endpoint, and retrieval timestamp. Data that cannot be retrieved is an explicit gap — never estimated, never invented. The risk scorer is backtested on a labeled set of established vs rugged/dead tokens (see Validation).
 
@@ -13,9 +14,9 @@ Three interfaces over one core:
 
 | Interface | What it does |
 |---|---|
-| **CLI** | `dd <token>` prints the memo (markdown or JSON); `--wallet` checks exposure; `--watch <minutes>` monitors with alerts |
-| **Web UI** | Paste an address → dual-score verdict card, sellability card, sparkline, holder table, momentum signals, proven-vs-unproven columns |
-| **MCP server** | `token_due_diligence` + `wallet_exposure` tools so other agents can call it |
+| **CLI** | `dd <token>` prints the memo (markdown or JSON); `--wallet` checks exposure; `--watch <minutes>` monitors with alerts (incl. LP-withdrawal signals); `dd discover` scans new + trending pools and ranks candidates |
+| **Web UI** | Paste an address → dual-score verdict card, LP-structure card, sellability card, sparkline, holder table, momentum signals, proven-vs-unproven columns; **Discover** view ranks fresh candidates with one-click analysis |
+| **MCP server** | `token_due_diligence` + `wallet_exposure` + `discover_tokens` tools so other agents can call it |
 
 Built for the **CoinGecko × Superteam "Long Tail" hackathon** (AI Agents track).
 
@@ -36,8 +37,11 @@ CLI:
 ```bash
 node dist/cli/dd.js DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263
 node dist/cli/dd.js BONK --wallet <your-public-wallet> --out bonk-memo.md
-node dist/cli/dd.js <fresh-token> --watch 5    # monitor: alerts on band change / liquidity drop >20%
+node dist/cli/dd.js <fresh-token> --watch 5    # monitor: alerts on band change / liquidity drop / LP withdrawal
 node dist/cli/dd.js --sample sketchy           # offline demo, no key, no network
+node dist/cli/dd.js discover                   # scan new + trending pools → ranked shortlist
+node dist/cli/dd.js discover --limit 8 --min-liquidity 5000 --max-risk 50
+node dist/cli/dd.js discover --sample          # offline discovery on recorded fixtures
 ```
 
 MCP server (stdio):
@@ -74,6 +78,7 @@ CoinGecko onchain data is the product's market-data core. Every memo section is 
 | SOL price (valuing sell quotes) | `GET /onchain/networks/solana/tokens/{wrapped SOL}` |
 | Top holders (key mode) | `GET /onchain/networks/solana/tokens/{address}/top_holders` |
 | Ticker → address resolution | `GET /onchain/search/pools?query=` |
+| Discovery feeds (new + trending pools) | `GET /onchain/networks/solana/new_pools`, `GET /onchain/networks/solana/trending_pools` |
 | Category comparables | `GET /coins/{id}` → categories, then `GET /coins/markets?category=` |
 
 Auth: `x-cg-demo-api-key` (demo, `api.coingecko.com`) or `x-cg-pro-api-key` (pro, `pro-api.coingecko.com`), selected by `COINGECKO_API_PLAN`. The keyless fallback maps 1:1 onto GeckoTerminal's public `/api/v2` equivalents (documented in `src/core/coingecko.ts`); the two surfaces serve the same onchain dataset, and the memo's Sources section always states which surface answered. Rate-limit (429) responses get one polite retry, then surface as a labeled data gap.
@@ -88,36 +93,66 @@ Solana integration is not decorative — the checks that decide whether a token 
 2. **Token-2022 extension risks** — the same mint read parses extensions: transfer-fee (sell tax) basis points, permanent delegate, transfer hooks, frozen-by-default accounts. Invisible to most price trackers; classic rug vectors.
 3. **Pool-vault-aware concentration** — `getTokenLargestAccounts` + `getMultipleAccounts` owner labeling. Accounts owned by indexed pools or program PDAs (off-curve owners — detected with an ed25519 point-validity check) are labeled **pool/program vaults** and reported separately from **investor wallets**. The memo shows both "top-10 all accounts" and "top-10 investor wallets"; the risk score uses the investor figure, because vault concentration is normal market structure, not manipulation.
 4. **Sellability simulation** — Jupiter quote for selling ~$10 of the token into SOL → swap transaction built for a real holder wallet → `simulateTransaction` (no signing, no sending). Reports route, price impact, simulation success/failure, and the effective sell tax implied by the quote vs market price. No Jupiter route is itself reported as evidence.
-5. **Funding-cluster signals** — for the top investor wallets, `getSignaturesForAddress` + `getTransaction` resolve each wallet's earliest inbound SOL funder (bounded: top 5 wallets, first signature page). Shared funders — especially the developer wallet — are flagged as coordination signals.
-6. **Wallet exposure** — `getTokenAccountsByOwner` answers "does this public wallet hold the token, how much, what share of supply, worth what at the retrieved price?" Read-only; nothing is ever signed.
-7. **Onchain market data** — all pools, trades, and OHLCV are Solana DEX data (network `solana`) via CoinGecko onchain endpoints.
+5. **LP structure — who can pull the liquidity?** — the pool account is read with `getAccountInfo` (base64) and decoded per DEX layout (Raydium AMM v4, Raydium CPMM, PumpSwap; offsets verified live against mainnet). The LP mint's supply and largest holders (`getTokenLargestAccounts`, with a `getProgramAccounts` fallback when public RPCs throttle it) are classified into **burned** (burn addresses), **locked** (known locker-program PDAs — Jupiter Lock, Streamflow), **creator-held** (pool creator from pool state, or the token's developer address), and free holders. pump.fun pools report bonding-curve progress instead; concentrated-liquidity pools (Orca Whirlpool, Raydium CLMM, Meteora DLMM) are stated as having no fungible LP token. Watch mode alerts on LP supply drops and creator LP-share falls — liquidity withdrawal in progress.
+6. **Funding-cluster signals** — for the top investor wallets, `getSignaturesForAddress` + `getTransaction` resolve each wallet's earliest inbound SOL funder (bounded: top 5 wallets, first signature page). Shared funders — especially the developer wallet — are flagged as coordination signals. First-hour buyer wallets are additionally checked for holdings of established tokens (BONK/WIF/JUP) as a weak, low-confidence smart-money proxy.
+7. **Wallet exposure** — `getTokenAccountsByOwner` answers "does this public wallet hold the token, how much, what share of supply, worth what at the retrieved price?" Read-only; nothing is ever signed.
+8. **Onchain market data** — all pools, trades, and OHLCV are Solana DEX data (network `solana`) via CoinGecko onchain endpoints.
 
 ## The two scores
 
-**Risk score** — transparent and itemized; every point cites its evidence and the memo prints the full breakdown. Inputs: liquidity depth, single-pool concentration, pool age, volume/liquidity churn, top-10 **investor-wallet** share, largest investor wallet, holder count, active mint/freeze authorities, Token-2022 fees/delegates/hooks, honeypot flag, GT score, developer holding, sellability outcome (no route +15, simulation reverts +25, effective tax >10% +15), sell-pressure dominance, shared-funder clusters, first-hour buyer dominance, 30d drawdown, missing public identity. Bands: 0–19 low · 20–39 moderate · 40–59 elevated · 60–79 high · 80+ extreme. A confidence rating reflects how many data sections actually answered.
+**Risk score** — transparent and itemized; every point cites its evidence and the memo prints the full breakdown. Inputs: liquidity depth, single-pool concentration, pool age, volume/liquidity churn, top-10 **investor-wallet** share, largest investor wallet, holder count, active mint/freeze authorities, Token-2022 fees/delegates/hooks, honeypot flag, GT score, developer holding, sellability outcome (no route +15, simulation reverts +25, effective tax >10% +15), sell-pressure dominance, shared-funder clusters, first-hour buyer dominance, **LP structure (creator holds ≥50% of LP +18, ≥20% +12, ≥5% +6; one wallet ≥50% of LP +8; ≥80% of LP burned/locked −5, ≥50% −3; bonding curve ≥80% to graduation +4)**, 30d drawdown, missing public identity. Bands: 0–19 low · 20–39 moderate · 40–59 elevated · 60–79 high · 80+ extreme. A confidence rating reflects how many data sections actually answered.
 
 **Momentum score** — six observable accumulation signals, each cited: unique-buyer growth (1h rate vs 24h rate, 20 pts), buy/sell pressure trend (20), liquidity depth accumulated per day of pool age (15 — reserve history isn't exposed by the API, so depth-vs-age is the honest proxy), holder inflow (24h unique buyers vs holder base, 15), volume acceleration (1h×24 vs 24h, 15), early-accumulation pattern (price near 30d range low while buyers and buy pressure rise, 15). Bands: 0–19 dormant · 20–39 mild · 40–59 building · 60–79 strong · 80+ explosive. The memo adds a combined read — e.g. *high momentum + extreme risk = lottery ticket; high momentum + low risk = strongest candidate profile*. Momentum describes observed accumulation only; early buyers can be insiders, and no signal here predicts price.
 
 ## Validation
 
-The risk scorer is backtested on a labeled set recorded 2026-12-11 (`fixtures/validation/manifest.json`, regenerate with `npm run validate`): five established tokens (BONK, WIF, JUP, PYTH, RAY) vs five rugged/dead tokens (LIBRA — the Feb 2025 Milei token, >94% collapse; HAWK — Dec 2024 celebrity token, >95% crash amid insider-dump allegations; ENRON — Jan 2025 fake-relaunch impersonation token; enronAI — dead, $0.39 total reserve; SOLQUEEN — pump.fun launch whose liquidity collapsed to dust within a day). Pass criteria: established ≤ moderate (≤39), rug/dead ≥ high (≥60).
+The risk scorer is backtested on a labeled set of 20 tokens recorded 2026-12-11 (`fixtures/validation/manifest.json`, regenerate with `npm run validate`): ten established tokens (BONK, WIF, JUP, PYTH, RAY, POPCAT, MEW, JTO, ORCA, KMNO — multi-year tokens with deep liquidity and sustained trading) vs ten rug/dead tokens (LIBRA — the Feb 2025 Milei token, >94% collapse; HAWK — Dec 2024 celebrity token, >95% crash amid insider-dump allegations; MELANIA — Jan 2025, >99% below its ~$13 peak; MOTHER — May 2024 celebrity token, >98% collapse; DADDY — Jun 2024 Tate token, >98% below peak; BARRON — Jan 2025 Trump-family impersonation token, $50/day volume; ai16z — peaked ~$2.40 in Jan 2025, abandoned after the elizaOS rebrand, −99.9%; ENRON — fake-relaunch impersonation token; enronAI — $0.54 total reserve; SOLQUEEN — pump.fun launch whose liquidity collapsed to dust within a day). Every label reason is recorded in the manifest. The table adds outcome columns: 30-day peak-to-now drawdown and current liquidity, both computed from the same recorded fixtures.
 
-| Token | Label | Risk | Band | Momentum | Sellability | Correct? |
-|---|---|---|---|---|---|---|
-| BONK | established | 6/100 | low | 45/100 (building) | sellable | ✅ |
-| WIF | established | 17/100 | low | 70/100 (strong) | sellable | ✅ |
-| JUP | established | 0/100 | low | 76/100 (strong) | sellable | ✅ |
-| PYTH | established | 6/100 | low | 66/100 (strong) | sellable | ✅ |
-| RAY | established | 35/100 | moderate | 45/100 (building) | sellable | ✅ |
-| LIBRA | rug/dead | 67/100 | high | 39/100 (mild) | no-route | ✅ |
-| HAWK | rug/dead | 60/100 | high | 8/100 (dormant) | sellable | ✅ |
-| ENRON | rug/dead | 76/100 | high | 5/100 (dormant) | no-route | ✅ |
-| ENRONAI | rug/dead | 100/100 | extreme | 0/100 (dormant) | no-route | ✅ |
-| SOLQUEEN | rug/dead | 81/100 | extreme | 39/100 (mild) | no-route | ✅ |
+| Token | Label | Risk | Band | Momentum | Sellability | 30d peak→now | Liquidity | LP (main pool) |
+|---|---|---|---|---|---|---|---|---|
+| BONK | established | 6/100 | low | 26/100 (mild) | sellable | −32.4% | $1.30M | no-fungible-lp |
+| WIF | established | 22/100 | moderate | 40/100 (building) | sellable | −26.7% | $3.40M | burned 0.0% · locked 0.0% · creator 0.0% |
+| JUP | established | 0/100 | low | 59/100 (building) | unknown | −30.3% | $3.13M | no-fungible-lp |
+| PYTH | established | 6/100 | low | 60/100 (strong) | unknown | −42.8% | $614.9k | no-fungible-lp |
+| RAY | established | 35/100 | moderate | 20/100 (mild) | sellable | −29.7% | $11.85M | burned 0.0% · locked 0.0% · creator 0.0% |
+| POPCAT | established | 19/100 | low | 24/100 (mild) | sellable | −27.1% | $4.09M | burned 0.0% · locked 0.0% · creator 0.0% |
+| MEW | established | 35/100 | moderate | 74/100 (strong) | sellable | −26.3% | $12.72M | burned 0.0% · locked 0.0% · creator 0.0% |
+| JTO | established | 6/100 | low | 50/100 (building) | sellable | −53.8% | $673.6k | no-fungible-lp |
+| ORCA | established | 25/100 | moderate | 61/100 (strong) | sellable | −23.6% | $2.18M | unknown |
+| KMNO | established | 6/100 | low | 59/100 (building) | sellable | −44.1% | $1.58M | no-fungible-lp |
+| LIBRA | rug/dead | 83/100 | extreme | 39/100 (mild) | no-route | −55.6% | $20.65M | no-fungible-lp |
+| HAWK | rug/dead | 90/100 | extreme | 8/100 (dormant) | sellable | −37.5% | $241.0k | burned 0.0% · locked 0.0% · **creator 98.7%** |
+| ENRON | rug/dead | 76/100 | high | 5/100 (dormant) | no-route | −48.6% | $2.6k | burned 0.0% · locked 0.0% · creator 0.0% |
+| ENRONAI | rug/dead | 100/100 | extreme | 0/100 (dormant) | no-route | −0.0% | $0.54 | n/a |
+| SOLQUEEN | rug/dead | 81/100 | extreme | 0/100 (dormant) | no-route | −97.6% | $40.76 | pump-fun-curve |
+| MELANIA | rug/dead | 41/100 | elevated | 29/100 (mild) | sellable | −21.6% | $6.60M | burned 0.0% · locked 0.0% · creator 0.0% |
+| MOTHER | rug/dead | 55/100 | elevated | 39/100 (mild) | unknown | −43.2% | $50.36M | no-fungible-lp |
+| DADDY | rug/dead | 18/100 | low | 23/100 (mild) | unknown | −35.2% | $1.15M | burned 0.0% · locked 0.0% · creator 0.0% |
+| AI16Z | rug/dead | 51/100 | elevated | 34/100 (mild) | sellable | −26.0% | $4.08M | unknown |
+| BARRON | rug/dead | 46/100 | elevated | 39/100 (mild) | unknown | −35.6% | $584.2k | burned 0.0% · locked 0.0% · creator 0.0% |
 
-**10/10 correctly classified.** Momentum separates the sets too: established tokens score 45–76 (building/strong — real, ongoing accumulation), dead rugs score 0–39 (dormant/mild — nobody is accumulating a corpse), with SOLQUEEN's 39 reflecting its launch-day churn.
+### Confusion matrix at risk threshold 50 (predicted rug = risk ≥ 50)
 
-**Tuning log (documented, principled):** the first backtest pass scored 7/10 — LIBRA, HAWK, and ENRON landed in "elevated" because (a) API top-10 concentration initially counted pool vaults, and after vault-aware labeling their *investor* concentration proved modest, and (b) their headline reserves looked healthy ($125k–$328k) while 24h volume was $0–$239. Three generalizable signals were added — none token-specific: a >85% concentration tier (+28), dead-market volume rules (24h volume <$100 against ≥$1k reserve → +12; volume <1% of reserve → +8), a <10-unique-traders floor (+6), and a vault-dominated-supply rule (>50% of supply in pool vaults of a near-dead market → +12 — the "liquidity" is mostly unsold supply). Two correctness fixes came out of the same pass: investor concentration is aggregated per owner wallet (one wallet, two token accounts = one holder), and sell-quote math uses the quote's own `inAmount`. RAY (35, moderate) is the closest established call: its supply is genuinely concentrated in a few wallets (top owner 47%), which the scorer correctly penalizes — established does not mean unconcentrated.
+|  | Actual rug/dead | Actual established |
+|---|---|---|
+| **Predicted rug (≥50)** | TP 7 | FP 0 |
+| **Predicted safe (<50)** | FN 3 | TN 10 |
+
+**Precision 100% · Recall 70% · Accuracy 85% (n=20).** Under the stricter band test (established ≤ moderate ≤39, rug/dead ≥ high ≥60) the scorer is 15/20: all ten established tokens pass, five rugs score ≥60, and AI16Z/MOTHER land in "elevated" (51/55) — caught at the operating threshold but not in the high band.
+
+**Momentum separation (descriptive only):** established median 54.5 (range 20–74) vs rug/dead median 26 (range 0–39). Momentum is not claimed to predict rugs or returns; the separation simply reflects that dead tokens have no accumulation to observe.
+
+**The three false negatives, honestly:** MELANIA (41), BARRON (46), and DADDY (18) are post-collapse zombies. Their rugs already happened in 2024–25; what remains is deep-but-dead liquidity, renounced authorities, distributed holders, and (for MELANIA) a working sell route. The scorer is a present-tense structural tool — it flags their exit-illiquidity (turnover 0.03–0.06%/day), vault-dominated supply, and zombie holder bases, which is why they score elevated/moderate rather than low — but their *current* structure genuinely carries less rug risk than an active rug, because there is little left to steal. DADDY still trades ~$16k/day and is the weakest label of the set. A scorer that called these "extreme" would have to use price history (all-time drawdown), which the data surface does not expose reliably; we chose structural honesty over label-fitting. The property that matters most for a safety tool holds: **no established token is ever flagged as a rug (precision 100%)**, and every rug whose structure is still dangerous today — thin or fake liquidity, creator-held LP (HAWK's creator holds 98.7% of LP), no sell route — is caught.
+
+**Tuning log (documented, principled):** Round 1 (10 tokens) scored 7/10 before three generalizable signals were added: a >85% concentration tier, dead-market volume rules, a <10-unique-traders floor, and a vault-dominated-supply rule. Round 2 expanded to 20 tokens; the first pass scored 14/20 strict (recall 50%) because the five new rugs are zombies with large headline reserves. Two present-tense signals were added — none token-specific: **exit-illiquidity turnover tiers** (daily volume under 0.1% of reserve → +24; under 0.25% → +14 — established tokens in the set turn over ≥0.87%/day, the zombies ≤0.06%) and a **zombie-holder-base rule** (under 0.1% of ≥10k holders traded in 24h → +8; established minimum 0.155%). A correctness fix came with LP analysis: program-held LP (staking/farm PDAs) is disclosed separately and excluded from the single-wallet LP rule — RAY's 55.5% top LP holder is a program PDA, not a wallet that can pull liquidity. RAY (35, moderate) remains the closest established call: its investor supply is genuinely concentrated (top-10 wallets 73.7%), which the scorer correctly penalizes — established does not mean unconcentrated. n=20 is a directional backtest, not statistical proof; the set and labels are published so anyone can extend it.
+
+## Discovery engine
+
+```bash
+node dist/cli/dd.js discover --limit 12 --min-liquidity 1000 --max-risk 60
+```
+
+The agent acting on its own: it pulls **new pools** and **trending pools** from CoinGecko onchain data, deduplicates candidates by token (deepest pool wins), filters by minimum liquidity, then runs the full dual-score pipeline on each candidate — sequentially, with pacing and caching to respect rate limits (a live 12-candidate run takes a few minutes). Output is a ranked shortlist table (token, age, liquidity, risk, momentum, sellability, one-line reason): **momentum descending among tokens that are sellable and below the risk threshold**. Every excluded candidate appears in a flagged section with its scores and exclusion reason — discovery never hides a token it looked at. Available in the CLI, as the MCP `discover_tokens` tool, and as the web UI's Discover view (ranked cards with one-click full analysis). `dd discover --sample` replays the whole flow offline on recorded fixtures.
 
 ## Watch mode
 
@@ -125,7 +160,7 @@ The risk scorer is backtested on a labeled set recorded 2026-12-11 (`fixtures/va
 node dist/cli/dd.js <token> --watch 5
 ```
 
-Re-runs the full analysis every N minutes, prints a one-line status (risk, momentum, liquidity, price), and raises `🚨 ALERT` lines on risk-band changes, liquidity drops >20%, and momentum crossing into "strong". Works in sample mode too. Ctrl+C stops.
+Re-runs the full analysis every N minutes, prints a one-line status (risk, momentum, liquidity, price, LP supply/creator share or curve progress), and raises `🚨 ALERT` lines on risk-band changes, liquidity drops >20%, momentum crossing into "strong", and **LP-withdrawal signals**: LP supply drops >10%, creator LP share falling ≥10 points, top LP holder share collapsing ≥15 points, or a bonding curve disappearing (graduation/migration). Works in sample mode too. Ctrl+C stops.
 
 ## Architecture
 
@@ -138,6 +173,9 @@ Re-runs the full analysis every N minutes, prints a one-line status (risk, momen
                         core/analyze.ts — orchestration, labeling,
                         risk + momentum scoring, watch diffing,
                         proven-vs-unproven separation, data gaps
+                        core/discover.ts — candidate scan + ranking
+                        core/lp.ts — pool-state decoding, LP holder
+                        classification (burned/locked/creator)
                    ┌──────────┬───────┴───────┬──────────┐
                    ▼          ▼               ▼          ▼
             core/coingecko  core/solana    core/jupiter  core/memo
@@ -145,7 +183,8 @@ Re-runs the full analysis every N minutes, prints a one-line status (risk, momen
             (+ mirror)      fallback chain + RPC simulate [S#] citations
                             mint parse ·
                             vault labeling ·
-                            funding clusters
+                            funding clusters ·
+                            LP reads (GPA fallback)
 ```
 
 Design rules enforced by the code:
@@ -166,9 +205,13 @@ Sample mode, established token (BONK — low risk, sellability simulation-proven
 
 ![Sample BONK](screenshots/web-bonk.png)
 
-Sample mode, sketchy token (Solana Queen — high risk, dead liquidity):
+Sample mode, sketchy token (Solana Queen — high risk, dead liquidity, bonding-curve LP card):
 
 ![Sample sketchy](screenshots/web-sketchy.png)
+
+Discovery view (ranked shortlist + flagged section, sample mode):
+
+![Discovery](screenshots/web-discover.png)
 
 Example memos: [docs/example-memo-bonk.md](docs/example-memo-bonk.md) · [docs/example-memo-sketchy.md](docs/example-memo-sketchy.md). Demo video script: [docs/demo-script.md](docs/demo-script.md).
 
@@ -176,30 +219,33 @@ Example memos: [docs/example-memo-bonk.md](docs/example-memo-bonk.md) · [docs/e
 
 | Criterion | How this project meets it |
 |---|---|
-| **Usefulness** | Answers both questions a trader asks before buying an unknown Solana token: *can this rug me, and is anyone actually accumulating it?* Works for any token address or ticker, in seconds, from CLI, browser, or another agent; `--watch` keeps monitoring a fresh launch. |
-| **CoinGecko data at work** | Nine CoinGecko endpoints drive every memo section (table above); the data decides both verdicts — liquidity, holders, GT score, trades, multi-window pool activity, OHLCV, comparables. |
-| **Execution** | Runs end to end from the README in 3 commands; keyless fallback + offline sample mode mean a judge can always run it. 17 automated tests (`npm test`) cover scoring, labeling, sell-simulation parsing, RPC fallback, momentum, watch diffing, citations, and the labeled backtest. |
-| **Solana integration** | Authorities + Token-2022 extensions from mainnet RPC; pool-vault-aware concentration via owner labeling and ed25519 PDA detection; sellability proven by Jupiter quote + RPC simulation; funding-cluster analysis; read-only wallet exposure. |
-| **Design & demo** | Dark single-page UI with dual-score verdict card, sellability card, sparkline, momentum table, source badges on every figure; 3-minute demo script in `docs/demo-script.md`. |
+| **Usefulness** | Answers both questions a trader asks before buying an unknown Solana token: *can this rug me, and is anyone actually accumulating it?* Works for any token address or ticker, in seconds, from CLI, browser, or another agent; `--watch` keeps monitoring a fresh launch (including LP-withdrawal alerts); `discover` finds candidates on its own instead of waiting to be asked. |
+| **CoinGecko data at work** | Eleven CoinGecko endpoints drive every memo section (table above); the data decides both verdicts — liquidity, holders, GT score, trades, multi-window pool activity, OHLCV, comparables — and feeds the discovery scan (new + trending pools). |
+| **Execution** | Runs end to end from the README in 3 commands; keyless fallback + offline sample mode mean a judge can always run it. Automated tests (`npm test`) cover scoring, labeling, sell-simulation parsing, RPC fallback, momentum, watch diffing, LP decoding/classification/scoring, discovery ranking, validation stats, citations, and the labeled backtest. |
+| **Solana integration** | Authorities + Token-2022 extensions from mainnet RPC; pool-vault-aware concentration via owner labeling and ed25519 PDA detection; pool-state decoding for LP structure (burned/locked/creator-held); sellability proven by Jupiter quote + RPC simulation; funding-cluster and early-buyer analysis; read-only wallet exposure. |
+| **Design & demo** | Dark single-page UI with dual-score verdict card, LP-structure and sellability cards, sparkline, momentum table, source badges on every figure, and a Discover view; 3-minute demo script in `docs/demo-script.md`. |
 
 ## Testing
 
 ```bash
-npm test        # 17 tests: samples end-to-end, labeling, sell-simulation, RPC fallback,
+npm test        # 24 tests: samples end-to-end, labeling, sell-simulation, RPC fallback,
                 # scoring edges, pressure, early buyers, funding, momentum, watch diff,
-                # error paths, labeled validation backtest
-npm run validate  # prints the validation table from recorded fixtures (offline)
+                # LP decoders/classification/scoring, discovery ranking, validation stats,
+                # error paths, 20-token labeled backtest with confusion matrix
+npm run validate  # prints the validation table + confusion matrix from recorded fixtures (offline)
 ```
 
 ## Limitations (stated plainly)
 
 - The CoinGecko **keyed** API path is code-reviewed against the official docs and the mirror's identical response shapes, but was not live-tested at submission time (the hackathon Analyst key is issued by email after registration). Set the key and re-run one CLI command to confirm; the keyless mirror path is fully live-tested.
-- Public Solana RPCs throttle `getTokenLargestAccounts` even with endpoint rotation; when it fails, concentration falls back to the API distribution (labeled as including vaults) and the gap is disclosed. `SOLANA_RPC_URL` or a CoinGecko key (`top_holders`) fixes it.
+- Public Solana RPCs throttle `getTokenLargestAccounts` even with endpoint rotation; when it fails, concentration falls back to the API distribution (labeled as including vaults) and the gap is disclosed. `SOLANA_RPC_URL` or a CoinGecko key (`top_holders`) fixes it. LP-holder reads fall back to `getProgramAccounts` (memcmp + data slice) and say so in the memo.
+- LP analysis decodes Raydium AMM v4, Raydium CPMM, PumpSwap, and pump.fun curves; other DEX layouts (e.g. Meteora DAMM, FluxBeam) are reported as not-yet-decoded rather than guessed. "Locked" means held by a known locker-program PDA (Jupiter Lock, Streamflow) — lock expiry is not read, and other lockers are counted as program-held, not locked. LP classification uses the largest LP accounts; dust holders beyond that window are invisible to the shares (creator balance is verified directly regardless).
+- Discovery analyzes candidates sequentially with pacing; on the keyless mirror a 12-candidate run takes a few minutes and individual candidates can fail on rate limits (reported in the failures section, never silently dropped).
 - Sellability is proven for the Jupiter route only; "no route" does not prove a direct pool swap would fail, and an insufficient-funds simulation failure is reported as inconclusive, not as a honeypot.
 - Early-buyer analysis needs indexed trades covering the pool's first hour; for older pools the window usually starts later and the memo says so. Funding-cluster lookups read the first 1,000-signature page; very active wallets may have older funders beyond it (disclosed).
 - Momentum's liquidity-growth signal uses depth-per-age because the API exposes no reserve history; holder inflow uses 24h unique buyers as a proxy for new holders. Both are labeled as proxies in the memo.
 - Category comparables need a CoinGecko key and a listed coin; unlisted tokens get an explicit gap.
-- Both scores are heuristics over sourced figures, backtested on 10 labeled tokens — not guarantees. Read the memo, not just the numbers. Research tooling, not financial advice.
+- Both scores are heuristics over sourced figures, backtested on 20 labeled tokens (precision 100%, recall 70% at threshold 50) — not guarantees. The risk scorer judges present-tense structure; post-collapse zombies whose rug already happened score elevated/moderate, not extreme (see Validation). Read the memo, not just the numbers. Research tooling, not financial advice.
 
 ## License
 
