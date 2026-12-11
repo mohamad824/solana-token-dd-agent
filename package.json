@@ -12,7 +12,8 @@
     "web": "node dist/web/server.js",
     "mcp": "node dist/mcp/server.js",
     "test": "tsc -p tsconfig.test.json && node --test dist-test/test/dd.test.js",
-    "fixtures:capture": "node scripts/capture-fixtures.mjs"
+    "fixtures:capture": "node scripts/capture-fixtures.mjs DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 fixtures/bonk BONK && node scripts/capture-fixtures.mjs EruZxq4mKNF1xTyHEjN5qEBifDuSDrUjp6bGB6skpump fixtures/sketchy SOLQUEEN",
+    "validate": "node scripts/validate.mjs"
   },
   "engines": {
     "node": ">=20"

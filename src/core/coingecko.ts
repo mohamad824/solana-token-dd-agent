@@ -251,24 +251,34 @@ export class MarketDataProvider {
     );
     const pools = value.data.map((p) => {
       const a = p.attributes;
-      const txns = ((a.transactions as Attrs | undefined)?.h24 ?? {}) as Attrs;
+      const txnsAll = (a.transactions ?? {}) as Attrs;
+      const volAll = (a.volume_usd ?? {}) as Attrs;
+      const pcAll = (a.price_change_percentage ?? {}) as Attrs;
       const rel = p.relationships ?? {};
       const stripNet = (id?: string) => (id ? id.replace(/^solana_/, "") : null);
+      const win = (k: "h1" | "h6" | "h24") => {
+        const t = (txnsAll[k] ?? {}) as Attrs;
+        return {
+          volumeUsd: num(volAll[k]),
+          buys: num(t.buys),
+          sells: num(t.sells),
+          buyers: num(t.buyers),
+          sellers: num(t.sellers),
+          priceChangePct: num(pcAll[k]),
+        };
+      };
+      const h24 = win("h24");
       return {
         address: str(a.address) ?? "",
         name: str(a.name) ?? "",
         dexId: rel.dex?.data?.id ?? null,
         reserveUsd: num(a.reserve_in_usd),
-        volume24hUsd: num((a.volume_usd as Attrs | undefined)?.h24),
+        volume24hUsd: h24.volumeUsd,
         fdvUsd: num(a.fdv_usd),
         marketCapUsd: num(a.market_cap_usd),
-        priceChange24hPct: num((a.price_change_percentage as Attrs | undefined)?.h24),
-        txns24h: {
-          buys: num(txns.buys),
-          sells: num(txns.sells),
-          buyers: num(txns.buyers),
-          sellers: num(txns.sellers),
-        },
+        priceChange24hPct: h24.priceChangePct,
+        txns24h: { buys: h24.buys, sells: h24.sells, buyers: h24.buyers, sellers: h24.sellers },
+        windows: { h1: win("h1"), h6: win("h6"), h24 },
         createdAt: str(a.pool_created_at),
         baseTokenAddress: stripNet(rel.base_token?.data?.id),
         quoteTokenAddress: stripNet(rel.quote_token?.data?.id),
@@ -362,6 +372,17 @@ export class MarketDataProvider {
       }
     }
     return { value: [...seen.values()].sort((a, b) => (b.reserveUsd ?? 0) - (a.reserveUsd ?? 0)), source };
+  }
+
+  /** SOL/USD price (wrapped SOL token price) — used to value Jupiter sell quotes. */
+  async getSolPriceUsd(): Promise<Sourced<number | null>> {
+    const WSOL = "So11111111111111111111111111111111111111112";
+    const { value, source } = await this.get<Envelope<{ attributes: Attrs }>>(
+      `/onchain/networks/solana/tokens/${WSOL}`,
+      `/networks/solana/tokens/${WSOL}`,
+      "solToken",
+    );
+    return { value: num(value.data.attributes.price_usd), source };
   }
 
   /**

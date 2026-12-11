@@ -48,9 +48,11 @@ export function renderMemo(r: DueDiligenceReport): string {
   lines.push(`- **Generated:** ${r.generatedAt}`);
   lines.push(`- **Data mode:** ${r.providerMode === "coingecko" ? "CoinGecko API (live)" : r.providerMode === "sample" ? "SAMPLE fixtures (recorded responses — not live)" : "GeckoTerminal public mirror of CoinGecko onchain data (keyless, live)"}`);
   lines.push(`- **Verdict:** **${BAND_LABEL[r.risk.band]}** — risk score **${r.risk.score}/100**, confidence ${r.risk.confidence}`);
+  lines.push(`- **Momentum:** **${r.momentum.score}/100 (${r.momentum.band.toUpperCase()})** — accumulation signals only, not a price prediction`);
+  lines.push(`- **Combined read:** ${r.momentum.combinedRead}`);
   lines.push("");
   lines.push(
-    "> Every figure below carries a [S#] citation. The Sources section at the end maps each citation to its provider, endpoint, and retrieval time. Figures that could not be retrieved are listed under Data gaps — they are never estimated.",
+    "> Every figure below carries a [S#] citation. The Sources section at the end maps each citation to its provider, endpoint, and retrieval time. Figures that could not be retrieved are listed under Data gaps — they are never estimated. Momentum signals describe observed accumulation; they do not imply future price.",
   );
   lines.push("");
 
@@ -88,8 +90,21 @@ export function renderMemo(r: DueDiligenceReport): string {
     const h = r.holders.value;
     const s = `[${r.holders.source.id}]`;
     lines.push(`| Holders | ${num(h.count)} | ${s} |`);
-    lines.push(`| Top-10 holder share | ${pct(h.top10Pct)} | ${s} |`);
+    lines.push(`| Top-10 holder share (API, all accounts) | ${pct(h.top10Pct)} | ${s} |`);
   }
+  if (r.concentration?.value.labelingAvailable) {
+    const c = r.concentration.value;
+    const s = `[${r.concentration.source.id}]`;
+    lines.push(`| Top-10 investor-wallet share (excl. vaults) | ${pct(c.top10InvestorPct)} | ${s} |`);
+    lines.push(`| Vault share among largest accounts | ${pct(c.vaultSharePct)} | ${s} |`);
+  }
+  if (r.sellability) {
+    const sell = r.sellability.value;
+    const s = `[${r.sellability.source.id}]`;
+    lines.push(`| Sellability (simulated) | ${sell.status} | ${s} |`);
+    if (sell.effectiveTaxPct !== null) lines.push(`| Effective sell tax (est.) | ${pct(sell.effectiveTaxPct)} | ${s} |`);
+  }
+  lines.push(`| Momentum score | ${r.momentum.score}/100 (${r.momentum.band}) | see Momentum section |`);
   if (sec?.gtScore !== null && sec?.gtScore !== undefined) {
     // GT score comes from token info (same source as holders), not the RPC mint read.
     lines.push(`| GT trust score | ${sec.gtScore.toFixed(1)}/100 | [${(r.holders ?? r.security)!.source.id}] |`);
@@ -128,7 +143,21 @@ export function renderMemo(r: DueDiligenceReport): string {
   } else {
     lines.push("_Holder distribution unavailable — see Data gaps._");
   }
-  if (r.largestAccounts && r.largestAccounts.value.length > 0) {
+  if (r.concentration && r.concentration.value.labeledAccounts.length > 0) {
+    const c = r.concentration.value;
+    lines.push("");
+    lines.push(
+      c.labelingAvailable
+        ? `Largest token accounts, labeled by owner (Solana RPC [${r.concentration.source.id}]): top-10 all accounts **${pct(c.top10AllPct)}** · top-10 investor wallets **${pct(c.top10InvestorPct)}** · labeled vaults **${pct(c.vaultSharePct)}**. Concentration on a pool vault is normal market structure, not manipulation; concentration in investor wallets is the rug-relevant figure, and the risk score uses it.`
+        : `Largest token accounts (Solana RPC [${r.concentration.source.id}]); owner labeling unavailable, so vaults cannot be separated from investor wallets here.`,
+    );
+    lines.push("");
+    lines.push("| Account | Kind | Balance | % of supply | Owner |");
+    lines.push("|---|---|---|---|---|");
+    for (const a of c.labeledAccounts.slice(0, 10)) {
+      lines.push(`| \`${a.address}\` | ${a.kind} | ${num(a.uiAmount)} | ${pct(a.pctOfSupply, 2)} | ${a.owner ? `\`${a.owner}\`` : "n/a"} |`);
+    }
+  } else if (r.largestAccounts && r.largestAccounts.value.length > 0) {
     lines.push("");
     lines.push(`Largest token accounts (Solana RPC cross-check [${r.largestAccounts.source.id}]):`);
     lines.push("");
@@ -137,6 +166,43 @@ export function renderMemo(r: DueDiligenceReport): string {
     for (const a of r.largestAccounts.value.slice(0, 10)) {
       lines.push(`| \`${a.address}\` | ${num(a.uiAmount)} | ${pct(a.pctOfSupply, 2)} |`);
     }
+  }
+  lines.push("");
+
+  /* Sellability */
+  lines.push("## Sellability (simulated sale)");
+  lines.push("");
+  if (r.sellability) {
+    const sell = r.sellability.value;
+    const s = `[${r.sellability.source.id}]`;
+    const statusLabel =
+      sell.status === "sellable"
+        ? "✅ SELLABLE — simulated sale succeeded"
+        : sell.status === "no-route"
+          ? "🚩 NO SELL ROUTE via Jupiter"
+          : sell.status === "simulation-failed"
+            ? "🚩 SELL SIMULATION REVERTED"
+            : "⚠️ INCONCLUSIVE";
+    lines.push(`- **Status:** ${statusLabel} ${s}`);
+    if (sell.sellAmountUi !== null) {
+      const usdSize = sell.marketPriceUsd !== null ? sell.sellAmountUi * sell.marketPriceUsd : null;
+      lines.push(`- Simulated sale size: ~${num(sell.sellAmountUi)} tokens${usdSize !== null ? ` (≈${usd(usdSize)} at the retrieved price; sized at ~$10 or half the simulated seller's balance, whichever is smaller)` : ""} ${s}`);
+    }
+    if (sell.simulatedSeller) lines.push(`- Simulated seller (real holder wallet): \`${sell.simulatedSeller}\` ${s}`);
+    if (sell.quote) {
+      lines.push(`- Jupiter quote: ${sell.quote.inAmountRaw} raw units → ${sell.quote.outAmountSol.toFixed(6)} SOL via ${sell.quote.routeLabels.join(" → ") || "n/a"} (slippage tolerance ${sell.quote.slippageBps / 100}%) ${s}`);
+    }
+    if (sell.impliedPriceUsd !== null) lines.push(`- Implied sell price: ${price(sell.impliedPriceUsd)} vs market ${price(sell.marketPriceUsd)} ${s}`);
+    if (sell.priceImpactPct !== null) lines.push(`- Quoted price impact: ${pct(sell.priceImpactPct, 3)} ${s}`);
+    if (sell.shortfallPct !== null) lines.push(`- Total shortfall vs market price: ${pct(sell.shortfallPct)} ${s}`);
+    if (sell.effectiveTaxPct !== null) lines.push(`- Effective sell tax estimate (shortfall beyond price impact): **${pct(sell.effectiveTaxPct)}** ${s}`);
+    if (sell.simulation) {
+      lines.push(`- Simulation: ${sell.simulation.ok ? "succeeded" : `failed — ${sell.simulation.err ?? "unknown error"}`}${sell.simulation.unitsConsumed !== null ? ` (${num(sell.simulation.unitsConsumed)} compute units)` : ""} ${s}`);
+    }
+    lines.push(`- ${sell.note}`);
+    lines.push("- Method: Jupiter quote → swap transaction built for the simulated seller → Solana RPC `simulateTransaction`. Nothing was signed or sent.");
+  } else {
+    lines.push("_Sellability check unavailable — see Data gaps._");
   }
   lines.push("");
 
@@ -182,19 +248,63 @@ export function renderMemo(r: DueDiligenceReport): string {
   }
   lines.push("");
 
-  /* Activity */
-  lines.push("## Recent activity");
+  /* Activity + pressure */
+  lines.push("## Recent activity & buy/sell pressure");
   lines.push("");
   if (r.recentTrades && r.recentTrades.value.length > 0) {
     const trades = r.recentTrades.value;
-    const buys = trades.filter((x) => x.kind === "buy").length;
-    const sells = trades.filter((x) => x.kind === "sell").length;
     const s = `[${r.recentTrades.source.id}]`;
-    lines.push(`- Last ${trades.length} indexed trades: ${buys} buys / ${sells} sells ${s}`);
     lines.push(`- Most recent trade: ${trades[0].blockTimestamp} (${trades[0].kind}, ${usd(trades[0].volumeUsd)}) — tx \`${trades[0].txHash}\` ${s}`);
-  } else {
-    lines.push("_Trade data unavailable — see Data gaps._");
   }
+  if (r.pressure) {
+    const p = r.pressure.value;
+    const s = `[${r.pressure.source.id}]`;
+    lines.push(`- Analyzed window: last ${p.tradesAnalyzed} indexed trades (${p.windowFrom ?? "n/a"} → ${p.windowTo ?? "n/a"}) ${s}`);
+    lines.push(`- Buys ${p.buyCount} (${usd(p.buyVolumeUsd)}) vs sells ${p.sellCount} (${usd(p.sellVolumeUsd)}) — buy share **${pct(p.buySharePct)}** of analyzed volume ${s}`);
+    lines.push(`- Unique buyers ${p.uniqueBuyers} vs unique sellers ${p.uniqueSellers} ${s}`);
+    if (p.largestSellSharePct !== null) lines.push(`- Largest single sell: ${pct(p.largestSellSharePct)} of analyzed sell volume ${s}`);
+  } else {
+    lines.push("_Trade pressure data unavailable — see Data gaps._");
+  }
+  lines.push("");
+
+  /* Sniper / insider signals */
+  lines.push("## Early-buyer & funding-cluster signals");
+  lines.push("");
+  if (r.sniper) {
+    const sn = r.sniper.value;
+    const s = `[${r.sniper.source.id}]`;
+    if (sn.earlyBuyerVolumeSharePct !== null) {
+      lines.push(`- First-hour buyers (${sn.earlyBuyerCount ?? "n/a"} wallets) account for **${pct(sn.earlyBuyerVolumeSharePct)}** of analyzed buy volume ${s}`);
+    } else {
+      lines.push(`- Early-buyer share unavailable: ${sn.earlyBuyerGap ?? "insufficient trade history"} ${s}`);
+    }
+    lines.push(`- Funding clusters checked across ${sn.walletsChecked} top investor wallet(s) ${s}`);
+    if (sn.fundingClusters.length > 0) {
+      for (const c of sn.fundingClusters) {
+        lines.push(`- 🚩 ${c.wallets.length} top wallet(s) share earliest funder \`${c.funder}\`${c.funderIsDeveloper ? " — this funder is the token's developer wallet" : ""} ${s}`);
+      }
+    } else {
+      lines.push(`- No shared-funder cluster found among the checked wallets ${s}`);
+    }
+    lines.push(`- ${sn.fundingNote}`);
+  } else {
+    lines.push("_Sniper/funding signals unavailable — see Data gaps._");
+  }
+  lines.push("");
+
+  /* Momentum */
+  lines.push("## Momentum signals (early alpha)");
+  lines.push("");
+  lines.push(`Momentum score: **${r.momentum.score}/100 (${r.momentum.band.toUpperCase()})**. Signals, not predictions — momentum describes observed accumulation and does not imply future price.`);
+  lines.push("");
+  lines.push("| Signal | Points | Evidence |");
+  lines.push("|---|---|---|");
+  for (const sig of r.momentum.signals) {
+    lines.push(`| ${sig.label} | ${sig.points}/${sig.maxPoints} | ${sig.evidence} |`);
+  }
+  lines.push("");
+  lines.push(`**Combined read (momentum ${r.momentum.score} × risk ${r.risk.score}):** ${r.momentum.combinedRead}`);
   lines.push("");
 
   /* Comparables */

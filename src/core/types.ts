@@ -50,6 +50,15 @@ export interface MarketFigures {
   totalSupply: number | null;
 }
 
+export interface PoolWindow {
+  volumeUsd: number | null;
+  buys: number | null;
+  sells: number | null;
+  buyers: number | null;
+  sellers: number | null;
+  priceChangePct: number | null;
+}
+
 export interface PoolInfo {
   address: string;
   name: string;
@@ -60,6 +69,8 @@ export interface PoolInfo {
   marketCapUsd: number | null;
   priceChange24hPct: number | null;
   txns24h: { buys: number | null; sells: number | null; buyers: number | null; sellers: number | null };
+  /** Multi-window activity (h1/h6/h24) for momentum + pressure signals. */
+  windows: { h1: PoolWindow; h6: PoolWindow; h24: PoolWindow };
   createdAt: string | null;
   baseTokenAddress: string | null;
   quoteTokenAddress: string | null;
@@ -79,6 +90,94 @@ export interface LargestAccount {
   uiAmount: number | null;
   /** Share of total supply in percent, computed from sourced supply. */
   pctOfSupply: number | null;
+}
+
+export type AccountKind = "pool-vault" | "program-vault" | "investor" | "unknown";
+
+export interface LabeledAccount extends LargestAccount {
+  /** Wallet/program owning this token account (null when not retrieved). */
+  owner: string | null;
+  kind: AccountKind;
+  /** Why the account was labeled this way (cited evidence, in words). */
+  labelReason: string;
+}
+
+export interface ConcentrationInfo {
+  /** Top-10 share across all largest accounts (includes pool vaults). */
+  top10AllPct: number | null;
+  /** Top-10 share counting investor wallets only (pool/program vaults excluded). */
+  top10InvestorPct: number | null;
+  /** Largest single investor wallet share. */
+  largestInvestorPct: number | null;
+  largestInvestorWallet: string | null;
+  /** Share of supply held in labeled pool/program vaults among largest accounts. */
+  vaultSharePct: number | null;
+  labeledAccounts: LabeledAccount[];
+  /** True when owner labeling actually ran (false = figures fall back to API distribution). */
+  labelingAvailable: boolean;
+}
+
+export interface SellabilityInfo {
+  status: "sellable" | "no-route" | "simulation-failed" | "unknown";
+  sellAmountUi: number | null;
+  simulatedSeller: string | null;
+  quote: { inAmountRaw: string; outAmountSol: number; routeLabels: string[]; slippageBps: number } | null;
+  simulation: { ok: boolean; err: string | null; unitsConsumed: number | null; logTail: string[] } | null;
+  impliedPriceUsd: number | null;
+  marketPriceUsd: number | null;
+  /** Total shortfall of the quote vs market price, percent. */
+  shortfallPct: number | null;
+  priceImpactPct: number | null;
+  /** Shortfall not explained by quoted price impact — an estimate of sell tax/fees. */
+  effectiveTaxPct: number | null;
+  note: string;
+}
+
+export interface PressureInfo {
+  /** Trades analyzed (recent indexed trades of the top pool). */
+  tradesAnalyzed: number;
+  windowFrom: string | null;
+  windowTo: string | null;
+  buyCount: number;
+  sellCount: number;
+  buyVolumeUsd: number | null;
+  sellVolumeUsd: number | null;
+  /** Buy share of analyzed volume, percent. */
+  buySharePct: number | null;
+  uniqueBuyers: number;
+  uniqueSellers: number;
+  /** Largest single sell as share of total sell volume, percent. */
+  largestSellSharePct: number | null;
+}
+
+export interface SniperInfo {
+  /** Share of analyzed buy volume from wallets whose first buy fell in the pool's first hour. */
+  earlyBuyerVolumeSharePct: number | null;
+  earlyBuyerCount: number | null;
+  /** Why the early-buyer figure is unavailable, when it is. */
+  earlyBuyerGap: string | null;
+  fundingClusters: Array<{
+    funder: string;
+    wallets: string[];
+    funderIsDeveloper: boolean;
+  }>;
+  walletsChecked: number;
+  fundingNote: string;
+}
+
+export interface MomentumSignal {
+  points: number;
+  maxPoints: number;
+  label: string;
+  evidence: string;
+}
+
+export interface MomentumInfo {
+  score: number;
+  band: "dormant" | "mild" | "building" | "strong" | "explosive";
+  signals: MomentumSignal[];
+  /** Human-readable combined read of momentum vs risk. */
+  combinedRead: string;
 }
 
 export interface SecurityInfo {
@@ -154,6 +253,11 @@ export interface DueDiligenceReport {
   comparables: Sourced<Comparable[]> | null;
   socials: Sourced<{ websites: string[]; twitter: string | null; telegram: string | null; discord: string | null; description: string | null }> | null;
   walletExposure: Sourced<WalletExposure> | null;
+  concentration: Sourced<ConcentrationInfo> | null;
+  sellability: Sourced<SellabilityInfo> | null;
+  pressure: Sourced<PressureInfo> | null;
+  sniper: Sourced<SniperInfo> | null;
+  momentum: MomentumInfo;
   risk: {
     score: number;
     band: "low" | "moderate" | "elevated" | "high" | "extreme";

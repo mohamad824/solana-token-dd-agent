@@ -28,8 +28,13 @@ function fixturesDir(): string {
   throw new Error("fixtures/ directory not found — run from the project root");
 }
 
-export function loadSampleFixtures(name: SampleName): { market: Map<string, unknown>; rpc: Map<string, unknown> } {
-  const dir = join(fixturesDir(), name);
+function readIfExists(dir: string, file: string): unknown | undefined {
+  const p = join(dir, file);
+  return existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : undefined;
+}
+
+/** Load a fixture set from an arbitrary directory (sample + validation sets). */
+export function loadFixturesFromDir(dir: string): { market: Map<string, unknown>; rpc: Map<string, unknown>; jupiter: Map<string, unknown> } {
   const read = (file: string): unknown => JSON.parse(readFileSync(join(dir, file), "utf8"));
   const market = new Map<string, unknown>([
     ["token", read("token.json")],
@@ -39,10 +44,40 @@ export function loadSampleFixtures(name: SampleName): { market: Map<string, unkn
     ["trades", read("trades.json")],
     ["search", read("search.json")],
   ]);
+  const solToken = readIfExists(dir, "sol-token.json");
+  if (solToken !== undefined) market.set("solToken", solToken);
   const rpc = new Map<string, unknown>([
     ["rpcMint", read("rpc-mint.json")],
     ["rpcLargest", read("rpc-largest.json")],
     ["rpcWallet", read("rpc-wallet.json")],
   ]);
-  return { market, rpc };
+  const owners = readIfExists(dir, "rpc-owners.json");
+  if (owners !== undefined) rpc.set("rpcOwners", owners);
+  const simulate = readIfExists(dir, "rpc-simulate.json");
+  if (simulate !== undefined) rpc.set("rpcSimulate", simulate);
+  // Per-address signature/tx fixtures for funding-cluster checks.
+  const sigs = readIfExists(dir, "rpc-signatures.json") as Record<string, unknown> | undefined;
+  if (sigs) for (const [addr, body] of Object.entries(sigs)) rpc.set(`rpcSignatures:${addr}`, body);
+  const txs = readIfExists(dir, "rpc-txs.json") as Record<string, unknown> | undefined;
+  if (txs) for (const [sig, body] of Object.entries(txs)) rpc.set(`rpcTx:${sig}`, body);
+  const jupiter = new Map<string, unknown>();
+  const jupQuote = readIfExists(dir, "jup-quote.json");
+  if (jupQuote !== undefined) jupiter.set("jupQuote", jupQuote);
+  const jupSwap = readIfExists(dir, "jup-swap.json");
+  if (jupSwap !== undefined) jupiter.set("jupSwap", jupSwap);
+  return { market, rpc, jupiter };
+}
+
+export function loadSampleFixtures(name: SampleName): { market: Map<string, unknown>; rpc: Map<string, unknown>; jupiter: Map<string, unknown> } {
+  return loadFixturesFromDir(join(fixturesDir(), name));
+}
+
+export function validationFixturesDir(): string {
+  let dir = dirname(fileURLToPath(import.meta.url));
+  for (let i = 0; i < 5; i++) {
+    const candidate = join(dir, "fixtures", "validation");
+    if (existsSync(join(candidate, "manifest.json"))) return candidate;
+    dir = dirname(dir);
+  }
+  throw new Error("fixtures/validation directory not found");
 }

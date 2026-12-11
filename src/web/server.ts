@@ -6,6 +6,7 @@ import { createServer } from "node:http";
 import { isSolanaAddress, runDueDiligence } from "../core/analyze.js";
 import { providerFromEnv } from "../core/coingecko.js";
 import { loadSampleFixtures, SAMPLE_TOKENS, type SampleName } from "../core/fixtures.js";
+import { JupiterClient } from "../core/jupiter.js";
 import { SolanaRpc } from "../core/solana.js";
 import { PAGE_HTML } from "./page.js";
 
@@ -43,7 +44,7 @@ const server = createServer(async (req, res) => {
       if (sample === "bonk" || sample === "sketchy") {
         const name = sample as SampleName;
         const fx = loadSampleFixtures(name);
-        const report = await runDueDiligence(providerFromEnv(fx.market), new SolanaRpc(undefined, fx.rpc), SAMPLE_TOKENS[name].address, { wallet });
+        const report = await runDueDiligence(providerFromEnv(fx.market), new SolanaRpc(undefined, fx.rpc), SAMPLE_TOKENS[name].address, { wallet, jupiter: new JupiterClient(fx.jupiter) });
         return json(res, 200, report);
       }
 
@@ -55,7 +56,7 @@ const server = createServer(async (req, res) => {
         address = found.value[0].address;
       }
       if (wallet && !isSolanaAddress(wallet)) return json(res, 400, { error: "wallet is not a valid Solana address" });
-      const report = await runDueDiligence(provider, new SolanaRpc(), address, { wallet });
+      const report = await runDueDiligence(provider, new SolanaRpc(), address, { wallet, jupiter: new JupiterClient() });
       return json(res, 200, report);
     }
 

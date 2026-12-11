@@ -4,7 +4,7 @@ export const PAGE_HTML = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Solana Token DD Agent — grounded due diligence</title>
+<title>Solana Token DD — Early Alpha & Rug Detection Agent</title>
 <style>
   :root{
     --bg:#0b0f14; --panel:#121922; --panel2:#0f151e; --line:#1f2b3a;
@@ -64,7 +64,7 @@ export const PAGE_HTML = `<!doctype html>
 <body>
 <header><div class="wrap head">
   <div class="brand"><div class="logo">DD</div>
-    <div><h1>Solana Token DD Agent</h1><div class="sub">Grounded due diligence for any Solana token — every figure cited</div></div>
+    <div><h1>Solana Token DD — Early Alpha &amp; Rug Detection</h1><div class="sub">Risk score + momentum signals for any Solana token — every figure cited, sellability simulated</div></div>
   </div>
   <div class="attrib">Market data by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a> · Solana mainnet RPC</div>
 </div></header>
@@ -114,11 +114,15 @@ function render(r){
   const t=r.token.value,m=r.market?.value,sec=r.security?.value;
   const bandLabel={low:"LOW RISK",moderate:"MODERATE RISK",elevated:"ELEVATED RISK",high:"HIGH RISK",extreme:"EXTREME RISK"}[r.risk.band];
   let h="";
-  h+='<section class="card" style="margin-top:16px"><div class="verdict"><div><div class="score">'+r.risk.score+'<span style="font-size:18px;color:var(--muted)">/100</span></div></div>'
-    +'<div><span class="band band-'+r.risk.band+'">'+bandLabel+'</span>'
+  const momLabel={dormant:"DORMANT",mild:"MILD",building:"BUILDING",strong:"STRONG",explosive:"EXPLOSIVE"}[r.momentum.band];
+  h+='<section class="card" style="margin-top:16px"><div class="verdict">'
+    +'<div><div class="sub">RUG RISK</div><div class="score">'+r.risk.score+'<span style="font-size:18px;color:var(--muted)">/100</span></div></div>'
+    +'<div><div class="sub">MOMENTUM</div><div class="score" style="color:var(--accent)">'+r.momentum.score+'<span style="font-size:18px;color:var(--muted)">/100</span></div></div>'
+    +'<div><span class="band band-'+r.risk.band+'">'+bandLabel+'</span> <span class="band" style="background:#123324;color:var(--green)">MOMENTUM '+momLabel+'</span>'
     +'<div style="margin-top:8px"><strong>'+esc(t.name||"Unknown")+" ("+esc(t.symbol||"?")+')</strong> · confidence '+esc(r.risk.confidence)+"</div>"
     +'<div class="mono">'+esc(t.address)+"</div>"
-    +'<div class="sub">Generated '+esc(r.generatedAt)+" · mode: "+esc(r.providerMode)+"</div></div></div>";
+    +'<div class="sub">Generated '+esc(r.generatedAt)+" · mode: "+esc(r.providerMode)+"</div></div></div>"
+    +'<p style="margin:10px 0 0"><strong>Combined read:</strong> '+esc(r.momentum.combinedRead)+"</p>";
   if(r.risk.redFlags.length)h+='<ul class="tight flags">'+r.risk.redFlags.map(f=>"<li>🚩 "+esc(f)+"</li>").join("")+"</ul>";
   else h+='<p class="ok">No red flags triggered by the scoring rules. That is not a safety guarantee.</p>';
   h+='<details><summary style="cursor:pointer;color:var(--muted)">Risk score breakdown</summary><ul class="tight">'
@@ -130,13 +134,20 @@ function render(r){
     h+="<dt>Price</dt><dd>"+prc(m.priceUsd)+s+"</dd><dt>Market cap</dt><dd>"+usd(m.marketCapUsd)+s+"</dd><dt>FDV</dt><dd>"+usd(m.fdvUsd)+s
       +"</dd><dt>Total liquidity</dt><dd>"+usd(m.totalReserveUsd)+s+"</dd><dt>24h volume</dt><dd>"+usd(m.volume24hUsd)+s+"</dd><dt>Total supply</dt><dd>"+num(m.totalSupply)+s+"</dd>";}
   if(r.holders)h+="<dt>Holders</dt><dd>"+num(r.holders.value.count)+src(r.holders.source)+"</dd>";
+  if(r.concentration?.value?.labelingAvailable)h+="<dt>Top-10 investor share</dt><dd>"+pct(r.concentration.value.top10InvestorPct)+src(r.concentration.source)+"</dd>";
+  if(r.sellability)h+="<dt>Sellability</dt><dd>"+esc(r.sellability.value.status)+src(r.sellability.source)+"</dd>";
   if(sec&&sec.gtScore!=null)h+="<dt>GT trust score</dt><dd>"+sec.gtScore.toFixed(1)+"/100"+src((r.holders||r.security).source)+"</dd>";
   h+="</dl></section>";
 
   h+='<section class="card"><h2>Price history (30d)'+(r.ohlcv?src(r.ohlcv.source):"")+"</h2>"+sparkline(r.ohlcv?.value)+"</section>";
 
   h+='<section class="card"><h2>Holder concentration'+(r.holders?src(r.holders.source):"")+"</h2>"+holderBar(r.holders?.value);
-  if(r.largestAccounts?.value?.length){
+  if(r.concentration?.value?.labeledAccounts?.length){
+    const c=r.concentration.value;
+    h+='<div class="sub" style="margin-top:8px">Top-10 all accounts '+pct(c.top10AllPct)+" · top-10 investor wallets "+pct(c.top10InvestorPct)+" · vaults "+pct(c.vaultSharePct)+" (pool-vault-aware, Solana RPC)"+src(r.concentration.source)+"</div>"
+      +'<table style="margin-top:6px"><tr><th>Largest account</th><th>Kind</th><th>% supply</th></tr>'
+      +c.labeledAccounts.slice(0,6).map(a=>'<tr><td class="mono">'+esc(a.address.slice(0,10))+"…"+esc(a.address.slice(-6))+"</td><td>"+esc(a.kind)+"</td><td>"+pct(a.pctOfSupply,2)+"</td></tr>").join("")+"</table>";
+  } else if(r.largestAccounts?.value?.length){
     h+='<table style="margin-top:10px"><tr><th>Largest account</th><th>% supply</th></tr>'
       +r.largestAccounts.value.slice(0,5).map(a=>'<tr><td class="mono">'+esc(a.address.slice(0,10))+"…"+esc(a.address.slice(-6))+"</td><td>"+pct(a.pctOfSupply,2)+"</td></tr>").join("")+"</table>"
       +'<div class="sub">Cross-check via Solana RPC'+src(r.largestAccounts.source)+"</div>";
@@ -153,7 +164,40 @@ function render(r){
     if(sec.developerHoldingPct!=null)h+="<dt>Developer holds</dt><dd>"+pct(sec.developerHoldingPct,2)+"</dd>";
     h+="</dl>";
   } else h+='<div class="sub">Unavailable — see data gaps.</div>';
-  h+="</section></div>";
+  h+="</section>";
+
+  h+='<section class="card"><h2>Sellability — simulated sale'+(r.sellability?src(r.sellability.source):"")+"</h2>";
+  if(r.sellability){
+    const sell=r.sellability.value;
+    const st={sellable:'<span class="ok">✅ SELLABLE — simulation succeeded</span>',"no-route":'<span class="bad">🚩 NO JUPITER SELL ROUTE</span>',"simulation-failed":'<span class="bad">🚩 SIMULATION REVERTED</span>',unknown:'<span class="warn">⚠️ INCONCLUSIVE</span>'}[sell.status];
+    h+='<dl class="kv"><dt>Status</dt><dd>'+st+"</dd>";
+    if(sell.quote)h+="<dt>Route</dt><dd>"+esc(sell.quote.routeLabels.join(" → "))+"</dd><dt>Quote out</dt><dd>"+sell.quote.outAmountSol.toFixed(6)+" SOL</dd>";
+    if(sell.priceImpactPct!=null)h+="<dt>Price impact</dt><dd>"+pct(sell.priceImpactPct,3)+"</dd>";
+    if(sell.effectiveTaxPct!=null)h+="<dt>Effective sell tax (est.)</dt><dd>"+pct(sell.effectiveTaxPct)+"</dd>";
+    if(sell.simulation)h+="<dt>Simulation</dt><dd>"+(sell.simulation.ok?"succeeded":"failed")+"</dd>";
+    h+='</dl><div class="sub" style="margin-top:8px">'+esc(sell.note)+" Nothing was signed or sent.</div>";
+  } else h+='<div class="sub">Unavailable — see data gaps.</div>';
+  h+="</section>";
+
+  h+='<section class="card"><h2>Buy/sell pressure &amp; insider signals'+(r.pressure?src(r.pressure.source):"")+"</h2>";
+  if(r.pressure){
+    const p=r.pressure.value;
+    h+='<dl class="kv"><dt>Buy share of volume</dt><dd>'+pct(p.buySharePct)+"</dd><dt>Buys / sells</dt><dd>"+p.buyCount+" / "+p.sellCount
+      +"</dd><dt>Unique buyers / sellers</dt><dd>"+p.uniqueBuyers+" / "+p.uniqueSellers+"</dd>";
+    if(p.largestSellSharePct!=null)h+="<dt>Largest single sell</dt><dd>"+pct(p.largestSellSharePct)+" of sell volume</dd>";
+    h+="</dl>";
+  }
+  if(r.sniper){
+    const sn=r.sniper.value;
+    if(sn.earlyBuyerVolumeSharePct!=null)h+='<div class="sub" style="margin-top:8px">First-hour buyers: '+pct(sn.earlyBuyerVolumeSharePct)+" of analyzed buy volume ("+(sn.earlyBuyerCount??"n/a")+" wallets)</div>";
+    else if(sn.earlyBuyerGap)h+='<div class="sub" style="margin-top:8px">Early-buyer share unavailable: '+esc(sn.earlyBuyerGap)+"</div>";
+    if(sn.fundingClusters.length)h+='<ul class="tight">'+sn.fundingClusters.map(c=>'<li>🚩 '+c.wallets.length+' top wallet(s) share funder <span class="mono">'+esc(c.funder.slice(0,10))+"…</span>"+(c.funderIsDeveloper?" (developer wallet)":"")+"</li>").join("")+"</ul>";
+    else h+='<div class="sub" style="margin-top:8px">No shared-funder cluster among '+sn.walletsChecked+" checked top wallets.</div>";
+  }
+  h+="</section>";
+
+  h+='<section class="card"><h2>Momentum signals — early alpha</h2><div class="sub" style="margin-bottom:8px">Signals, not predictions — momentum does not imply future price.</div><table><tr><th>Signal</th><th>Points</th><th>Evidence</th></tr>'
+    +r.momentum.signals.map(s=>"<tr><td>"+esc(s.label)+"</td><td>"+s.points+"/"+s.maxPoints+"</td><td>"+esc(s.evidence)+"</td></tr>").join("")+"</table></section></div>";
 
   h+='<section class="card" style="margin-top:16px"><h2>Liquidity &amp; pools'+(r.pools?src(r.pools.source):"")+"</h2>";
   if(r.pools?.value?.length){

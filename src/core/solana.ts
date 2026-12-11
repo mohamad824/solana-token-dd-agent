@@ -1,14 +1,22 @@
 /**
- * Solana mainnet read-only RPC client.
+ * Solana mainnet read-only RPC client with a multi-endpoint fallback chain.
  *
  * Used for the checks market-data APIs cannot prove on their own:
  *  - mint / freeze authority read directly from the mint account
  *  - Token-2022 extension risks (transfer fees, permanent delegate,
  *    transfer hooks, frozen-by-default accounts)
- *  - largest token accounts (cross-check of holder concentration)
+ *  - largest token accounts (cross-check of holder concentration) plus
+ *    owner labeling so pool vaults are not mistaken for investor wallets
  *  - wallet exposure (does a given public wallet hold this token?)
+ *  - funding-cluster lookups (earliest inbound funder of a wallet)
+ *  - transaction simulation for the sellability check (never sent)
  *
- * Everything here is a read. No signing, no transactions.
+ * Everything here is a read or a simulation. No signing, no transactions.
+ *
+ * Endpoint chain: SOLANA_RPC_URL (when set) first, then public endpoints.
+ * Calls rotate to the next endpoint on 429 / 5xx / network failure with
+ * backoff, so a throttled public endpoint degrades gracefully instead of
+ * failing the whole section.
  */
 import type { LargestAccount, Sourced, SourceRef, WalletExposure } from "./types.js";
 
@@ -35,60 +43,221 @@ export interface MintInfo {
   defaultAccountFrozen: boolean | null;
 }
 
+export interface AccountOwnerInfo {
+  /** Token account address. */
+  address: string;
+  /** Wallet/program that owns the token account (parsed info.owner). */
+  owner: string | null;
+  /** Program that owns the account itself (token program id). */
+  programOwner: string | null;
+}
+
+export interface SignatureInfo {
+  signature: string;
+  blockTime: number | null;
+  err: unknown;
+}
+
+export interface SimulationResult {
+  /** null when the simulation succeeded. */
+  err: string | null;
+  logs: string[];
+  unitsConsumed: number | null;
+}
+
 const TOKEN_PROGRAM = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA";
 const TOKEN_2022_PROGRAM = "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb";
+
+export const DEFAULT_RPC_ENDPOINTS = [
+  "https://api.mainnet-beta.solana.com",
+  "https://solana-rpc.publicnode.com",
+  "https://solana.api.onfinality.io/public",
+];
+
+export function rpcEndpointChain(explicitUrl?: string): string[] {
+  const chain: string[] = [];
+  const push = (u?: string) => {
+    if (u && !chain.includes(u)) chain.push(u);
+  };
+  push(explicitUrl ?? process.env.SOLANA_RPC_URL);
+  for (const u of DEFAULT_RPC_ENDPOINTS) push(u);
+  return chain;
+}
+
+/* ------------------------------------------------------------------ */
+/* ed25519 on-curve check (PDA detection).                             */
+/* A token account whose owner is off-curve is owned by a program      */
+/* (pool vault / custodian PDA), not by a normal investor wallet.      */
+/* ------------------------------------------------------------------ */
+
+const BASE58_ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+
+export function base58Decode(s: string): Uint8Array | null {
+  if (s.length === 0) return null;
+  const bytes: number[] = [0];
+  for (const ch of s) {
+    const idx = BASE58_ALPHABET.indexOf(ch);
+    if (idx < 0) return null;
+    let carry = idx;
+    for (let i = 0; i < bytes.length; i++) {
+      carry += bytes[i] * 58;
+      bytes[i] = carry & 0xff;
+      carry >>= 8;
+    }
+    while (carry > 0) {
+      bytes.push(carry & 0xff);
+      carry >>= 8;
+    }
+  }
+  // Leading '1's encode leading zero bytes.
+  let zeros = 0;
+  while (zeros < s.length && s[zeros] === "1") zeros++;
+  if (bytes.length === 1 && bytes[0] === 0) return new Uint8Array(zeros); // all-'1' string = zero bytes
+  const out = new Uint8Array(zeros + bytes.length);
+  for (let i = 0; i < bytes.length; i++) out[zeros + i] = bytes[bytes.length - 1 - i];
+  return out;
+}
+
+const ED_P = (1n << 255n) - 19n;
+const ED_D = (() => {
+  // d = -121665 / 121666 (mod p)
+  const inv = modPow(121666n, ED_P - 2n, ED_P);
+  return (ED_P - ((121665n * inv) % ED_P)) % ED_P;
+})();
+
+function modPow(base: bigint, exp: bigint, mod: bigint): bigint {
+  let result = 1n;
+  let b = ((base % mod) + mod) % mod;
+  let e = exp;
+  while (e > 0n) {
+    if (e & 1n) result = (result * b) % mod;
+    b = (b * b) % mod;
+    e >>= 1n;
+  }
+  return result;
+}
+
+/** True when the 32-byte value decompresses to a valid ed25519 point. */
+export function isOnCurve(pubkey: string): boolean {
+  const bytes = base58Decode(pubkey);
+  if (!bytes || bytes.length !== 32) return false;
+  // y-coordinate: little-endian with the sign bit of x in the top bit.
+  let y = 0n;
+  for (let i = 31; i >= 0; i--) {
+    const b = i === 31 ? bytes[i] & 0x7f : bytes[i];
+    y = (y << 8n) | BigInt(b);
+  }
+  if (y >= ED_P) return false;
+  // x^2 = (y^2 - 1) / (d*y^2 + 1); a point exists iff x^2 is a quadratic residue.
+  const y2 = (y * y) % ED_P;
+  const num = (y2 + ED_P - 1n) % ED_P;
+  const den = (ED_D * y2 + 1n) % ED_P;
+  if (den === 0n) return false;
+  const x2 = (num * modPow(den, ED_P - 2n, ED_P)) % ED_P;
+  if (x2 === 0n) return true;
+  // Legendre symbol: x2^((p-1)/2) == 1  <=>  residue exists.
+  return modPow(x2, (ED_P - 1n) / 2n, ED_P) === 1n;
+}
+
+/* ------------------------------------------------------------------ */
+
+type FetchFn = typeof fetch;
 
 export class SolanaRpc {
   private sourceCounter = 100; // keep RPC citations visually distinct (S101+)
   private readonly sampleBodies: Map<string, unknown> | null;
+  private readonly endpoints: string[];
+  private readonly fetchFn: FetchFn;
+  /** Index of the last endpoint that answered; tried first on the next call. */
+  private stickyIndex = 0;
 
-  constructor(
-    private readonly url: string = process.env.SOLANA_RPC_URL || "https://api.mainnet-beta.solana.com",
-    sampleBodies?: Map<string, unknown>,
-  ) {
+  constructor(url?: string, sampleBodies?: Map<string, unknown>, fetchFn?: FetchFn) {
     this.sampleBodies = sampleBodies ?? null;
+    this.endpoints = rpcEndpointChain(url);
+    this.fetchFn = fetchFn ?? fetch;
   }
 
-  private nextSource(method: string): SourceRef {
+  /** Endpoint URLs in the order they will be tried (for tests/diagnostics). */
+  endpointChain(): string[] {
+    return [...this.endpoints];
+  }
+
+  private nextSource(method: string, endpointHost?: string): SourceRef {
     this.sourceCounter += 1;
     return {
       id: `S${this.sourceCounter}`,
       provider: this.sampleBodies ? "Bundled sample fixture (recorded RPC response)" : "Solana mainnet RPC",
-      endpoint: method,
+      endpoint: endpointHost ? `${method} @ ${endpointHost}` : method,
       retrievedAt: new Date().toISOString(),
       ...(this.sampleBodies ? { sample: true } : {}),
     };
   }
 
+  private static hostOf(url: string): string {
+    try {
+      return new URL(url).host;
+    } catch {
+      return url;
+    }
+  }
+
   private async call<T>(method: string, params: unknown[], fixtureKey: string): Promise<Sourced<T>> {
-    const source = this.nextSource(method);
     if (this.sampleBodies) {
+      const source = this.nextSource(method);
       const body = this.sampleBodies.get(fixtureKey) as { result?: T; error?: { message?: string } } | undefined;
       if (!body) throw new RpcError(`No sample fixture for ${fixtureKey}`, method);
       if (body.error) throw new RpcError(body.error.message ?? "RPC error", method);
       return { value: body.result as T, source };
     }
-    let res: Response;
-    try {
-      res = await fetch(this.url, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
-        signal: AbortSignal.timeout(20_000),
-      });
-    } catch (err) {
-      throw new RpcError(`Network error calling ${method}: ${(err as Error).message}`, method);
+
+    const order = this.endpoints.map((_, i) => (this.stickyIndex + i) % this.endpoints.length);
+    let lastError: RpcError | null = null;
+    // Two rounds over the chain: public endpoints throttle per-method in
+    // short windows, so a second round after a pause often succeeds.
+    for (let round = 0; round < 2; round++) {
+      if (round > 0) await new Promise((r) => setTimeout(r, 4_000));
+      for (let attempt = 0; attempt < order.length; attempt++) {
+        const idx = order[attempt];
+        const url = this.endpoints[idx];
+        const host = SolanaRpc.hostOf(url);
+        if (attempt > 0) await new Promise((r) => setTimeout(r, 350 * attempt));
+        let res: Response;
+        try {
+          res = await this.fetchFn(url, {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+            signal: AbortSignal.timeout(20_000),
+          });
+        } catch (err) {
+          lastError = new RpcError(`Network error calling ${method} @ ${host}: ${(err as Error).message}`, method);
+          continue;
+        }
+        // 403 from public endpoints usually means "method blocked on free tier" — rotate.
+        if (res.status === 429 || res.status === 403 || res.status >= 500) {
+          lastError = new RpcError(
+            `${method} failed @ ${host}: ${res.status === 429 ? "rate limited (HTTP 429)" : `HTTP ${res.status}`}`,
+            method,
+          );
+          continue;
+        }
+        if (!res.ok) throw new RpcError(`${method} failed @ ${host}: HTTP ${res.status}`, method);
+        const body = (await res.json()) as { result?: T; error?: { code?: number; message?: string } };
+        if (body.error) {
+          const code = body.error.code ?? 0;
+          const msg = body.error.message ?? "RPC error";
+          // Throttling / transient node errors rotate; deterministic errors do not.
+          if (code === 429 || code === -32029 || code === -32602 || /too many requests|rate limit|request blocked/i.test(msg)) {
+            lastError = new RpcError(`${method} failed @ ${host}: rate limited (${msg})`, method);
+            continue;
+          }
+          throw new RpcError(`${method} failed @ ${host}: ${msg}`, method);
+        }
+        this.stickyIndex = idx;
+        return { value: body.result as T, source: this.nextSource(method, host) };
+      }
     }
-    if (!res.ok) {
-      const hint = res.status === 429 ? "rate limited by the public RPC — set SOLANA_RPC_URL to your own endpoint" : `HTTP ${res.status}`;
-      throw new RpcError(`${method} failed: ${hint}`, method);
-    }
-    const body = (await res.json()) as { result?: T; error?: { code?: number; message?: string } };
-    if (body.error) {
-      const hint = body.error.code === 429 ? "rate limited by the public RPC — set SOLANA_RPC_URL to your own endpoint" : (body.error.message ?? "RPC error");
-      throw new RpcError(`${method} failed: ${hint}`, method);
-    }
-    return { value: body.result as T, source };
+    throw lastError ?? new RpcError(`${method} failed on all ${order.length} RPC endpoints`, method);
   }
 
   async getMintInfo(mint: string): Promise<Sourced<MintInfo>> {
@@ -162,6 +331,24 @@ export class SolanaRpc {
     };
   }
 
+  /** Owner wallet of each token account (for pool-vault labeling). */
+  async getAccountOwners(addresses: string[]): Promise<Sourced<AccountOwnerInfo[]>> {
+    const { value, source } = await this.call<{
+      value: Array<{ owner?: string; data?: { parsed?: { info?: { owner?: string } } } } | null>;
+    }>("getMultipleAccounts", [addresses, { encoding: "jsonParsed" }], "rpcOwners");
+    return {
+      source,
+      value: addresses.map((address, i) => {
+        const acc = value.value[i];
+        return {
+          address,
+          owner: acc?.data?.parsed?.info?.owner ?? null,
+          programOwner: acc?.owner ?? null,
+        };
+      }),
+    };
+  }
+
   /** Read-only: does `wallet` hold `mint`, how much, what share of supply? */
   async getWalletExposure(wallet: string, mint: string, supplyUi: number | null, priceUsd: number | null): Promise<Sourced<WalletExposure>> {
     const { value, source } = await this.call<{
@@ -191,4 +378,78 @@ export class SolanaRpc {
       },
     };
   }
+
+  async getSignatures(address: string, limit = 1000): Promise<Sourced<SignatureInfo[]>> {
+    const { value, source } = await this.call<Array<{ signature: string; blockTime: number | null; err: unknown }>>(
+      "getSignaturesForAddress",
+      [address, { limit }],
+      `rpcSignatures:${address}`,
+    );
+    return { source, value: value.map((s) => ({ signature: s.signature, blockTime: s.blockTime, err: s.err })) };
+  }
+
+  /** Parsed transaction with pre/post SOL balances (funding-cluster analysis). */
+  async getTransaction(signature: string): Promise<Sourced<ParsedTx | null>> {
+    const { value, source } = await this.call<ParsedTx | null>(
+      "getTransaction",
+      [signature, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0 }],
+      `rpcTx:${signature}`,
+    );
+    return { source, value };
+  }
+
+  /** Simulate a base64 transaction. Never signs, never sends. */
+  async simulateTransaction(txBase64: string): Promise<Sourced<SimulationResult>> {
+    const { value, source } = await this.call<{ value: { err: unknown; logs: string[] | null; unitsConsumed?: number } }>(
+      "simulateTransaction",
+      [txBase64, { encoding: "base64", sigVerify: false, replaceRecentBlockhash: true, commitment: "processed" }],
+      "rpcSimulate",
+    );
+    const err = value.value.err;
+    return {
+      source,
+      value: {
+        err: err === null || err === undefined ? null : typeof err === "string" ? err : JSON.stringify(err),
+        logs: value.value.logs ?? [],
+        unitsConsumed: typeof value.value.unitsConsumed === "number" ? value.value.unitsConsumed : null,
+      },
+    };
+  }
+}
+
+export interface ParsedTx {
+  blockTime: number | null;
+  meta: {
+    fee: number;
+    preBalances: number[];
+    postBalances: number[];
+    err: unknown;
+  } | null;
+  transaction: {
+    message: {
+      accountKeys: Array<{ pubkey: string; signer?: boolean; writable?: boolean } | string>;
+    };
+  };
+}
+
+/**
+ * Identify the wallet that funded `wallet` in its earliest known transaction:
+ * the account (other than the wallet itself) whose SOL balance dropped most,
+ * ignoring the network fee when the wallet paid it itself. Returns null when
+ * the transaction does not show an inbound funder.
+ */
+export function funderFromTx(tx: ParsedTx | null, wallet: string): string | null {
+  if (!tx?.meta) return null;
+  const keys = tx.transaction.message.accountKeys.map((k) => (typeof k === "string" ? k : k.pubkey));
+  const wi = keys.indexOf(wallet);
+  if (wi < 0) return null;
+  const walletDelta = (tx.meta.postBalances[wi] ?? 0) - (tx.meta.preBalances[wi] ?? 0);
+  if (walletDelta <= 0) return null; // no inbound SOL in this tx
+  let best: { key: string; delta: number } | null = null;
+  for (let i = 0; i < keys.length; i++) {
+    if (i === wi) continue;
+    const delta = (tx.meta.postBalances[i] ?? 0) - (tx.meta.preBalances[i] ?? 0);
+    if (delta < 0 && (best === null || delta < best.delta)) best = { key: keys[i], delta };
+  }
+  return best?.key ?? null;
 }

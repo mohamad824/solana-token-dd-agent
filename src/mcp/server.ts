@@ -15,6 +15,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 import { isSolanaAddress, runDueDiligence } from "../core/analyze.js";
 import { providerFromEnv } from "../core/coingecko.js";
+import { JupiterClient } from "../core/jupiter.js";
 import { renderMemo } from "../core/memo.js";
 import { SolanaRpc } from "../core/solana.js";
 
@@ -33,7 +34,7 @@ async function resolveAddress(query: string): Promise<string> {
 
 server.tool(
   "token_due_diligence",
-  "Run grounded due diligence on a Solana token: liquidity, holder concentration, mint/freeze authorities (read from Solana RPC), Token-2022 extension risks, price history, recent trades, and category comparables — from CoinGecko onchain data. Returns a memo where every figure carries a source citation, a 0-100 risk score with itemized evidence, red flags, and a proven-vs-unproven separation. Use before buying, recommending, or trading an unfamiliar Solana token.",
+  "Run grounded due diligence on a Solana token (early alpha & rug detection): liquidity, pool-vault-aware holder concentration, mint/freeze authorities (read from Solana RPC), Token-2022 extension risks, a simulated sell via Jupiter + RPC simulation (proves sellability without spending funds), buy/sell pressure, early-buyer and funding-cluster signals, price history, and category comparables — from CoinGecko onchain data. Returns a memo where every figure carries a source citation, a 0-100 risk score AND a 0-100 momentum (accumulation-signals) score with itemized evidence, red flags, and a proven-vs-unproven separation. Momentum signals are not price predictions. Use before buying, recommending, or trading an unfamiliar Solana token.",
   {
     token: z.string().describe("Solana token mint address, or a ticker/name to resolve via pool search (e.g. BONK)"),
     wallet: z.string().optional().describe("Optional public Solana wallet address for a read-only exposure check"),
@@ -41,7 +42,7 @@ server.tool(
   },
   async ({ token, wallet, format }) => {
     const address = await resolveAddress(token);
-    const report = await runDueDiligence(providerFromEnv(), new SolanaRpc(), address, { wallet });
+    const report = await runDueDiligence(providerFromEnv(), new SolanaRpc(), address, { wallet, jupiter: new JupiterClient() });
     const text = format === "json" ? JSON.stringify(report, null, 2) : renderMemo(report);
     return { content: [{ type: "text", text }] };
   },
