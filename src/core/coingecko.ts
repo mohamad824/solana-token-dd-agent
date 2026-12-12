@@ -69,6 +69,7 @@ export interface ProviderConfig {
 
 export class MarketDataProvider {
   readonly mode: ProviderMode;
+  readonly plan: "demo" | "pro" | null;
   private readonly base: string;
   private readonly headers: Record<string, string>;
   private readonly providerLabel: string;
@@ -78,6 +79,7 @@ export class MarketDataProvider {
   constructor(config: ProviderConfig = {}) {
     if (config.sampleFixtures) {
       this.mode = "sample";
+      this.plan = null;
       this.base = "";
       this.headers = {};
       this.providerLabel = "Bundled sample fixture (recorded API response)";
@@ -85,12 +87,14 @@ export class MarketDataProvider {
     } else if (config.apiKey) {
       const plan = config.plan ?? "demo";
       this.mode = "coingecko";
+      this.plan = plan;
       this.base = plan === "pro" ? "https://pro-api.coingecko.com/api/v3" : "https://api.coingecko.com/api/v3";
       this.headers = plan === "pro" ? { "x-cg-pro-api-key": config.apiKey } : { "x-cg-demo-api-key": config.apiKey };
       this.providerLabel = `CoinGecko API (${plan})`;
       this.fixtures = null;
     } else {
       this.mode = "geckoterminal-mirror";
+      this.plan = null;
       this.base = "https://api.geckoterminal.com/api/v2";
       this.headers = {};
       this.providerLabel = "GeckoTerminal public API (CoinGecko onchain mirror, keyless)";
@@ -402,7 +406,7 @@ export class MarketDataProvider {
 
   private parseDiscoveryPools(
     value: Envelope<Array<{ attributes: Attrs; relationships?: Record<string, { data?: { id?: string } }> }>>,
-    source: "new" | "trending",
+    source: "new" | "trending" | "megafilter",
   ): DiscoveryCandidate[] {
     const stripNet = (id?: string) => (id ? id.replace(/^solana_/, "") : null);
     const out: DiscoveryCandidate[] = [];
@@ -443,6 +447,32 @@ export class MarketDataProvider {
       "trendingPools",
     );
     return { value: this.parseDiscoveryPools(value, "trending"), source };
+  }
+
+  /**
+   * Analyst+ megafilter discovery feed: Solana pools screened server-side
+   * by reserve/volume (docs.coingecko.com/reference/pools-megafilter).
+   * Only available with a pro-plan key (the hackathon Analyst key);
+   * callers must treat absence as a labeled gap, never a fabricated feed.
+   */
+  async getMegafilterPools(minReserveUsd: number): Promise<Sourced<DiscoveryCandidate[]>> {
+    if (this.mode !== "coingecko" || this.plan !== "pro") {
+      throw new ProviderError("megafilter requires an Analyst+ (pro-plan) CoinGecko key", null, "GET /onchain/pools/megafilter");
+    }
+    const qs = new URLSearchParams({
+      networks: "solana",
+      include: "base_token,quote_token,dex",
+      sort: "h6_trending",
+      reserve_in_usd_min: String(Math.max(0, Math.floor(minReserveUsd))),
+      h24_volume_usd_min: "1000",
+      page: "1",
+    });
+    const { value, source } = await this.get<Envelope<Array<{ attributes: Attrs; relationships?: Record<string, { data?: { id?: string } }> }>>>(
+      `/onchain/pools/megafilter?${qs.toString()}`,
+      "",
+      "megafilterPools",
+    );
+    return { value: this.parseDiscoveryPools(value, "megafilter"), source };
   }
 
   /**

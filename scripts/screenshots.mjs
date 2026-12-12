@@ -36,6 +36,13 @@ await shot("web-bonk");
 await page.click('[data-sample="sketchy"]');
 await shot("web-sketchy");
 
+// Compare sample view (BONK vs sketchy side by side).
+await page.click("#compare-sample");
+await page.waitForFunction(() => document.querySelector("#out table") !== null, { timeout: 120_000 });
+await sleep(800);
+await page.screenshot({ path: "screenshots/web-compare.png", fullPage: true });
+console.log("saved web-compare");
+
 // Discovery sample view (ranked shortlist + flagged).
 await page.click("#discover-sample");
 await page.waitForFunction(() => document.querySelector("#out table") !== null, { timeout: 120_000 });

@@ -225,7 +225,7 @@ export interface DiscoveryCandidate {
   dexId: string | null;
   reserveUsd: number | null;
   poolCreatedAt: string | null;
-  source: "new" | "trending";
+  source: "new" | "trending" | "megafilter";
 }
 
 export interface DiscoveryEntry {

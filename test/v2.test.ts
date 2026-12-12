@@ -7,6 +7,7 @@ import test from "node:test";
 import { runDueDiligence } from "../src/core/analyze.js";
 import { backtestSignal, candleIntervalSeconds, ohlcvProxySignal } from "../src/core/backtest.js";
 import { MarketDataProvider } from "../src/core/coingecko.js";
+import { compareReports, renderCompare } from "../src/core/compare.js";
 import { loadSampleFixtures, SAMPLE_TOKENS } from "../src/core/fixtures.js";
 import { JupiterClient, type JupiterQuote } from "../src/core/jupiter.js";
 import { renderMemo } from "../src/core/memo.js";
@@ -244,4 +245,62 @@ test("v2 integration: sample BONK memo has data-quality + wallet-intel sections"
   assert.match(memo, /## Data quality/);
   assert.match(memo, /## Wallet intelligence/);
   assert.match(memo, /Data completeness:/);
+});
+
+/* Megafilter feed — Analyst+ only, never fabricated in keyless/sample mode */
+test("v2 megafilter: keyless and demo-plan providers refuse; pro-plan parses pools", async () => {
+  await assert.rejects(() => new MarketDataProvider({}).getMegafilterPools(1000), /Analyst\+/);
+  await assert.rejects(
+    () => new MarketDataProvider({ apiKey: "test-key", plan: "demo" }).getMegafilterPools(1000),
+    /Analyst\+/,
+  );
+  const body = {
+    data: [
+      {
+        attributes: { name: "AAA / SOL", address: "PoolAddr111", reserve_in_usd: "50000", pool_created_at: "2026-12-12T00:00:00Z" },
+        relationships: {
+          base_token: { data: { id: "solana_TokenAddr111" } },
+          quote_token: { data: { id: "solana_So11111111111111111111111111111111111111112" } },
+          dex: { data: { id: "raydium" } },
+        },
+      },
+    ],
+  };
+  const originalFetch = globalThis.fetch;
+  let seenUrl = "";
+  globalThis.fetch = (async (url: string) => {
+    seenUrl = String(url);
+    return { status: 200, ok: true, json: async () => body } as Response;
+  }) as typeof fetch;
+  try {
+    const pro = new MarketDataProvider({ apiKey: "test-key", plan: "pro" });
+    const { value, source } = await pro.getMegafilterPools(5000);
+    assert.match(seenUrl, /pro-api\.coingecko\.com\/api\/v3\/onchain\/pools\/megafilter/);
+    assert.match(seenUrl, /networks=solana/);
+    assert.match(seenUrl, /reserve_in_usd_min=5000/);
+    assert.equal(value.length, 1);
+    assert.equal(value[0].tokenAddress, "TokenAddr111");
+    assert.equal(value[0].source, "megafilter");
+    assert.match(source.endpoint, /megafilter/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+/* Compare mode */
+test("compare: BONK vs sketchy sample — relative read, no buy recommendation", async () => {
+  const runSample = (name: "bonk" | "sketchy") => {
+    const fx = loadSampleFixtures(name);
+    return runDueDiligence(new MarketDataProvider({ sampleFixtures: fx.market }), new SolanaRpc(undefined, fx.rpc), SAMPLE_TOKENS[name].address, {
+      jupiter: new JupiterClient(fx.jupiter),
+    });
+  };
+  const result = compareReports(await runSample("bonk"), await runSample("sketchy"));
+  assert.ok(result.a.riskScore < result.b.riskScore);
+  assert.match(result.verdict, /lower structural risk/);
+  assert.match(result.verdict, /not a recommendation to buy/);
+  const md = renderCompare(result);
+  assert.match(md, /Risk score/);
+  assert.match(md, /Sellability \(simulated\)/);
+  assert.match(md, /Data quality/);
 });

@@ -1,7 +1,7 @@
 /**
  * Token Discovery Engine — the agent acting on its own.
  *
- * Pulls new + trending Solana pools from CoinGecko onchain data, takes a
+ * Pulls new + trending Solana pools (plus the Analyst+ megafilter feed when a pro-plan key is configured) from CoinGecko onchain data, takes a
  * bounded candidate set, runs the full dual-score due-diligence pipeline on
  * each candidate (paced + cached to respect rate limits), and ranks the
  * survivors: momentum descending among tokens that are sellable and below
@@ -114,7 +114,14 @@ export async function runDiscovery(
   if (sampleCandidates) {
     raw = sampleCandidates;
   } else {
-    const [newPools, trending] = await Promise.all([
+    const megafilterPromise =
+      provider.mode === "coingecko" && provider.plan === "pro"
+        ? provider.getMegafilterPools(minLiquidityUsd).catch((err: unknown) => {
+            gaps.push({ section: "Megafilter feed (Analyst+)", reason: err instanceof Error ? err.message : String(err) });
+            return null;
+          })
+        : Promise.resolve(null);
+    const [newPools, trending, megafilter] = await Promise.all([
       provider.getNewPools().catch((err: unknown) => {
         gaps.push({ section: "New pools feed", reason: err instanceof Error ? err.message : String(err) });
         return null;
@@ -123,6 +130,7 @@ export async function runDiscovery(
         gaps.push({ section: "Trending pools feed", reason: err instanceof Error ? err.message : String(err) });
         return null;
       }),
+      megafilterPromise,
     ]);
     if (newPools) {
       sources.push(newPools.source);
@@ -131,6 +139,10 @@ export async function runDiscovery(
     if (trending) {
       sources.push(trending.source);
       raw.push(...trending.value);
+    }
+    if (megafilter) {
+      sources.push(megafilter.source);
+      raw.push(...megafilter.value);
     }
   }
 

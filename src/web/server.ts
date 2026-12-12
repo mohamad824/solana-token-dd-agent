@@ -4,6 +4,7 @@
  */
 import { createServer } from "node:http";
 import { isSolanaAddress, runDueDiligence } from "../core/analyze.js";
+import { compareReports } from "../core/compare.js";
 import { providerFromEnv } from "../core/coingecko.js";
 import { runDiscovery } from "../core/discover.js";
 import { loadDiscoverySample, loadFixturesFromDir, loadSampleFixtures, SAMPLE_TOKENS, type SampleName } from "../core/fixtures.js";
@@ -59,6 +60,33 @@ const server = createServer(async (req, res) => {
       if (wallet && !isSolanaAddress(wallet)) return json(res, 400, { error: "wallet is not a valid Solana address" });
       const report = await runDueDiligence(provider, new SolanaRpc(), address, { wallet, jupiter: new JupiterClient() });
       return json(res, 200, report);
+    }
+
+
+    if (url.pathname === "/api/compare") {
+      if (url.searchParams.get("sample") === "1") {
+        const runSample = (name: SampleName) => {
+          const fx = loadSampleFixtures(name);
+          return runDueDiligence(providerFromEnv(fx.market), new SolanaRpc(undefined, fx.rpc), SAMPLE_TOKENS[name].address, { jupiter: new JupiterClient(fx.jupiter) });
+        };
+        const [ra, rb] = [await runSample("bonk"), await runSample("sketchy")];
+        return json(res, 200, compareReports(ra, rb));
+      }
+      const qa = url.searchParams.get("a")?.trim() ?? "";
+      const qb = url.searchParams.get("b")?.trim() ?? "";
+      if (!qa || !qb) return json(res, 400, { error: "Missing a/b parameters (or use ?sample=1)" });
+      const provider = providerFromEnv();
+      const resolve = async (q: string) => {
+        if (isSolanaAddress(q)) return q;
+        const found = await provider.searchToken(q);
+        if (found.value.length === 0) throw new Error(`No Solana token found for "${q}"`);
+        return found.value[0].address;
+      };
+      const rpc = new SolanaRpc();
+      const jupiter = new JupiterClient();
+      const ra = await runDueDiligence(provider, rpc, await resolve(qa), { jupiter });
+      const rb = await runDueDiligence(provider, rpc, await resolve(qb), { jupiter });
+      return json(res, 200, compareReports(ra, rb));
     }
 
     if (url.pathname === "/api/discover") {

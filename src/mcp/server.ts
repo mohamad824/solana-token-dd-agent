@@ -5,6 +5,8 @@
  * Tools:
  *   token_due_diligence  — full grounded memo for a Solana token
  *   wallet_exposure      — read-only check: does a wallet hold a token?
+ *   discover_tokens      — ranked shortlist from new + trending pools
+ *   compare_tokens       — side-by-side comparison of two tokens
  *
  * Run: npm run build && npm run mcp   (stdio transport)
  * Example client config (Claude Code / Cursor):
@@ -14,6 +16,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import { isSolanaAddress, runDueDiligence } from "../core/analyze.js";
+import { compareReports, renderCompare } from "../core/compare.js";
 import { providerFromEnv } from "../core/coingecko.js";
 import { renderDiscovery, runDiscovery } from "../core/discover.js";
 import { JupiterClient } from "../core/jupiter.js";
@@ -114,6 +117,29 @@ server.tool(
             2,
           )
         : renderDiscovery(result);
+    return { content: [{ type: "text", text }] };
+  },
+);
+
+
+server.tool(
+  "compare_tokens",
+  "Compare two Solana tokens side by side with the same due-diligence core: risk score, momentum signals, simulated sellability, liquidity, holder concentration, LP structure, red flags, and data quality (including PROVISIONAL flags when critical data is missing). Returns an honest relative read (which is lower-risk, which shows stronger momentum) that explicitly is NOT a buy recommendation. Momentum is an accumulation signal, not a price prediction.",
+  {
+    tokenA: z.string().describe("First Solana token address or ticker"),
+    tokenB: z.string().describe("Second Solana token address or ticker"),
+    format: z.enum(["markdown", "json"]).default("markdown").describe("markdown = comparison table; json = structured comparison"),
+  },
+  async ({ tokenA, tokenB, format }) => {
+    const provider = providerFromEnv();
+    const rpc = new SolanaRpc();
+    const jupiter = new JupiterClient();
+    const addrA = await resolveAddress(tokenA);
+    const addrB = await resolveAddress(tokenB);
+    const reportA = await runDueDiligence(provider, rpc, addrA, { jupiter });
+    const reportB = await runDueDiligence(provider, rpc, addrB, { jupiter });
+    const result = compareReports(reportA, reportB);
+    const text = format === "json" ? JSON.stringify(result, null, 2) : renderCompare(result);
     return { content: [{ type: "text", text }] };
   },
 );

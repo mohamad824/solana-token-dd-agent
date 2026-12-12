@@ -6,17 +6,30 @@ Paste a Solana token address (or ticker) and the agent produces a due-diligence 
 
 - **Risk score (0–100)** — structural rug risk: liquidity depth, pool-vault-aware holder concentration, **LP structure (who can pull the liquidity — LP burned/locked vs creator-held)**, mint/freeze authorities read directly from the mint account, Token-2022 extension risks, a **simulated sell** (Jupiter quote + Solana RPC `simulateTransaction` — proves the token can actually be sold without spending funds), buy/sell pressure, early-buyer and funding-cluster signals.
 - **Momentum score (0–100)** — early-alpha accumulation signals: unique-buyer growth, buy-pressure trend, liquidity depth vs age, holder inflow, volume acceleration (named "abnormal volume vs 7d baseline" when it triggers), early-accumulation pattern, plus a weak smart-money proxy (do first-hour buyers also hold established tokens?). **Signals, not predictions — momentum never implies future price.**
-- **Discovery engine** — `dd discover` scans new + trending Solana pools, runs the full dual-score pipeline on each candidate, and returns a ranked shortlist (momentum descending among sellable, low-risk tokens) with excluded tokens shown in a flagged section — the agent acting on its own, nothing hidden.
+- **Discovery engine** — `dd discover` scans new + trending Solana pools (plus the Analyst+ `megafilter` feed, screened server-side by reserve/volume, when a pro-plan CoinGecko key is configured), runs the full dual-score pipeline on each candidate, and returns a ranked shortlist (momentum descending among sellable, low-risk tokens) with excluded tokens shown in a flagged section — the agent acting on its own, nothing hidden.
 
 Each number carries a `[S#]` citation resolving to its provider, endpoint, and retrieval timestamp. Data that cannot be retrieved is an explicit gap — never estimated, never invented. The risk scorer is backtested on a labeled set of established vs rugged/dead tokens (see Validation).
+
+**▶ Live demo: https://mohamad824.github.io/solana-token-dd-agent/** — verdict cards, compare mode, discovery shortlist, and validation, generated from recorded fixtures (labeled RECORDED) plus a keyless live lookup. No install, no key. Demo video: https://youtu.be/uUZvhuW5cow
+
+## Validation snapshot (20 labeled tokens)
+
+Backtested on 10 established vs 10 rug/dead tokens from recorded fixtures (`npm run validate`, full table below):
+
+|  | Actual rug/dead | Actual established |
+|---|---|---|
+| **Predicted rug (risk ≥50)** | TP 7 | FP 0 |
+| **Predicted safe (risk <50)** | FN 3 | TN 10 |
+
+**Precision 100% · Recall 70% · F1 82.4% · False-positive rate 0% · Accuracy 85% (n=20).** No established token is flagged as a rug. The 3 misses (MELANIA, BARRON, DADDY) are post-collapse zombies whose rugs already happened — documented honestly below. Chronological-split test recall is 50% (n=4), features were recorded after outcomes were known, and the labeled set is 20/500 toward its target: this is descriptive validation, not proven pre-rug predictive accuracy.
 
 Three interfaces over one core:
 
 | Interface | What it does |
 |---|---|
-| **CLI** | `dd <token>` prints the memo (markdown or JSON); `--wallet` checks exposure; `--watch <minutes>` monitors with alerts (incl. LP-withdrawal signals); `dd discover` scans new + trending pools and ranks candidates |
+| **CLI** | `dd <token>` prints the memo (markdown or JSON); `--wallet` checks exposure; `--watch <minutes>` monitors with alerts (incl. LP-withdrawal signals); `dd discover` scans new + trending pools and ranks candidates; `dd compare <A> <B>` side-by-side comparison |
 | **Web UI** | Paste an address → dual-score verdict card, LP-structure card, sellability card, sparkline, holder table, momentum signals, proven-vs-unproven columns; **Discover** view ranks fresh candidates with one-click analysis |
-| **MCP server** | `token_due_diligence` + `wallet_exposure` + `discover_tokens` tools so other agents can call it |
+| **MCP server** | `token_due_diligence` + `wallet_exposure` + `discover_tokens` + `compare_tokens` tools so other agents can call it |
 
 Built for the **CoinGecko × Superteam "Long Tail" hackathon** (AI Agents track).
 
@@ -42,6 +55,8 @@ node dist/cli/dd.js --sample sketchy           # offline demo, no key, no networ
 node dist/cli/dd.js discover                   # scan new + trending pools → ranked shortlist
 node dist/cli/dd.js discover --limit 8 --min-liquidity 5000 --max-risk 50
 node dist/cli/dd.js discover --sample          # offline discovery on recorded fixtures
+node dist/cli/dd.js compare BONK WIF           # side-by-side compare (never a buy recommendation)
+node dist/cli/dd.js compare --sample           # offline compare: BONK vs sketchy sample
 ```
 
 MCP server (stdio):
@@ -79,6 +94,7 @@ CoinGecko onchain data is the product's market-data core. Every memo section is 
 | Top holders (key mode) | `GET /onchain/networks/solana/tokens/{address}/top_holders` |
 | Ticker → address resolution | `GET /onchain/search/pools?query=` |
 | Discovery feeds (new + trending pools) | `GET /onchain/networks/solana/new_pools`, `GET /onchain/networks/solana/trending_pools` |
+| Discovery feed, Analyst+ screened pools (pro-plan key only) | `GET /onchain/pools/megafilter?networks=solana&sort=h6_trending&reserve_in_usd_min=…&h24_volume_usd_min=1000` |
 | Category comparables | `GET /coins/{id}` → categories, then `GET /coins/markets?category=` |
 
 Auth: `x-cg-demo-api-key` (demo, `api.coingecko.com`) or `x-cg-pro-api-key` (pro, `pro-api.coingecko.com`), selected by `COINGECKO_API_PLAN`. The keyless fallback maps 1:1 onto GeckoTerminal's public `/api/v2` equivalents (documented in `src/core/coingecko.ts`); the two surfaces serve the same onchain dataset, and the memo's Sources section always states which surface answered. Rate-limit (429) responses get one polite retry, then surface as a labeled data gap.
@@ -154,6 +170,17 @@ node dist/cli/dd.js discover --limit 12 --min-liquidity 1000 --max-risk 60
 
 The agent acting on its own: it pulls **new pools** and **trending pools** from CoinGecko onchain data, deduplicates candidates by token (deepest pool wins), filters by minimum liquidity, then runs the full dual-score pipeline on each candidate — sequentially, with pacing and caching to respect rate limits (a live 12-candidate run takes a few minutes). Output is a ranked shortlist table (token, age, liquidity, risk, momentum, sellability, one-line reason): **momentum descending among tokens that are sellable and below the risk threshold**. Every excluded candidate appears in a flagged section with its scores and exclusion reason — discovery never hides a token it looked at. Available in the CLI, as the MCP `discover_tokens` tool, and as the web UI's Discover view (ranked cards with one-click full analysis). `dd discover --sample` replays the whole flow offline on recorded fixtures.
 
+## Compare mode
+
+```bash
+node dist/cli/dd.js compare <tokenA> <tokenB>   # addresses or tickers
+node dist/cli/dd.js compare --sample            # offline: BONK vs sketchy
+```
+
+Side-by-side table (risk, momentum, simulated sellability, liquidity, holders, top-10 investor share, LP structure, red flags, data quality incl. PROVISIONAL flags) from the same dual-score core, plus an honest relative read — which token is lower-risk, which shows stronger momentum — that explicitly is **not a buy recommendation**: different risk/momentum profiles are different bets. Also available as the MCP `compare_tokens` tool and in the web UI (two inputs + Compare, or Compare (sample)).
+
+![Compare mode — BONK vs sketchy sample](screenshots/web-compare.png)
+
 ## Watch mode
 
 ```bash
@@ -228,7 +255,7 @@ Example memos: [docs/example-memo-bonk.md](docs/example-memo-bonk.md) · [docs/e
 ## Testing
 
 ```bash
-npm test        # 24 tests: samples end-to-end, labeling, sell-simulation, RPC fallback,
+npm test        # 36 tests: samples end-to-end, labeling, sell-simulation, RPC fallback,
                 # scoring edges, pressure, early buyers, funding, momentum, watch diff,
                 # LP decoders/classification/scoring, discovery ranking, validation stats,
                 # error paths, 20-token labeled backtest with confusion matrix
@@ -247,7 +274,7 @@ npm run validate  # prints the validation table + confusion matrix from recorded
 - Category comparables need a CoinGecko key and a listed coin; unlisted tokens get an explicit gap.
 - Both scores are heuristics over sourced figures, backtested on 20 labeled tokens (precision 100%, recall 70% at threshold 50) — not guarantees. The risk scorer judges present-tense structure; post-collapse zombies whose rug already happened score elevated/moderate, not extreme (see Validation). Read the memo, not just the numbers. Research tooling, not financial advice.
 
-## v2 upgrade (Accuracy & Early Alpha) — branch `v2-upgrade`
+## v2 upgrade (Accuracy & Early Alpha) — merged to master 2026-12-12
 
 Additive only: existing CLI/Web/MCP interfaces and both scoring formulas are unchanged, so the validated 20-token numbers above cannot drift. Plan: `docs/v2-upgrade-plan.md`. Before/after numbers: `docs/v2-benchmark.md`. Dataset contract: `docs/dataset.md`.
 
@@ -259,7 +286,7 @@ Additive only: existing CLI/Web/MCP interfaces and both scoring formulas are unc
 - **Monitoring (P5)** — structured alerts with configurable thresholds (`--alert-liquidity-drop <pct>`), developer-holding/holder-outflow/concentration/sell-pressure checks, and `--watch-log <file>` JSONL historical event log.
 
 ```bash
-npm test             # 34 tests (24 baseline + 10 v2)
+npm test             # 36 tests (24 baseline + 11 v2 + compare)
 npm run validate     # + F1/FPR/specificity + chronological splits
 npm run dataset:check
 npm run backtest

@@ -10,6 +10,7 @@
  */
 import { appendFileSync, writeFileSync } from "node:fs";
 import { isSolanaAddress, runDueDiligence, snapshotOf, type Snapshot } from "../core/analyze.js";
+import { compareReports, renderCompare } from "../core/compare.js";
 import { providerFromEnv } from "../core/coingecko.js";
 import { renderDiscovery, runDiscovery } from "../core/discover.js";
 import { loadDiscoverySample, loadFixturesFromDir, loadSampleFixtures, SAMPLE_TOKENS, type SampleName } from "../core/fixtures.js";
@@ -27,6 +28,9 @@ interface Args {
   sample: SampleName | null;
   watchMinutes: number | null;
   discover: boolean;
+  compare: boolean;
+  query2: string | null;
+  sampleCompare: boolean;
   sampleDiscover: boolean;
   limit: number | null;
   stress: boolean;
@@ -46,6 +50,9 @@ function parseArgs(argv: string[]): Args {
     sample: null,
     watchMinutes: null,
     discover: false,
+    compare: false,
+    query2: null,
+    sampleCompare: false,
     sampleDiscover: false,
     limit: null,
     minLiquidity: null,
@@ -57,7 +64,8 @@ function parseArgs(argv: string[]): Args {
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (a === "discover" && !args.query && !args.discover) args.discover = true;
+    if (a === "discover" && !args.query && !args.discover && !args.compare) args.discover = true;
+    else if (a === "compare" && !args.query && !args.compare && !args.discover) args.compare = true;
     else if (a === "--wallet") args.wallet = argv[++i] ?? null;
     else if (a === "--out") args.out = argv[++i] ?? null;
     else if (a === "--json") args.json = true;
@@ -90,11 +98,13 @@ function parseArgs(argv: string[]): Args {
         args.sample = v;
         i++;
       } else if (args.discover) args.sampleDiscover = true;
-      else throw new Error("--sample must be bonk or sketchy (or use `dd discover --sample`)");
+      else if (args.compare) args.sampleCompare = true;
+      else throw new Error("--sample must be bonk or sketchy (or use `dd discover --sample` / `dd compare --sample`)");
     } else if (a === "--help" || a === "-h") {
       printHelp();
       process.exit(0);
     } else if (!a.startsWith("-") && !args.query) args.query = a;
+    else if (!a.startsWith("-") && args.compare && !args.query2) args.query2 = a;
     else throw new Error(`Unknown argument: ${a}`);
   }
   return args;
@@ -119,6 +129,11 @@ Usage:
                                      excluded tokens are shown in a flagged
                                      section — nothing is hidden
   dd discover --sample               offline discovery on recorded fixtures
+  dd compare <tokenA> <tokenB>       side-by-side risk/momentum/sellability/
+                                     liquidity/holder/LP/data-quality table
+                                     with an honest relative read (never a
+                                     buy recommendation) [--json] [--out <file>]
+  dd compare --sample                offline compare: BONK vs sketchy sample
 
 v2 options (additive; defaults unchanged):
   --stress                           liquidity stress test: Jupiter sell quotes
@@ -219,10 +234,57 @@ async function runDiscoverCommand(args: Args): Promise<void> {
   }
 }
 
+
+async function resolveQuery(provider: ReturnType<typeof providerFromEnv>, query: string): Promise<string> {
+  if (isSolanaAddress(query)) return query.trim();
+  console.error(`Resolving "${query}" via pool search…`);
+  const found = await provider.searchToken(query);
+  if (found.value.length === 0) throw new Error(`No Solana token found for "${query}". Try the token address directly.`);
+  console.error(`Resolved to ${found.value[0].address} (${found.value[0].name})`);
+  return found.value[0].address;
+}
+
+async function runCompareCommand(args: Args): Promise<void> {
+  let reportA: DueDiligenceReport;
+  let reportB: DueDiligenceReport;
+  if (args.sampleCompare || args.sample) {
+    console.error("[sample mode] compare BONK vs sketchy — recorded fixtures, not live data");
+    const runSample = (name: SampleName) => {
+      const fx = loadSampleFixtures(name);
+      return runDueDiligence(providerFromEnv(fx.market), new SolanaRpc(undefined, fx.rpc), SAMPLE_TOKENS[name].address, {
+        jupiter: new JupiterClient(fx.jupiter),
+      });
+    };
+    reportA = await runSample("bonk");
+    reportB = await runSample("sketchy");
+  } else {
+    if (!args.query || !args.query2) throw new Error("usage: dd compare <tokenA> <tokenB>  (or dd compare --sample)");
+    const provider = providerFromEnv();
+    const rpc = new SolanaRpc();
+    const jupiter = new JupiterClient();
+    const addrA = await resolveQuery(provider, args.query);
+    const addrB = await resolveQuery(provider, args.query2);
+    reportA = await runDueDiligence(provider, rpc, addrA, { jupiter, stressTest: args.stress, fundingWalletLimit: args.deepWallets ? 20 : undefined });
+    reportB = await runDueDiligence(provider, rpc, addrB, { jupiter, stressTest: args.stress, fundingWalletLimit: args.deepWallets ? 20 : undefined });
+  }
+  const result = compareReports(reportA, reportB);
+  const out = args.json ? JSON.stringify(result, null, 2) : renderCompare(result);
+  if (args.out) {
+    writeFileSync(args.out, out);
+    console.error(`Compare report written to ${args.out}`);
+  } else {
+    console.log(out);
+  }
+}
+
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
   if (args.discover) {
     await runDiscoverCommand(args);
+    return;
+  }
+  if (args.compare) {
+    await runCompareCommand(args);
     return;
   }
 

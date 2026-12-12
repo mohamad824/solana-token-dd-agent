@@ -84,6 +84,12 @@ export const PAGE_HTML = `<!doctype html>
       <button class="ghost" id="discover-sample">Discover (sample)</button>
       <span class="hint" style="margin:0;align-self:center">Scans new + trending pools, runs the full dual-score pipeline on each candidate, ranks by momentum. Takes a few minutes live.</span>
     </div>
+    <div class="row" style="margin-top:10px">
+      <input id="cmp-a" placeholder="Compare A: token address or ticker" autocomplete="off">
+      <input id="cmp-b" placeholder="Compare B: token address or ticker" autocomplete="off">
+      <button id="compare">⚖️ Compare</button>
+      <button class="ghost" id="compare-sample">Compare (sample)</button>
+    </div>
     <div class="hint">Live mode uses the CoinGecko API when COINGECKO_API_KEY is set, otherwise the keyless GeckoTerminal mirror of CoinGecko onchain data. Sample buttons replay recorded responses offline. Nothing is signed; wallet checks are read-only.</div>
   </section>
   <div id="out"></div>
@@ -308,6 +314,38 @@ async function runDiscover(sample){
   }catch(e){ out.innerHTML='<div class="err">'+esc(e.message)+"</div>"; }
   $("#discover").disabled=false; $("#discover-sample").disabled=false;
 }
+
+function renderCompare(c){
+  const row=(m,va,vb)=>"<tr><td>"+esc(m)+"</td><td>"+esc(va)+"</td><td>"+esc(vb)+"</td></tr>";
+  return '<section class="card" style="margin-top:16px"><h2>Compare — '+esc(c.a.label)+" vs "+esc(c.b.label)+"</h2>"
+    +"<table><tr><th>Metric</th><th>"+esc(c.a.label)+"</th><th>"+esc(c.b.label)+"</th></tr>"
+    +row("Risk score",c.a.riskScore+"/100 ("+c.a.riskBand+")",c.b.riskScore+"/100 ("+c.b.riskBand+")")
+    +row("Momentum score",c.a.momentumScore+"/100 ("+c.a.momentumBand+")",c.b.momentumScore+"/100 ("+c.b.momentumBand+")")
+    +row("Sellability (simulated)",c.a.sellability,c.b.sellability)
+    +row("Liquidity",usd(c.a.liquidityUsd),usd(c.b.liquidityUsd))
+    +row("FDV",usd(c.a.fdvUsd),usd(c.b.fdvUsd))
+    +row("Holders",num(c.a.holderCount),num(c.b.holderCount))
+    +row("Top-10 investor share",pct(c.a.top10InvestorPct),pct(c.b.top10InvestorPct))
+    +row("LP (main pool)",c.a.lp,c.b.lp)
+    +row("Red flags",c.a.redFlags,c.b.redFlags)
+    +row("Data quality",c.a.dataQuality,c.b.dataQuality)
+    +"</table>"
+    +'<p><strong>Relative read:</strong> '+esc(c.verdict)+"</p>"
+    +'<div class="sub">'+esc(c.disclaimer)+"</div></section>";
+}
+async function runCompare(sample){
+  const out=$("#out"); out.innerHTML='<div class="loading">Running due diligence on both tokens…</div>';
+  $("#compare").disabled=true; $("#compare-sample").disabled=true;
+  try{
+    const url=sample?"/api/compare?sample=1":"/api/compare?a="+encodeURIComponent($("#cmp-a").value.trim())+"&b="+encodeURIComponent($("#cmp-b").value.trim());
+    const res=await fetch(url); const body=await res.json();
+    if(!res.ok)throw new Error(body.error||("HTTP "+res.status));
+    out.innerHTML=renderCompare(body);
+  }catch(e){ out.innerHTML='<div class="err">'+esc(e.message)+"</div>"; }
+  $("#compare").disabled=false; $("#compare-sample").disabled=false;
+}
+$("#compare").addEventListener("click",()=>{if($("#cmp-a").value.trim()&&$("#cmp-b").value.trim())runCompare(false)});
+$("#compare-sample").addEventListener("click",()=>runCompare(true));
 $("#discover").addEventListener("click",()=>runDiscover(false));
 $("#discover-sample").addEventListener("click",()=>runDiscover(true));
 $("#go").addEventListener("click",()=>{
@@ -325,7 +363,8 @@ document.querySelectorAll("[data-sample]").forEach(b=>b.addEventListener("click"
   const p=new URLSearchParams(location.search);
   const w=p.get("wallet")||"";
   if(w)$("#wallet").value=w;
-  if(p.get("discover"))runDiscover(p.get("discover")==="sample");
+  if(p.get("compare"))runCompare(p.get("compare")==="sample");
+  else if(p.get("discover"))runDiscover(p.get("discover")==="sample");
   else if(p.get("sample"))run("/api/dd?sample="+encodeURIComponent(p.get("sample"))+(w?"&wallet="+encodeURIComponent(w):""));
   else if(p.get("address")){$("#q").value=p.get("address");run("/api/dd?address="+encodeURIComponent(p.get("address"))+(w?"&wallet="+encodeURIComponent(w):""));}
 })();
