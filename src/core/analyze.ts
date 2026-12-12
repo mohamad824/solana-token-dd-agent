@@ -16,6 +16,10 @@
  * momentum never implies future price.
  */
 import { MarketDataProvider, ProviderError } from "./coingecko.js";
+import { diffSnapshotsStructured } from "./monitor.js";
+import { computeDataQuality } from "./quality.js";
+import { runLiquidityStress } from "./stress.js";
+import { buildWalletIntel } from "./wallet-intel.js";
 import { checkSellability, JupiterClient } from "./jupiter.js";
 import { analyzeLp } from "./lp.js";
 import { funderFromTx, isOnCurve, RpcError, SolanaRpc, type AccountOwnerInfo } from "./solana.js";
@@ -32,15 +36,22 @@ import type {
   RiskItem,
   SecurityInfo,
   SniperInfo,
+  Snapshot,
   Sourced,
   SourceRef,
   TradeInfo,
 } from "./types.js";
 
+export type { Snapshot };
+
 export interface AnalyzeOptions {
   wallet?: string;
   /** Jupiter client for the sellability simulation; omitted = section skipped with a gap note. */
   jupiter?: JupiterClient;
+  /** v2 (P3): also run the $10/$100/$500/$1,000 liquidity stress test (4 extra Jupiter quotes). */
+  stressTest?: boolean;
+  /** v2 (P2): investor wallets checked for funding clusters (default 5, deep mode 20). */
+  fundingWalletLimit?: number;
 }
 
 const SOLANA_ADDRESS_RE = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
@@ -377,7 +388,7 @@ export async function runDueDiligence(
           .filter((a) => a.kind === "investor" && a.owner)
           .map((a) => a.owner as string),
       ),
-    ].slice(0, 5);
+    ].slice(0, Math.max(1, options.fundingWalletLimit ?? 5));
     const funderByWallet = new Map<string, string>();
     let truncated = false;
     let fundingSource: SourceRef | null = null;
@@ -454,6 +465,29 @@ export async function runDueDiligence(
     gaps.push({ section: "LP analysis", reason: "pool accounts could not be read (see per-pool gaps)" });
   }
 
+  /* --- v2 (P3): opt-in liquidity stress test --- */
+  let liquidityStress: DueDiligenceReport["liquidityStress"] = null;
+  if (options.stressTest && options.jupiter) {
+    const price = tokenRes.value.market.priceUsd;
+    const decimals = mint?.value.decimals ?? identity.decimals;
+    if (price !== null && price > 0 && decimals !== null) {
+      liquidityStress = await attempt(
+        async () => {
+          const value = await runLiquidityStress(
+            options.jupiter as JupiterClient,
+            { tokenAddress, decimals, marketPriceUsd: price, solPriceUsd: solPrice?.value ?? null },
+            (src) => sources.push(src),
+          );
+          return { value, source: sources[sources.length - 1] ?? tokenRes.source };
+        },
+        "Liquidity stress test (Jupiter quotes)",
+        gaps,
+      );
+    } else {
+      gaps.push({ section: "Liquidity stress test", reason: "market price or decimals unavailable, stress sizes cannot be sized" });
+    }
+  }
+
   const report: DueDiligenceReport = {
     generatedAt: new Date().toISOString(),
     providerMode: provider.mode,
@@ -480,7 +514,36 @@ export async function runDueDiligence(
     unprovenClaims: [],
     dataGaps: gaps,
     sources,
+    walletIntel: sniper
+      ? {
+          source: sniper.source,
+          value: buildWalletIntel({
+            fundingClusters: sniper.value.fundingClusters,
+            walletsChecked: sniper.value.walletsChecked,
+            developerAddress: security?.value.developerAddress ?? null,
+            trades: trades?.value ?? [],
+          }),
+        }
+      : null,
+    liquidityStress,
   };
+
+  /* --- v2 (P6): data completeness/freshness + provisional flag --- */
+  report.dataQuality = computeDataQuality(
+    [
+      { section: "market", present: report.market !== null, critical: true, source: report.market?.source ?? null },
+      { section: "pools", present: report.pools !== null, critical: true, source: report.pools?.source ?? null },
+      { section: "holders", present: report.holders !== null, critical: false, source: report.holders?.source ?? null },
+      { section: "security", present: report.security !== null, critical: true, source: report.security?.source ?? null },
+      { section: "ohlcv", present: (report.ohlcv?.value.length ?? 0) > 0, critical: false, source: report.ohlcv?.source ?? null },
+      { section: "recentTrades", present: (report.recentTrades?.value.length ?? 0) > 0, critical: false, source: report.recentTrades?.source ?? null },
+      { section: "concentration", present: report.concentration !== null, critical: false, source: report.concentration?.source ?? null },
+      { section: "sellability", present: report.sellability !== null, critical: true, source: report.sellability?.source ?? null },
+      { section: "lp", present: report.lp !== null, critical: false, source: report.lp?.source ?? null },
+    ],
+    report.generatedAt,
+    gaps,
+  );
 
   scoreRisk(report);
   report.momentum = scoreMomentum(report);
@@ -935,20 +998,6 @@ export function scoreMomentum(r: DueDiligenceReport): MomentumInfo {
 /* Watch-mode snapshot diffing.                                        */
 /* ------------------------------------------------------------------ */
 
-export interface Snapshot {
-  at: string;
-  score: number;
-  band: string;
-  momentumScore: number;
-  totalReserveUsd: number | null;
-  priceUsd: number | null;
-  /** Main-pool LP supply (UI units) — drops signal LP burns/withdrawals. */
-  lpSupplyUi: number | null;
-  creatorLpPct: number | null;
-  topLpHolderPct: number | null;
-  curveProgressPct: number | null;
-}
-
 export function snapshotOf(r: DueDiligenceReport): Snapshot {
   const poolSum = r.pools?.value.length ? r.pools.value.reduce((s, p) => s + (p.reserveUsd ?? 0), 0) : null;
   const totalReserve =
@@ -965,34 +1014,16 @@ export function snapshotOf(r: DueDiligenceReport): Snapshot {
     creatorLpPct: lpMain?.creatorLpPct ?? null,
     topLpHolderPct: lpMain?.topLpHolderPct ?? null,
     curveProgressPct: lpMain?.curveProgressPct ?? null,
+    developerHoldingPct: r.security?.value.developerHoldingPct ?? null,
+    holderCount: r.holders?.value.count ?? null,
+    top10InvestorPct: r.concentration?.value.top10InvestorPct ?? null,
+    sellSharePct: r.pressure?.value.buySharePct != null ? 100 - r.pressure.value.buySharePct : null,
+    uniqueSellers: r.pressure?.value.uniqueSellers ?? null,
   };
 }
 
 export function diffSnapshots(prev: Snapshot, curr: Snapshot): string[] {
-  const alerts: string[] = [];
-  if (prev.band !== curr.band) alerts.push(`RISK BAND CHANGED: ${prev.band} (${prev.score}) -> ${curr.band} (${curr.score})`);
-  else if (curr.score - prev.score >= 10) alerts.push(`Risk score rose ${prev.score} -> ${curr.score} (same band)`);
-  if (prev.totalReserveUsd && curr.totalReserveUsd !== null && prev.totalReserveUsd > 0) {
-    const dropPct = ((prev.totalReserveUsd - curr.totalReserveUsd) / prev.totalReserveUsd) * 100;
-    if (dropPct > 20) alerts.push(`LIQUIDITY DROP: ${fmtUsd(prev.totalReserveUsd)} -> ${fmtUsd(curr.totalReserveUsd)} (-${dropPct.toFixed(1)}%)`);
-  }
-  if (prev.momentumScore < 60 && curr.momentumScore >= 60) alerts.push(`Momentum crossed into strong: ${prev.momentumScore} -> ${curr.momentumScore}`);
-  // LP withdrawal signals: supply shrink (burn or removal), creator share
-  // falling (creator exiting LP), top holder share collapsing.
-  if (prev.lpSupplyUi && curr.lpSupplyUi !== null && prev.lpSupplyUi > 0) {
-    const dropPct = ((prev.lpSupplyUi - curr.lpSupplyUi) / prev.lpSupplyUi) * 100;
-    if (dropPct > 10) alerts.push(`LP SUPPLY DROP: ${prev.lpSupplyUi.toFixed(2)} -> ${curr.lpSupplyUi.toFixed(2)} (-${dropPct.toFixed(1)}%) — LP burned or withdrawn since last cycle`);
-  }
-  if (prev.creatorLpPct !== null && curr.creatorLpPct !== null && prev.creatorLpPct - curr.creatorLpPct >= 10) {
-    alerts.push(`CREATOR LP SHARE FELL: ${prev.creatorLpPct.toFixed(1)}% -> ${curr.creatorLpPct.toFixed(1)}% — creator is exiting LP (liquidity withdrawal in progress?)`);
-  }
-  if (prev.topLpHolderPct !== null && curr.topLpHolderPct !== null && prev.topLpHolderPct - curr.topLpHolderPct >= 15) {
-    alerts.push(`TOP LP HOLDER SHARE FELL: ${prev.topLpHolderPct.toFixed(1)}% -> ${curr.topLpHolderPct.toFixed(1)}% — large LP position moved`);
-  }
-  if (prev.curveProgressPct !== null && prev.curveProgressPct < 100 && curr.curveProgressPct === null) {
-    alerts.push(`BONDING CURVE GONE: curve was at ${prev.curveProgressPct.toFixed(1)}% — token likely graduated/migrated or the curve pool disappeared`);
-  }
-  return alerts;
+  return diffSnapshotsStructured(prev, curr).map((e) => e.message);
 }
 
 /* ------------------------------------------------------------------ */

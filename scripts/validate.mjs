@@ -14,7 +14,7 @@ import { providerFromEnv } from "../dist/core/coingecko.js";
 import { loadFixturesFromDir, validationFixturesDir } from "../dist/core/fixtures.js";
 import { JupiterClient } from "../dist/core/jupiter.js";
 import { SolanaRpc } from "../dist/core/solana.js";
-import { computeConfusion, median, peakDrawdownPct, range } from "../dist/core/stats.js";
+import { chronologicalSplit, computeConfusion, median, peakDrawdownPct, range } from "../dist/core/stats.js";
 
 const dir = validationFixturesDir();
 const manifest = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8"));
@@ -50,6 +50,9 @@ for (const t of manifest.tokens) {
         : report.lp.value.main.kind
       : "n/a",
     correct: t.label === "established" ? report.risk.score <= 39 : report.risk.score >= 60,
+    outcomeClass: t.outcomeClass ?? null,
+    // Chronological-split event time: oldest indexed pool creation.
+    eventTime: (report.pools?.value ?? []).map((p) => p.createdAt).filter(Boolean).sort()[0] ?? null,
   });
 }
 
@@ -70,7 +73,29 @@ console.log(`|---|---|---|`);
 console.log(`| **Predicted rug (≥${cm.threshold})** | TP ${cm.tp} | FP ${cm.fp} |`);
 console.log(`| **Predicted safe (<${cm.threshold})** | FN ${cm.fn} | TN ${cm.tn} |`);
 const fmt = (x) => (x === null ? "n/a" : `${(x * 100).toFixed(1)}%`);
-console.log(`\nPrecision ${fmt(cm.precision)} · Recall ${fmt(cm.recall)} · Accuracy ${fmt(cm.accuracy)} (n=${rows.length}).`);
+console.log(
+  `\nPrecision ${fmt(cm.precision)} · Recall ${fmt(cm.recall)} · F1 ${fmt(cm.f1)} · False-positive rate ${fmt(cm.falsePositiveRate)} · Specificity ${fmt(cm.specificity)} · Accuracy ${fmt(cm.accuracy)} (n=${rows.length}).`,
+);
+
+// v2 (P1): chronological train/validation/test splits by pool-creation
+// time. Ordering leakage is controlled; look-ahead in feature values
+// recorded after outcomes were known is NOT — see docs/dataset.md.
+const splits = chronologicalSplit(rows);
+console.log(`\n### Chronological splits (by oldest pool creation; 60/20/20, never shuffled)`);
+for (const [name, part] of [["train", splits.train], ["validation", splits.validation], ["test", splits.test]]) {
+  if (!part.length) {
+    console.log(`- ${name}: n=0`);
+    continue;
+  }
+  const m = computeConfusion(part, 50);
+  console.log(
+    `- ${name}: n=${part.length} (${part.map((r) => r.slug).join(", ")}) · precision ${fmt(m.precision)} · recall ${fmt(m.recall)} · F1 ${fmt(m.f1)} · FPR ${fmt(m.falsePositiveRate)} · TP ${m.tp} FP ${m.fp} TN ${m.tn} FN ${m.fn}`,
+  );
+}
+if (splits.undated.length) console.log(`- undated (excluded from splits): ${splits.undated.map((r) => r.slug).join(", ")}`);
+console.log(
+  "\n⚠️ Features were recorded after outcomes were known (2026-12-11); these metrics describe fit on recorded aftermath data and are belum terbukti as pre-rug predictive accuracy. See docs/dataset.md.",
+);
 
 const estMom = rows.filter((r) => r.label === "established").map((r) => r.momentumScore);
 const rugMom = rows.filter((r) => r.label === "rug/dead").map((r) => r.momentumScore);

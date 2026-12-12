@@ -40,10 +40,17 @@ server.tool(
     token: z.string().describe("Solana token mint address, or a ticker/name to resolve via pool search (e.g. BONK)"),
     wallet: z.string().optional().describe("Optional public Solana wallet address for a read-only exposure check"),
     format: z.enum(["memo", "json"]).default("memo").describe("memo = markdown report; json = structured report object"),
+    stressTest: z.boolean().optional().describe("v2: also run liquidity stress test (Jupiter sell quotes at $10/$100/$500/$1,000; simulated, not guaranteed execution)"),
+    deepWallets: z.boolean().optional().describe("v2: funding-cluster checks over top-20 investor wallets instead of top-5 (more RPC calls)"),
   },
-  async ({ token, wallet, format }) => {
+  async ({ token, wallet, format, stressTest, deepWallets }) => {
     const address = await resolveAddress(token);
-    const report = await runDueDiligence(providerFromEnv(), new SolanaRpc(), address, { wallet, jupiter: new JupiterClient() });
+    const report = await runDueDiligence(providerFromEnv(), new SolanaRpc(), address, {
+      wallet,
+      jupiter: new JupiterClient(),
+      stressTest: stressTest ?? false,
+      fundingWalletLimit: deepWallets ? 20 : undefined,
+    });
     const text = format === "json" ? JSON.stringify(report, null, 2) : renderMemo(report);
     return { content: [{ type: "text", text }] };
   },

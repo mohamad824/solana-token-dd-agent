@@ -8,13 +8,14 @@
  *   dd <token> --watch <minutes>     (re-run on an interval; alert on
  *                                     risk-band change or >20% liquidity drop)
  */
-import { writeFileSync } from "node:fs";
-import { diffSnapshots, isSolanaAddress, runDueDiligence, snapshotOf, type Snapshot } from "../core/analyze.js";
+import { appendFileSync, writeFileSync } from "node:fs";
+import { isSolanaAddress, runDueDiligence, snapshotOf, type Snapshot } from "../core/analyze.js";
 import { providerFromEnv } from "../core/coingecko.js";
 import { renderDiscovery, runDiscovery } from "../core/discover.js";
 import { loadDiscoverySample, loadFixturesFromDir, loadSampleFixtures, SAMPLE_TOKENS, type SampleName } from "../core/fixtures.js";
 import { JupiterClient } from "../core/jupiter.js";
 import { renderMemo } from "../core/memo.js";
+import { alertEventLine, DEFAULT_ALERT_CONFIG, diffSnapshotsStructured, statusEventLine } from "../core/monitor.js";
 import { SolanaRpc } from "../core/solana.js";
 import type { DiscoveryCandidate, DueDiligenceReport } from "../core/types.js";
 
@@ -28,6 +29,10 @@ interface Args {
   discover: boolean;
   sampleDiscover: boolean;
   limit: number | null;
+  stress: boolean;
+  deepWallets: boolean;
+  watchLog: string | null;
+  alertLiquidityDrop: number | null;
   minLiquidity: number | null;
   maxRisk: number | null;
 }
@@ -45,6 +50,10 @@ function parseArgs(argv: string[]): Args {
     limit: null,
     minLiquidity: null,
     maxRisk: null,
+    stress: false,
+    deepWallets: false,
+    watchLog: null,
+    alertLiquidityDrop: null,
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -64,6 +73,13 @@ function parseArgs(argv: string[]): Args {
       const v = Number(argv[++i]);
       if (!Number.isFinite(v) || v < 0 || v > 100) throw new Error("--max-risk needs a score between 0 and 100");
       args.maxRisk = v;
+    } else if (a === "--stress") args.stress = true;
+    else if (a === "--deep-wallets") args.deepWallets = true;
+    else if (a === "--watch-log") args.watchLog = argv[++i] ?? null;
+    else if (a === "--alert-liquidity-drop") {
+      const v = Number(argv[++i]);
+      if (!Number.isFinite(v) || v <= 0 || v >= 100) throw new Error("--alert-liquidity-drop needs a percent between 0 and 100");
+      args.alertLiquidityDrop = v;
     } else if (a === "--watch") {
       const v = Number(argv[++i]);
       if (!Number.isFinite(v) || v <= 0) throw new Error("--watch needs a positive number of minutes");
@@ -103,6 +119,16 @@ Usage:
                                      excluded tokens are shown in a flagged
                                      section — nothing is hidden
   dd discover --sample               offline discovery on recorded fixtures
+
+v2 options (additive; defaults unchanged):
+  --stress                           liquidity stress test: Jupiter sell quotes
+                                     at $10/$100/$500/$1,000 (simulated only)
+  --deep-wallets                     funding-cluster checks over top-20 investor
+                                     wallets instead of top-5 (more RPC calls)
+  --watch-log <file>                 with --watch: append JSONL status/alert
+                                     events to <file> (historical event log)
+  --alert-liquidity-drop <pct>       with --watch: liquidity-drop alert
+                                     threshold percent (default 20)
 
 Environment:
   COINGECKO_API_KEY   CoinGecko demo/pro key (without it, the keyless
@@ -243,7 +269,12 @@ async function main(): Promise<void> {
   }
 
   const runOnce = (): Promise<DueDiligenceReport> =>
-    runDueDiligence(provider, rpc, address, { wallet: args.wallet ?? undefined, jupiter });
+    runDueDiligence(provider, rpc, address, {
+      wallet: args.wallet ?? undefined,
+      jupiter,
+      stressTest: args.stress,
+      fundingWalletLimit: args.deepWallets ? 20 : undefined,
+    });
 
   if (args.watchMinutes !== null) {
     console.error(`Watching ${address} every ${args.watchMinutes} minute(s). Alerts: risk-band change, liquidity drop >20%, momentum crossing into strong. Ctrl+C to stop.`);
@@ -253,8 +284,13 @@ async function main(): Promise<void> {
         const report = await runOnce();
         const snap = snapshotOf(report);
         console.log(statusLine(snap));
+        if (args.watchLog) appendFileSync(args.watchLog, statusEventLine(snap, address) + "\n");
         if (prev) {
-          for (const alert of diffSnapshots(prev, snap)) console.log(`  🚨 ALERT: ${alert}`);
+          const config = { ...DEFAULT_ALERT_CONFIG, ...(args.alertLiquidityDrop !== null ? { liquidityDropPct: args.alertLiquidityDrop } : {}) };
+          for (const event of diffSnapshotsStructured(prev, snap, config)) {
+            console.log(`  🚨 ALERT: ${event.message}`);
+            if (args.watchLog) appendFileSync(args.watchLog, alertEventLine(event, address) + "\n");
+          }
         }
         prev = snap;
         if (args.out) writeFileSync(args.out, renderMemo(report));

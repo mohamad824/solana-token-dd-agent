@@ -11,9 +11,11 @@
     "dd": "node dist/cli/dd.js",
     "web": "node dist/web/server.js",
     "mcp": "node dist/mcp/server.js",
-    "test": "tsc -p tsconfig.test.json && node --test dist-test/test/dd.test.js",
+    "test": "tsc -p tsconfig.test.json && node --test dist-test/test/dd.test.js dist-test/test/v2.test.js",
     "fixtures:capture": "node scripts/capture-fixtures.mjs DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 fixtures/bonk BONK && node scripts/capture-fixtures.mjs EruZxq4mKNF1xTyHEjN5qEBifDuSDrUjp6bGB6skpump fixtures/sketchy SOLQUEEN",
-    "validate": "node scripts/validate.mjs"
+    "validate": "node scripts/validate.mjs",
+    "dataset:check": "node scripts/dataset-check.mjs",
+    "backtest": "node scripts/backtest-momentum.mjs"
   },
   "engines": {
     "node": ">=20"

@@ -50,6 +50,11 @@ export class JupiterClient {
     this.fetchFn = fetchFn ?? fetch;
   }
 
+  /** True when answering from recorded fixtures (single recorded quote). */
+  get isSample(): boolean {
+    return this.fixtures !== null;
+  }
+
   /** Up to 3 attempts on network errors / 5xx, 30s timeout each. */
   private async fetchWithRetry(url: string, init: RequestInit): Promise<Response> {
     let lastErr: unknown = null;

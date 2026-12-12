@@ -7,6 +7,12 @@
  * explicitly (`null` + a `DataGap`) instead of being invented.
  */
 
+import type { DataQualityInfo } from "./quality.js";
+import type { LiquidityStressInfo } from "./stress.js";
+import type { WalletIntelInfo } from "./wallet-intel.js";
+
+export type { DataQualityInfo, LiquidityStressInfo, WalletIntelInfo };
+
 export interface SourceRef {
   /** Short citation id used in memos, e.g. "S3". */
   id: string;
@@ -356,4 +362,31 @@ export interface DueDiligenceReport {
   unprovenClaims: string[];
   dataGaps: DataGap[];
   sources: SourceRef[];
+  /** v2 (P6): completeness/freshness + provisional flag. Always set by runDueDiligence. */
+  dataQuality?: DataQualityInfo;
+  /** v2 (P2): funding graph + coordination signals from collected data. */
+  walletIntel?: Sourced<WalletIntelInfo> | null;
+  /** v2 (P3): opt-in liquidity stress test; null/absent when not requested. */
+  liquidityStress?: Sourced<LiquidityStressInfo> | null;
+}
+
+/** Watch-mode snapshot (v2 fields optional/additive). */
+export interface Snapshot {
+  at: string;
+  score: number;
+  band: string;
+  momentumScore: number;
+  totalReserveUsd: number | null;
+  priceUsd: number | null;
+  lpSupplyUi: number | null;
+  creatorLpPct: number | null;
+  topLpHolderPct: number | null;
+  curveProgressPct: number | null;
+  /** v2 (P5): developer holding share of supply, percent. */
+  developerHoldingPct?: number | null;
+  holderCount?: number | null;
+  top10InvestorPct?: number | null;
+  /** Sell share of analyzed trade volume, percent. */
+  sellSharePct?: number | null;
+  uniqueSellers?: number | null;
 }

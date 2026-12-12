@@ -47,7 +47,10 @@ export function renderMemo(r: DueDiligenceReport): string {
   lines.push(`- **Token:** \`${t.address}\` (Solana)`);
   lines.push(`- **Generated:** ${r.generatedAt}`);
   lines.push(`- **Data mode:** ${r.providerMode === "coingecko" ? "CoinGecko API (live)" : r.providerMode === "sample" ? "SAMPLE fixtures (recorded responses — not live)" : "GeckoTerminal public mirror of CoinGecko onchain data (keyless, live)"}`);
-  lines.push(`- **Verdict:** **${BAND_LABEL[r.risk.band]}** — risk score **${r.risk.score}/100**, confidence ${r.risk.confidence}`);
+  lines.push(`- **Verdict:** **${BAND_LABEL[r.risk.band]}** — risk score **${r.risk.score}/100**, confidence ${r.risk.confidence}${r.dataQuality?.provisional ? " — ⚠️ PROVISIONAL (critical data missing, see Data quality)" : ""}`);
+  if (r.dataQuality) {
+    lines.push(`- **Data completeness:** ${r.dataQuality.completenessPct}% of sections present${r.dataQuality.provisional ? `; missing critical: ${r.dataQuality.missingCritical.join(", ")}` : ""}`);
+  }
   lines.push(`- **Momentum:** **${r.momentum.score}/100 (${r.momentum.band.toUpperCase()})** — accumulation signals only, not a price prediction`);
   lines.push(`- **Combined read:** ${r.momentum.combinedRead}`);
   lines.push("");
@@ -336,6 +339,51 @@ export function renderMemo(r: DueDiligenceReport): string {
   }
   lines.push("");
 
+  /* v2 (P3): liquidity stress test */
+  if (r.liquidityStress) {
+    const st = r.liquidityStress.value;
+    const s = `[${r.liquidityStress.source.id}]`;
+    lines.push("## Liquidity stress test (simulated sell sizes)");
+    lines.push("");
+    lines.push("| Target sell | Status | Route | Price impact | Implied price | Shortfall vs market | Output |");
+    lines.push("|---|---|---|---|---|---|---|");
+    for (const row of st.rows) {
+      lines.push(
+        `| $${row.targetUsd.toLocaleString("en-US")} | ${row.status} | ${row.routeLabels.join(" → ") || "—"} | ${pct(row.priceImpactPct, 3)} | ${price(row.impliedPriceUsd)} | ${pct(row.shortfallPct, 2)} | ${row.outAmountUsd !== null ? usd(row.outAmountUsd) : "n/a"} |`,
+      );
+    }
+    lines.push("");
+    lines.push(`- Route reliability: ${st.routeReliability}${st.rows.some((r) => r.status === "quoted" || r.status === "no-route") ? ` ${s}` : ""}`);
+    lines.push(`- ⚠️ ${st.note}`);
+    lines.push("");
+  }
+
+  /* v2 (P2): wallet intelligence */
+  if (r.walletIntel) {
+    const wi = r.walletIntel.value;
+    const s = `[${r.walletIntel.source.id}]`;
+    lines.push("## Wallet intelligence (funding graph & coordination)");
+    lines.push("");
+    lines.push(`- Funding checked across ${wi.walletsChecked} top investor wallet(s); ${wi.edges.length} shared-funder edge(s) found ${s}`);
+    for (const e of wi.edges) {
+      lines.push(`- \`${e.funder}\` → \`${e.wallet}\`${e.funderIsDeveloper ? " (funder is the developer wallet)" : ""}${e.at ? ` at ${e.at}` : ""} ${s}`);
+    }
+    if (wi.developerLinkedWallets.length > 0) {
+      lines.push(`- Developer-linked wallet(s): ${wi.developerLinkedWallets.map((w) => `\`${w}\``).join(", ")} ${s}`);
+    }
+    for (const c of wi.classifications) {
+      if (c.kind !== "ordinary-or-unknown") lines.push(`- \`${c.wallet}\`: ${c.kind} — ${c.reason} ${s}`);
+    }
+    for (const b of wi.coordinatedBursts) {
+      lines.push(
+        `- Coordinated ${b.side} burst signal: ${b.wallets.length} distinct wallets ${b.side === "buy" ? "bought" : "sold"} within ${b.windowStart} → ${b.windowEnd}${b.totalVolumeUsd !== null ? ` (${usd(b.totalVolumeUsd)} analyzed volume)` : ""} ${s}`,
+      );
+    }
+    if (wi.coordinatedBursts.length === 0) lines.push(`- No coordinated buy/sell burst (≥3 wallets, same side, 10-minute window) in the analyzed trades ${s}`);
+    lines.push(`- ⚠️ ${wi.caveat}`);
+    lines.push("");
+  }
+
   /* Momentum */
   lines.push("## Momentum signals (early alpha)");
   lines.push("");
@@ -388,6 +436,18 @@ export function renderMemo(r: DueDiligenceReport): string {
   lines.push("**Unproven** (treat as marketing until independently verified):");
   for (const f of r.unprovenClaims) lines.push(`- ${f}`);
   lines.push("");
+
+  /* v2 (P6): data quality */
+  if (r.dataQuality) {
+    const q = r.dataQuality;
+    lines.push("## Data quality");
+    lines.push("");
+    lines.push(`- Completeness: **${q.completenessPct}%** (${q.sections.filter((x) => x.present).length}/${q.sections.length} sections)${q.provisional ? " — ⚠️ PROVISIONAL verdict" : ""}`);
+    lines.push(`- ${q.note}`);
+    const missing = q.sections.filter((x) => !x.present);
+    if (missing.length > 0) lines.push(`- Missing sections: ${missing.map((x) => `${x.section}${x.critical ? " (critical)" : ""}`).join(", ")}`);
+    lines.push("");
+  }
 
   /* Data gaps */
   if (r.dataGaps.length > 0) {

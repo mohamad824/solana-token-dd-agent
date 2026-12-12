@@ -247,6 +247,26 @@ npm run validate  # prints the validation table + confusion matrix from recorded
 - Category comparables need a CoinGecko key and a listed coin; unlisted tokens get an explicit gap.
 - Both scores are heuristics over sourced figures, backtested on 20 labeled tokens (precision 100%, recall 70% at threshold 50) — not guarantees. The risk scorer judges present-tense structure; post-collapse zombies whose rug already happened score elevated/moderate, not extreme (see Validation). Read the memo, not just the numbers. Research tooling, not financial advice.
 
+## v2 upgrade (Accuracy & Early Alpha) — branch `v2-upgrade`
+
+Additive only: existing CLI/Web/MCP interfaces and both scoring formulas are unchanged, so the validated 20-token numbers above cannot drift. Plan: `docs/v2-upgrade-plan.md`. Before/after numbers: `docs/v2-benchmark.md`. Dataset contract: `docs/dataset.md`.
+
+- **Liquidity stress test (P3)** — `dd <token> --stress` (MCP: `stressTest`): Jupiter sell quotes at $10/$100/$500/$1,000 with route, price impact, implied price, shortfall vs market, and a route-reliability read. Simulated quotes only — not guaranteed execution (disclaimer travels with the table). Sample mode reports `not-recorded` instead of reusing one recorded quote for all sizes.
+- **Data quality / fail-safe (P6)** — every report carries completeness % and per-section freshness; if a critical section (market/pools/security/sellability) is missing, the verdict is marked **PROVISIONAL** instead of presenting the score as settled.
+- **Wallet intelligence (P2)** — funding graph, developer-linked wallets, evidence-based wallet classification (exchange only with a sourced label; never hardcoded from memory), coordinated buy/sell burst detection. `--deep-wallets` (MCP: `deepWallets`) widens funding checks from top-5 to top-20 investor wallets. Shared funding is a coordination signal, never proof of common ownership.
+- **Historical validation machinery (P1)** — F1, false-positive rate, specificity, and chronological train/validation/test splits in `npm run validate`; four-class outcome taxonomy, schema, and `npm run dataset:check` reporting the gap to the 500-token target (currently 20/500 — the remaining 480 need verifiable labels + recorded fixtures, a multi-session data program; no labels were fabricated). Features were recorded after outcomes were known, so current metrics are descriptive fit, *belum terbukti* as pre-rug predictive accuracy.
+- **Momentum backtest evaluator (P4)** — `npm run backtest`: point-in-time forward returns at 1h/6h/24h/7d net of assumed fees/slippage, MAE/MFE, always-in baseline. On current daily-candle fixtures it evaluates an OHLCV **proxy** signal (not the momentum score, whose inputs have no point-in-time history yet); 1h/6h report unavailable rather than interpolated. No predictive claim.
+- **Monitoring (P5)** — structured alerts with configurable thresholds (`--alert-liquidity-drop <pct>`), developer-holding/holder-outflow/concentration/sell-pressure checks, and `--watch-log <file>` JSONL historical event log.
+
+```bash
+npm test             # 34 tests (24 baseline + 10 v2)
+npm run validate     # + F1/FPR/specificity + chronological splits
+npm run dataset:check
+npm run backtest
+dd <token> --stress --deep-wallets
+dd <token> --watch 5 --watch-log events.jsonl --alert-liquidity-drop 15
+```
+
 ## License
 
 MIT. Data by [CoinGecko](https://www.coingecko.com).
