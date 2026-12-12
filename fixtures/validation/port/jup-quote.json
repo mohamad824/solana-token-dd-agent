@@ -1,0 +1,75 @@
+{
+  "status": 200,
+  "body": {
+    "inputMint": "PoRTjZMPXb9T7dyU7tpLEZRQj7e6ssfAE62j2oQuc6y",
+    "inAmount": "9724918901",
+    "outputMint": "So11111111111111111111111111111111111111112",
+    "outAmount": "171787059",
+    "otherAmountThreshold": "166633448",
+    "swapMode": "ExactIn",
+    "slippageBps": 300,
+    "platformFee": null,
+    "priceImpactPct": "0.0025534953588185356347192752",
+    "routePlan": [
+      {
+        "swapInfo": {
+          "ammKey": "4sKqvtHPUBhjuE1Ksrhih8vUAVFHbmqHNdEtQC4oLk6M",
+          "label": "Penguin",
+          "inputMint": "PoRTjZMPXb9T7dyU7tpLEZRQj7e6ssfAE62j2oQuc6y",
+          "outputMint": "Ea5SjE2Y6yvCeW5dYTn7PYMuW5ikXkvbGdcmSnXeaLjS",
+          "inAmount": "9724918901",
+          "outAmount": "14876806",
+          "updateContextSlot": "480475612"
+        },
+        "percent": 100,
+        "bps": null
+      },
+      {
+        "swapInfo": {
+          "ammKey": "B2izdXFYb2sNwbWWHmh75T4aQFtfXsUxem9u2p61HGzf",
+          "label": "Saber",
+          "inputMint": "Ea5SjE2Y6yvCeW5dYTn7PYMuW5ikXkvbGdcmSnXeaLjS",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "inAmount": "14876806",
+          "outAmount": "9947902",
+          "updateContextSlot": "480475820"
+        },
+        "percent": 100,
+        "bps": null
+      },
+      {
+        "swapInfo": {
+          "ammKey": "FpCMFDFGYotvufJ7HrFHsWEiiQCGbkLCtwHiDnh7o28Q",
+          "label": "Whirlpool",
+          "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "outputMint": "So11111111111111111111111111111111111111112",
+          "inAmount": "9947902",
+          "outAmount": "171787059",
+          "updateContextSlot": "480479110"
+        },
+        "percent": 100,
+        "bps": null
+      }
+    ],
+    "contextSlot": 480479111,
+    "timeTaken": 0.001308605,
+    "swapUsdValue": "9.9466092746354651014305",
+    "mostReliableAmmsQuoteReport": {
+      "info": {
+        "EdCfPu6685kto9w9xJnwyAsrB1xPVcAzLzyVNW9EwdQS": "Not found",
+        "6nJes56KF999Q8VtQTrgWEHJGAfGMuJktGb8x2uWff2u": "9878762",
+        "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU": "9883868",
+        "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "171660941"
+      }
+    },
+    "longtailMarketQuoteReport": null,
+    "useIncurredSlippageForQuoting": null,
+    "useRewards": null,
+    "loadedLongtailToken": false,
+    "instructionVersion": null,
+    "transactionVersion": 0,
+    "additionalIntermediateTokens": [
+      "Ea5SjE2Y6yvCeW5dYTn7PYMuW5ikXkvbGdcmSnXeaLjS"
+    ]
+  }
+}

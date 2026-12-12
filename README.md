@@ -12,16 +12,16 @@ Each number carries a `[S#]` citation resolving to its provider, endpoint, and r
 
 **▶ Live demo: https://mohamad824.github.io/solana-token-dd-agent/** — verdict cards, compare mode, discovery shortlist, and validation, generated from recorded fixtures (labeled RECORDED) plus a keyless live lookup. No install, no key. Demo video: https://youtu.be/uUZvhuW5cow
 
-## Validation snapshot (20 labeled tokens)
+## Validation snapshot (50 labeled tokens)
 
-Backtested on 10 established vs 10 rug/dead tokens from recorded fixtures (`npm run validate`, full table below):
+Backtested on 25 established (incl. 4 surviving-low-liquidity) vs 25 rug/dead tokens from recorded fixtures (`npm run validate`, full table below):
 
 |  | Actual rug/dead | Actual established |
 |---|---|---|
-| **Predicted rug (risk ≥50)** | TP 7 | FP 0 |
-| **Predicted safe (risk <50)** | FN 3 | TN 10 |
+| **Predicted rug (risk ≥50)** | TP 17 | FP 3 |
+| **Predicted safe (risk <50)** | FN 8 | TN 22 |
 
-**Precision 100% · Recall 70% · F1 82.4% · False-positive rate 0% · Accuracy 85% (n=20).** No established token is flagged as a rug. The 3 misses (MELANIA, BARRON, DADDY) are post-collapse zombies whose rugs already happened — documented honestly below. Chronological-split test recall is 50% (n=4), features were recorded after outcomes were known, and the labeled set is 20/500 toward its target: this is descriptive validation, not proven pre-rug predictive accuracy.
+**Precision 85.0% · Recall 68.0% · F1 75.6% · False-positive rate 12.0% · Accuracy 78.0% (n=50).** Expanding from 20 to 50 tokens (2026-12-12) made the numbers worse and more honest: the 3 false positives are exactly the new surviving-low-liquidity class (FIDA, TNSR, COPE — thin, dormant, no Jupiter route for two of them), and the 8 misses are post-collapse zombies (TRUMP, VINE, ACT, ATLAS, POLIS, MELANIA, BARRON, DADDY) whose rugs already happened. Chronological-split test recall is 55.6% (n=10), features were recorded after outcomes were known, and the labeled set is 50/500 toward its target: descriptive validation, not proven pre-rug predictive accuracy.
 
 Three interfaces over one core:
 
@@ -122,7 +122,7 @@ Solana integration is not decorative — the checks that decide whether a token 
 
 ## Validation
 
-The risk scorer is backtested on a labeled set of 20 tokens recorded 2026-12-11 (`fixtures/validation/manifest.json`, regenerate with `npm run validate`): ten established tokens (BONK, WIF, JUP, PYTH, RAY, POPCAT, MEW, JTO, ORCA, KMNO — multi-year tokens with deep liquidity and sustained trading) vs ten rug/dead tokens (LIBRA — the Feb 2025 Milei token, >94% collapse; HAWK — Dec 2024 celebrity token, >95% crash amid insider-dump allegations; MELANIA — Jan 2025, >99% below its ~$13 peak; MOTHER — May 2024 celebrity token, >98% collapse; DADDY — Jun 2024 Tate token, >98% below peak; BARRON — Jan 2025 Trump-family impersonation token, $50/day volume; ai16z — peaked ~$2.40 in Jan 2025, abandoned after the elizaOS rebrand, −99.9%; ENRON — fake-relaunch impersonation token; enronAI — $0.54 total reserve; SOLQUEEN — pump.fun launch whose liquidity collapsed to dust within a day). Every label reason is recorded in the manifest. The table adds outcome columns: 30-day peak-to-now drawdown and current liquidity, both computed from the same recorded fixtures.
+The risk scorer is backtested on a labeled set of 50 tokens recorded 2026-12-11/12 (`fixtures/validation/manifest.json`, regenerate with `npm run validate`): 25 established tokens (21 successful — BONK, WIF, JUP, PYTH, RAY, POPCAT, MEW, JTO, ORCA, KMNO, FARTCOIN, PNUT, MOODENG, PENGU, WEN, BOME, GIGA, FWOG, CHILLGUY, GRASS, RENDER — plus 4 surviving-low-liquidity: SAMO, FIDA, TNSR, COPE) vs 25 rug/dead tokens (13 documented collapses incl. LIBRA, HAWK, MELANIA, TRUMP, CAR, YZY, JENNER, VINE, ACT; 12 dead markets incl. ENRON, SOLQUEEN, RICH, HULK, DOJA, SRM, MNGO, SBR, PORT, ATLAS, POLIS). Every label carries a justification and a checkable `labelSource` in the manifest (media report or GeckoTerminal token page + objective reserve/volume facts). The table adds outcome columns: 30-day peak-to-now drawdown and current liquidity, both computed from the same recorded fixtures.
 
 | Token | Label | Risk | Band | Momentum | Sellability | 30d peak→now | Liquidity | LP (main pool) |
 |---|---|---|---|---|---|---|---|---|
@@ -131,36 +131,69 @@ The risk scorer is backtested on a labeled set of 20 tokens recorded 2026-12-11 
 | JUP | established | 0/100 | low | 59/100 (building) | unknown | −30.3% | $3.13M | no-fungible-lp |
 | PYTH | established | 6/100 | low | 60/100 (strong) | unknown | −42.8% | $614.9k | no-fungible-lp |
 | RAY | established | 35/100 | moderate | 20/100 (mild) | sellable | −29.7% | $11.85M | burned 0.0% · locked 0.0% · creator 0.0% |
+| LIBRA | rug/dead | 83/100 | extreme | 39/100 (mild) | no-route | −55.6% | $20.65M | no-fungible-lp |
+| HAWK | rug/dead | 90/100 | extreme | 8/100 (dormant) | sellable | −37.5% | $241.0k | burned 0.0% · locked 0.0% · creator 98.7% |
+| ENRON | rug/dead | 76/100 | high | 5/100 (dormant) | no-route | −48.6% | $2.6k | burned 0.0% · locked 0.0% · creator 0.0% |
+| ENRONAI | rug/dead | 100/100 | extreme | 0/100 (dormant) | no-route | −0.0% | $0.54 | burned n/a · locked n/a · creator n/a |
+| SOLQUEEN | rug/dead | 81/100 | extreme | 0/100 (dormant) | no-route | −97.6% | $40.76 | pump-fun-curve |
 | POPCAT | established | 19/100 | low | 24/100 (mild) | sellable | −27.1% | $4.09M | burned 0.0% · locked 0.0% · creator 0.0% |
 | MEW | established | 35/100 | moderate | 74/100 (strong) | sellable | −26.3% | $12.72M | burned 0.0% · locked 0.0% · creator 0.0% |
 | JTO | established | 6/100 | low | 50/100 (building) | sellable | −53.8% | $673.6k | no-fungible-lp |
 | ORCA | established | 25/100 | moderate | 61/100 (strong) | sellable | −23.6% | $2.18M | unknown |
 | KMNO | established | 6/100 | low | 59/100 (building) | sellable | −44.1% | $1.58M | no-fungible-lp |
-| LIBRA | rug/dead | 83/100 | extreme | 39/100 (mild) | no-route | −55.6% | $20.65M | no-fungible-lp |
-| HAWK | rug/dead | 90/100 | extreme | 8/100 (dormant) | sellable | −37.5% | $241.0k | burned 0.0% · locked 0.0% · **creator 98.7%** |
-| ENRON | rug/dead | 76/100 | high | 5/100 (dormant) | no-route | −48.6% | $2.6k | burned 0.0% · locked 0.0% · creator 0.0% |
-| ENRONAI | rug/dead | 100/100 | extreme | 0/100 (dormant) | no-route | −0.0% | $0.54 | n/a |
-| SOLQUEEN | rug/dead | 81/100 | extreme | 0/100 (dormant) | no-route | −97.6% | $40.76 | pump-fun-curve |
 | MELANIA | rug/dead | 41/100 | elevated | 29/100 (mild) | sellable | −21.6% | $6.60M | burned 0.0% · locked 0.0% · creator 0.0% |
 | MOTHER | rug/dead | 55/100 | elevated | 39/100 (mild) | unknown | −43.2% | $50.36M | no-fungible-lp |
 | DADDY | rug/dead | 18/100 | low | 23/100 (mild) | unknown | −35.2% | $1.15M | burned 0.0% · locked 0.0% · creator 0.0% |
 | AI16Z | rug/dead | 51/100 | elevated | 34/100 (mild) | sellable | −26.0% | $4.08M | unknown |
 | BARRON | rug/dead | 46/100 | elevated | 39/100 (mild) | unknown | −35.6% | $584.2k | burned 0.0% · locked 0.0% · creator 0.0% |
+| FARTCOIN | established | 6/100 | low | 40/100 (building) | sellable | −49.1% | $4.22M | burned 0.0% · locked 0.0% · creator 0.0% |
+| PNUT | established | 43/100 | elevated | 45/100 (building) | sellable | −31.2% | $3.47M | burned 0.0% · locked 0.0% · creator 0.0% |
+| MOODENG | established | 30/100 | moderate | 39/100 (mild) | sellable | −24.7% | $1.68M | burned 0.0% · locked 0.0% · creator 0.0% |
+| PENGU | established | 17/100 | low | 57/100 (building) | sellable | −47.5% | $4.23M | no-fungible-lp |
+| WEN | established | 6/100 | low | 76/100 (strong) | sellable | −10.2% | $344.0k | unknown |
+| BOME | established | 35/100 | moderate | 68/100 (strong) | sellable | −30.4% | $8.19M | burned 0.0% · locked 0.0% · creator 0.0% |
+| GIGA | established | 19/100 | low | 43/100 (building) | sellable | −30.3% | $1.18M | burned 0.0% · locked 0.0% · creator 0.0% |
+| FWOG | established | 12/100 | low | 39/100 (mild) | unknown | −29.0% | $5.28M | unknown |
+| CHILLGUY | established | 20/100 | moderate | 38/100 (mild) | sellable | −6.8% | $1.67M | burned 0.0% · locked 0.0% · creator 0.0% |
+| GRASS | established | 20/100 | moderate | 35/100 (mild) | sellable | −27.8% | $408.3k | no-fungible-lp |
+| RENDER | established | 36/100 | moderate | 77/100 (strong) | sellable | −31.5% | $485.1k | no-fungible-lp |
+| SAMO | established | 38/100 | moderate | 58/100 (building) | simulation-failed | −26.7% | $210.1k | burned 0.0% · locked 0.0% · creator 0.0% |
+| FIDA | established | 58/100 | elevated | 6/100 (dormant) | no-route | −34.9% | $228.7k | no-fungible-lp |
+| TNSR | established | 61/100 | high | 26/100 (mild) | no-route | −42.0% | $316.8k | no-fungible-lp |
+| COPE | established | 60/100 | high | 54/100 (building) | sellable | −7.3% | $23.1k | burned 0.0% · locked 0.0% · creator 0.0% |
+| TRUMP | rug/dead | 33/100 | moderate | 40/100 (building) | sellable | −32.8% | $4.42M | no-fungible-lp |
+| CAR | rug/dead | 69/100 | high | 20/100 (mild) | simulation-failed | −33.4% | $393.5k | burned 0.0% · locked 0.0% · creator 0.0% |
+| YZY | rug/dead | 66/100 | high | 41/100 (building) | simulation-failed | −1.3% | $38.34M | no-fungible-lp |
+| JENNER | rug/dead | 76/100 | high | 8/100 (dormant) | no-route | −46.5% | $95.0k | burned 0.0% · locked 0.0% · creator 0.0% |
+| VINE | rug/dead | 11/100 | low | 43/100 (building) | sellable | −54.0% | $1.17M | burned 0.0% · locked 0.0% · creator 0.0% |
+| ACT | rug/dead | 35/100 | moderate | 45/100 (building) | sellable | −10.0% | $1.26M | burned 0.0% · locked 0.0% · creator 0.0% |
+| RICH | rug/dead | 100/100 | extreme | 0/100 (dormant) | no-route | −0.0% | $1.81 | burned 0.0% · locked 0.0% · creator 0.0% |
+| HULK | rug/dead | 100/100 | extreme | 0/100 (dormant) | no-route | −0.0% | $0.00 | burned n/a · locked n/a · creator n/a |
+| DOJA | rug/dead | 100/100 | extreme | 0/100 (dormant) | n/a | −0.0% | $0.08 | unknown |
+| SRM | rug/dead | 53/100 | elevated | 38/100 (mild) | sellable | −29.0% | $80.4k | burned 0.0% · locked 0.0% · creator 0.0% |
+| MNGO | rug/dead | 66/100 | high | 53/100 (building) | simulation-failed | −30.2% | $62.9k | burned 0.0% · locked 0.0% · creator 0.0% |
+| SBR | rug/dead | 66/100 | high | 56/100 (building) | sellable | −55.5% | $16.1k | unknown |
+| PORT | rug/dead | 97/100 | extreme | 46/100 (building) | simulation-failed | −9.8% | $3.6k | burned 0.0% · locked 0.0% · creator 0.0% |
+| ATLAS | rug/dead | 36/100 | moderate | 15/100 (dormant) | sellable | −28.8% | $167.3k | burned 0.0% · locked 0.0% · creator 0.0% |
+| POLIS | rug/dead | 30/100 | moderate | 3/100 (dormant) | sellable | −27.0% | $126.1k | burned 0.0% · locked 0.0% · creator 0.0% |
+|  | Actual rug/dead |
+| **Predicted rug (≥50)** | TP 17 |
+| **Predicted safe (<50)** | FN 8 |
 
 ### Confusion matrix at risk threshold 50 (predicted rug = risk ≥ 50)
 
 |  | Actual rug/dead | Actual established |
 |---|---|---|
-| **Predicted rug (≥50)** | TP 7 | FP 0 |
-| **Predicted safe (<50)** | FN 3 | TN 10 |
+| **Predicted rug (≥50)** | TP 17 | FP 3 |
+| **Predicted safe (<50)** | FN 8 | TN 22 |
 
-**Precision 100% · Recall 70% · Accuracy 85% (n=20).** Under the stricter band test (established ≤ moderate ≤39, rug/dead ≥ high ≥60) the scorer is 15/20: all ten established tokens pass, five rugs score ≥60, and AI16Z/MOTHER land in "elevated" (51/55) — caught at the operating threshold but not in the high band.
+**Precision 85.0% · Recall 68.0% · F1 75.6% · False-positive rate 12.0% · Accuracy 78.0% (n=50).** Chronological splits (60/20/20 by oldest pool creation, never shuffled): train n=30 precision 75.0% / recall 75.0% / F1 75.0%; validation n=10 precision 100% / recall 75.0% / F1 85.7%; test n=10 precision 100% / recall 55.6% / F1 71.4%. Under the stricter band test (established ≤ moderate ≤39, rug/dead ≥ high ≥60) the scorer is 35/50.
 
-**Momentum separation (descriptive only):** established median 54.5 (range 20–74) vs rug/dead median 26 (range 0–39). Momentum is not claimed to predict rugs or returns; the separation simply reflects that dead tokens have no accumulation to observe.
+**Momentum separation (descriptive only):** established median 45 (range 6–77) vs rug/dead median 29 (range 0–56). Momentum is not claimed to predict rugs or returns; the separation simply reflects that dead tokens have no accumulation to observe.
 
-**The three false negatives, honestly:** MELANIA (41), BARRON (46), and DADDY (18) are post-collapse zombies. Their rugs already happened in 2024–25; what remains is deep-but-dead liquidity, renounced authorities, distributed holders, and (for MELANIA) a working sell route. The scorer is a present-tense structural tool — it flags their exit-illiquidity (turnover 0.03–0.06%/day), vault-dominated supply, and zombie holder bases, which is why they score elevated/moderate rather than low — but their *current* structure genuinely carries less rug risk than an active rug, because there is little left to steal. DADDY still trades ~$16k/day and is the weakest label of the set. A scorer that called these "extreme" would have to use price history (all-time drawdown), which the data surface does not expose reliably; we chose structural honesty over label-fitting. The property that matters most for a safety tool holds: **no established token is ever flagged as a rug (precision 100%)**, and every rug whose structure is still dangerous today — thin or fake liquidity, creator-held LP (HAWK's creator holds 98.7% of LP), no sell route — is caught.
+**The errors, honestly:** The 8 false negatives are post-collapse zombies (TRUMP 33, VINE 11, ACT 35, ATLAS 36, POLIS 30, MELANIA 41, BARRON 46, DADDY 18) whose collapses already happened; what remains is renounced authorities, distributed holders, and working sell routes, so their *current* structure genuinely carries less rug risk than an active rug — there is little left to steal. A scorer that called these "extreme" would have to use all-time drawdown, which the data surface does not expose reliably; we chose structural honesty over label-fitting. The 3 false positives are the surviving-low-liquidity class doing its job as the hardest negative: FIDA (58) and TNSR (61) have no Jupiter sell route and near-dormant turnover, and COPE (60) trades $221/day on $11k reserve — structurally indistinguishable from dead tokens, which is precisely the risk a buyer faces. At n=20 precision was 100% only because this class was missing; n=50 corrects that inflation, as `docs/dataset.md` predicted.
 
-**Tuning log (documented, principled):** Round 1 (10 tokens) scored 7/10 before three generalizable signals were added: a >85% concentration tier, dead-market volume rules, a <10-unique-traders floor, and a vault-dominated-supply rule. Round 2 expanded to 20 tokens; the first pass scored 14/20 strict (recall 50%) because the five new rugs are zombies with large headline reserves. Two present-tense signals were added — none token-specific: **exit-illiquidity turnover tiers** (daily volume under 0.1% of reserve → +24; under 0.25% → +14 — established tokens in the set turn over ≥0.87%/day, the zombies ≤0.06%) and a **zombie-holder-base rule** (under 0.1% of ≥10k holders traded in 24h → +8; established minimum 0.155%). A correctness fix came with LP analysis: program-held LP (staking/farm PDAs) is disclosed separately and excluded from the single-wallet LP rule — RAY's 55.5% top LP holder is a program PDA, not a wallet that can pull liquidity. RAY (35, moderate) remains the closest established call: its investor supply is genuinely concentrated (top-10 wallets 73.7%), which the scorer correctly penalizes — established does not mean unconcentrated. n=20 is a directional backtest, not statistical proof; the set and labels are published so anyone can extend it.
+**Tuning log (documented, principled):** Round 1 (10 tokens) scored 7/10 before three generalizable signals were added: a >85% concentration tier, dead-market volume rules, a <10-unique-traders floor, and a vault-dominated-supply rule. Round 2 expanded to 20 tokens; the first pass scored 14/20 strict (recall 50%) because the five new rugs are zombies with large headline reserves. Two present-tense signals were added — none token-specific: **exit-illiquidity turnover tiers** (daily volume under 0.1% of reserve → +24; under 0.25% → +14 — established tokens in the set turn over ≥0.87%/day, the zombies ≤0.06%) and a **zombie-holder-base rule** (under 0.1% of ≥10k holders traded in 24h → +8; established minimum 0.155%). A correctness fix came with LP analysis: program-held LP (staking/farm PDAs) is disclosed separately and excluded from the single-wallet LP rule — RAY's 55.5% top LP holder is a program PDA, not a wallet that can pull liquidity. RAY (35, moderate) remains the closest established call: its investor supply is genuinely concentrated (top-10 wallets 73.7%), which the scorer correctly penalizes — established does not mean unconcentrated. Round 3 expanded to 50 tokens (2026-12-12) with no scoring-formula changes; metrics fell to precision 85.0% / recall 68.0% / F1 75.6% because the harder classes (surviving-low-liquidity, liquid zombies) are now represented. n=50 is still directional, not statistical proof; the set and labels are published so anyone can extend it toward the 500 target.
 
 ## Discovery engine
 
@@ -258,7 +291,7 @@ Example memos: [docs/example-memo-bonk.md](docs/example-memo-bonk.md) · [docs/e
 npm test        # 36 tests: samples end-to-end, labeling, sell-simulation, RPC fallback,
                 # scoring edges, pressure, early buyers, funding, momentum, watch diff,
                 # LP decoders/classification/scoring, discovery ranking, validation stats,
-                # error paths, 20-token labeled backtest with confusion matrix
+                # error paths, 50-token labeled backtest with confusion matrix
 npm run validate  # prints the validation table + confusion matrix from recorded fixtures (offline)
 ```
 
@@ -272,11 +305,11 @@ npm run validate  # prints the validation table + confusion matrix from recorded
 - Early-buyer analysis needs indexed trades covering the pool's first hour; for older pools the window usually starts later and the memo says so. Funding-cluster lookups read the first 1,000-signature page; very active wallets may have older funders beyond it (disclosed).
 - Momentum's liquidity-growth signal uses depth-per-age because the API exposes no reserve history; holder inflow uses 24h unique buyers as a proxy for new holders. Both are labeled as proxies in the memo.
 - Category comparables need a CoinGecko key and a listed coin; unlisted tokens get an explicit gap.
-- Both scores are heuristics over sourced figures, backtested on 20 labeled tokens (precision 100%, recall 70% at threshold 50) — not guarantees. The risk scorer judges present-tense structure; post-collapse zombies whose rug already happened score elevated/moderate, not extreme (see Validation). Read the memo, not just the numbers. Research tooling, not financial advice.
+- Both scores are heuristics over sourced figures, backtested on 50 labeled tokens (precision 85.0%, recall 68.0% at threshold 50) — not guarantees. The risk scorer judges present-tense structure; post-collapse zombies whose rug already happened score elevated/moderate, not extreme (see Validation). Read the memo, not just the numbers. Research tooling, not financial advice.
 
 ## v2 upgrade (Accuracy & Early Alpha) — merged to master 2026-12-12
 
-Additive only: existing CLI/Web/MCP interfaces and both scoring formulas are unchanged, so the validated 20-token numbers above cannot drift. Plan: `docs/v2-upgrade-plan.md`. Before/after numbers: `docs/v2-benchmark.md`. Dataset contract: `docs/dataset.md`.
+Additive only: existing CLI/Web/MCP interfaces and both scoring formulas are unchanged, so the validated numbers above cannot drift. Plan: `docs/v2-upgrade-plan.md`. Before/after numbers: `docs/v2-benchmark.md`. Dataset contract: `docs/dataset.md`.
 
 - **Liquidity stress test (P3)** — `dd <token> --stress` (MCP: `stressTest`): Jupiter sell quotes at $10/$100/$500/$1,000 with route, price impact, implied price, shortfall vs market, and a route-reliability read. Simulated quotes only — not guaranteed execution (disclaimer travels with the table). Sample mode reports `not-recorded` instead of reusing one recorded quote for all sizes.
 - **Data quality / fail-safe (P6)** — every report carries completeness % and per-section freshness; if a critical section (market/pools/security/sellability) is missing, the verdict is marked **PROVISIONAL** instead of presenting the score as settled.

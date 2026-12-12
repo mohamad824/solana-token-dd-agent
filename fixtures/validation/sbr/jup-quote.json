@@ -1,0 +1,58 @@
+{
+  "status": 200,
+  "body": {
+    "inputMint": "Saber2gLauYim4Mvftnrasomsv6NvAuncvMEZwcLpD1",
+    "inAmount": "327460934158",
+    "outputMint": "So11111111111111111111111111111111111111112",
+    "outAmount": "170471541",
+    "otherAmountThreshold": "165357395",
+    "swapMode": "ExactIn",
+    "slippageBps": 300,
+    "platformFee": null,
+    "priceImpactPct": "0.0076965976341774403755621741",
+    "routePlan": [
+      {
+        "swapInfo": {
+          "ammKey": "HiYggjP2fN53Jw46e5UuskqNP3HH98jceRxEgVoeRwNw",
+          "label": "Orca V2",
+          "inputMint": "Saber2gLauYim4Mvftnrasomsv6NvAuncvMEZwcLpD1",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "inAmount": "327460934158",
+          "outAmount": "9879646",
+          "updateContextSlot": "480475636"
+        },
+        "percent": 100,
+        "bps": null
+      },
+      {
+        "swapInfo": {
+          "ammKey": "8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo",
+          "label": "BisonFi",
+          "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "outputMint": "So11111111111111111111111111111111111111112",
+          "inAmount": "9879646",
+          "outAmount": "170471541",
+          "updateContextSlot": "480478792"
+        },
+        "percent": 100,
+        "bps": null
+      }
+    ],
+    "contextSlot": 480478792,
+    "timeTaken": 0.001648955,
+    "swapUsdValue": "9.878343551705958353418",
+    "mostReliableAmmsQuoteReport": {
+      "info": {
+        "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU": "9884752",
+        "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "170365474",
+        "CzHTkDVXF9hLi6zZutAJWRcLxYnfbEqFUceP3pzmBYfr": "Not found"
+      }
+    },
+    "longtailMarketQuoteReport": null,
+    "useIncurredSlippageForQuoting": null,
+    "useRewards": null,
+    "loadedLongtailToken": false,
+    "instructionVersion": null,
+    "transactionVersion": 0
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "status": 200,
+  "body": {
+    "inputMint": "SRMuApVNdxXokk5GT7XD5cUUgXMBCoAz2LHeuAoKWRt",
+    "inAmount": "3268188025",
+    "outputMint": "So11111111111111111111111111111111111111112",
+    "outAmount": "172420000",
+    "otherAmountThreshold": "167247400",
+    "swapMode": "ExactIn",
+    "slippageBps": 300,
+    "platformFee": null,
+    "priceImpactPct": "0",
+    "routePlan": [
+      {
+        "swapInfo": {
+          "ammKey": "GaqgfieVmnmY4ZsZHHA6L5RSVzCGL3sKx4UgHBaYNy8m",
+          "label": "Raydium",
+          "inputMint": "SRMuApVNdxXokk5GT7XD5cUUgXMBCoAz2LHeuAoKWRt",
+          "outputMint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+          "inAmount": "3268188025",
+          "outAmount": "8697305",
+          "updateContextSlot": "480475606"
+        },
+        "percent": 100,
+        "bps": null
+      },
+      {
+        "swapInfo": {
+          "ammKey": "9ZpFyuMaHjSbM8feuarrWf4VZN2gmLxtwEc3e471n1KN",
+          "label": "Raydium CLMM",
+          "inputMint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+          "outputMint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+          "inAmount": "8697305",
+          "outAmount": "50662320",
+          "updateContextSlot": "480478026"
+        },
+        "percent": 100,
+        "bps": null
+      },
+      {
+        "swapInfo": {
+          "ammKey": "7T5BKFBFLGSgVBKKcBwrrUTHPtpVGvorKfmYuS4TzdfV",
+          "label": "Scorch",
+          "inputMint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+          "outputMint": "So11111111111111111111111111111111111111112",
+          "inAmount": "50662320",
+          "outAmount": "172420000",
+          "updateContextSlot": "480478176"
+        },
+        "percent": 100,
+        "bps": null
+      }
+    ],
+    "contextSlot": 480478176,
+    "timeTaken": 0.001564543,
+    "swapUsdValue": "10.000467323458246790",
+    "mostReliableAmmsQuoteReport": {
+      "info": {
+        "8tzS7SkUZyHPQY7gLqsMCXZ5EDCgjESUHcB17tiR1h3Z": "9980486",
+        "2AXXcN6oN9bBT5owwmTH53C7QHUXvhLeu718Kqt8rvY2": "172297255",
+        "C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg": "170652278",
+        "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "172153431"
+      }
+    },
+    "longtailMarketQuoteReport": null,
+    "useIncurredSlippageForQuoting": null,
+    "useRewards": null,
+    "loadedLongtailToken": false,
+    "instructionVersion": null,
+    "transactionVersion": 0
+  }
+}

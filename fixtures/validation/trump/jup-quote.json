@@ -1,0 +1,44 @@
+{
+  "status": 200,
+  "body": {
+    "inputMint": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+    "inAmount": "13283244",
+    "outputMint": "So11111111111111111111111111111111111111112",
+    "outAmount": "172270000",
+    "otherAmountThreshold": "167101900",
+    "swapMode": "ExactIn",
+    "slippageBps": 300,
+    "platformFee": null,
+    "priceImpactPct": "0",
+    "routePlan": [
+      {
+        "swapInfo": {
+          "ammKey": "5U9eovWacHqSM13yw2MvPEMU6Mz1ADLNWm9MBkU5NtYW",
+          "label": "Scorch",
+          "inputMint": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+          "outputMint": "So11111111111111111111111111111111111111112",
+          "inAmount": "13283244",
+          "outAmount": "172270000",
+          "updateContextSlot": "480480836"
+        },
+        "percent": 100,
+        "bps": null
+      }
+    ],
+    "contextSlot": 480480836,
+    "timeTaken": 0.001482748,
+    "swapUsdValue": "9.987096453886172376",
+    "mostReliableAmmsQuoteReport": {
+      "info": {
+        "3C5YE97HADPDxZehYq9Cis8AXr9aNyrUsczKzE1nDbW9": "9970606",
+        "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "172241473"
+      }
+    },
+    "longtailMarketQuoteReport": null,
+    "useIncurredSlippageForQuoting": null,
+    "useRewards": null,
+    "loadedLongtailToken": false,
+    "instructionVersion": null,
+    "transactionVersion": 0
+  }
+}

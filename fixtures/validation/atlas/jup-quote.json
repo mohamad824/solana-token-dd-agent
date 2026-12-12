@@ -1,0 +1,61 @@
+{
+  "status": 200,
+  "body": {
+    "inputMint": "ATLASXmbPQxBUYbxPsV97usA3fPQYEqzQBUHgiFCUsXx",
+    "inAmount": "12661308738780",
+    "outputMint": "So11111111111111111111111111111111111111112",
+    "outAmount": "171990000",
+    "otherAmountThreshold": "166830300",
+    "swapMode": "ExactIn",
+    "slippageBps": 300,
+    "platformFee": null,
+    "priceImpactPct": "0.0005551394994780861141533195",
+    "routePlan": [
+      {
+        "swapInfo": {
+          "ammKey": "2bnZ1edbvK3CK3LTNZ5jH9anvXYCmzPR4W2HQ6Ngsv5K",
+          "label": "Raydium",
+          "inputMint": "ATLASXmbPQxBUYbxPsV97usA3fPQYEqzQBUHgiFCUsXx",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "inAmount": "12661308738780",
+          "outAmount": "9958826",
+          "updateContextSlot": "480476413"
+        },
+        "percent": 100,
+        "bps": null
+      },
+      {
+        "swapInfo": {
+          "ammKey": "FnhxUP3dcQbypCUmGWw55ijxPBxifPT558UQSCYDfcCU",
+          "label": "Scorch",
+          "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "outputMint": "So11111111111111111111111111111111111111112",
+          "inAmount": "9958826",
+          "outAmount": "171990000",
+          "updateContextSlot": "480479504"
+        },
+        "percent": 100,
+        "bps": null
+      }
+    ],
+    "contextSlot": 480479504,
+    "timeTaken": 0.001372182,
+    "swapUsdValue": "9.956489528869610454",
+    "mostReliableAmmsQuoteReport": {
+      "info": {
+        "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "171876357",
+        "2bnZ1edbvK3CK3LTNZ5jH9anvXYCmzPR4W2HQ6Ngsv5K": "9958826",
+        "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU": "9963973"
+      }
+    },
+    "longtailMarketQuoteReport": null,
+    "useIncurredSlippageForQuoting": null,
+    "useRewards": null,
+    "loadedLongtailToken": false,
+    "instructionVersion": null,
+    "transactionVersion": 0,
+    "additionalIntermediateTokens": [
+      "poLisWXnNRwC6oBu1vHiuKQzFjGL4XDSu4g9qjz9qVk"
+    ]
+  }
+}

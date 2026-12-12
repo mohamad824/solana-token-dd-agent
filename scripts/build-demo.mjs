@@ -100,14 +100,14 @@ const data = {
     flagged: discovery.flagged.map(strip),
   },
   validation: {
-    n: 20,
-    precision: "100%",
-    recall: "70%",
-    f1: "82.4%",
-    fpr: "0%",
-    accuracy: "85%",
-    tp: 7, fp: 0, tn: 10, fn: 3,
-    note: "Chronological split test recall 50% (n=4). Features recorded after outcomes were known — descriptive, not proven pre-rug predictive accuracy. Labeled set 20/500 toward target.",
+    n: 50,
+    precision: "85.0%",
+    recall: "68.0%",
+    f1: "75.6%",
+    fpr: "12.0%",
+    accuracy: "78.0%",
+    tp: 17, fp: 3, tn: 22, fn: 8,
+    note: "Chronological split test recall 55.6% (n=10). Features recorded after outcomes were known — descriptive, not proven pre-rug predictive accuracy. Labeled set 50/500 toward target. The 3 false positives are the surviving-low-liquidity class (FIDA, TNSR, COPE); the 8 misses are post-collapse zombies.",
   },
   stressRecorded: {
     label: "Recorded live verification, 2026-12-12 — BONK, Jupiter sell quotes (simulated, not guaranteed execution)",
@@ -225,12 +225,12 @@ function discover(){
 }
 function validation(){
   const v=D.validation;
-  return '<section class="card"><h2>Validation — 20 labeled tokens (recorded fixtures, npm run validate)</h2>'
+  return '<section class="card"><h2>Validation — 50 labeled tokens (recorded fixtures, npm run validate)</h2>'
   +'<div class="grid"><div><div class="big">'+v.precision+' precision · '+v.recall+' recall</div><p class="sub">F1 '+v.f1+' · false-positive rate '+v.fpr+' · accuracy '+v.accuracy+' (n='+v.n+', threshold 50)</p>'
   +'<table><tr><th></th><th>Actual rug/dead</th><th>Actual established</th></tr>'
   +'<tr><td>Predicted rug (≥50)</td><td>TP '+v.tp+'</td><td>FP '+v.fp+'</td></tr>'
   +'<tr><td>Predicted safe (&lt;50)</td><td>FN '+v.fn+'</td><td>TN '+v.tn+'</td></tr></table></div>'
-  +'<div><p>'+esc(v.note)+'</p><p class="sub">The 3 false negatives (MELANIA, BARRON, DADDY) are post-collapse zombies — documented honestly in the README. No established token is flagged as a rug.</p></div></div></section>'
+  +'<div><p>'+esc(v.note)+'</p><p class="sub">At n=20 precision was 100% only because the surviving-low-liquidity class was missing; n=50 corrects that inflation — documented honestly in the README.</p></div></div></section>'
   +'<section class="card"><span class="tag rec">RECORDED LIVE CHECK</span><h2 style="margin-top:10px">Liquidity stress test</h2><p class="sub">'+esc(D.stressRecorded.label)+'</p>'
   +'<table><tr><th>Sell size</th><th>Quoted output</th><th>Shortfall vs market</th></tr>'
   +D.stressRecorded.rows.map(r=>'<tr><td>'+r.size+'</td><td>'+r.out+'</td><td>'+r.shortfall+'</td></tr>').join("")+'</table>'

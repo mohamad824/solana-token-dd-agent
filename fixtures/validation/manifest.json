@@ -1,6 +1,6 @@
 {
-  "note": "Labeled backtest set for the risk scorer (20 tokens). Established = large, long-lived Solana tokens with deep liquidity and sustained trading. Rug/dead = tokens with documented scam/collapse histories or objectively dead markets (near-zero volume and/or >95% below peak) at recording time. Scores are computed offline from the recorded fixtures in each directory; regenerate with scripts/capture-fixtures.mjs. Outcome columns (30d peak-to-now drawdown, current liquidity) are computed by scripts/validate.mjs from the same fixtures. v2: outcomeClass derived from the recorded justifications above (successful = established; rug/collapsed = documented collapse/insider extraction; dead = objectively dead/impersonation market). No surviving-low-liquidity token is in the set yet \u2014 a known coverage gap toward the 500-token target (docs/dataset.md).",
-  "recordedAt": "2026-12-11",
+  "note": "Labeled backtest set for the risk scorer (50 tokens: 25 established incl. 4 surviving-low-liquidity, 25 rug/dead). Established = long-lived Solana tokens with sustained trading at recording. Rug/dead = documented scam/collapse histories or objectively dead markets at recording time. Scores are computed offline from the recorded fixtures in each directory; regenerate with scripts/capture-fixtures.mjs. First 20 recorded 2026-12-11; 30 added 2026-12-12 with per-token labelSource (media report or GeckoTerminal token page + objective reserve/volume facts in the justification). Features were recorded after outcomes were known \u2014 metrics are descriptive, not proven pre-rug predictive accuracy (docs/dataset.md).",
+  "recordedAt": "2026-12-12",
   "tokens": [
     {
       "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
@@ -201,6 +201,306 @@
       "outcomeClass": "rug/collapsed",
       "labelSource": "justification field in this manifest (recorded 2026-12-11)",
       "recordedAt": "2026-12-11"
+    },
+    {
+      "address": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+      "dir": "fartcoin",
+      "justification": "Fartcoin \u2014 Solana memecoin trading since Oct 2024; $4.19M reserve and $420k 24h volume at recording (2026-12-12), sustained multi-year market.",
+      "label": "established",
+      "slug": "fartcoin",
+      "outcomeClass": "successful",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+      "recordedAt": "2026-12-12"
+    },
+    {
+      "address": "2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+      "dir": "pnut",
+      "justification": "Peanut the Squirrel (PNUT) \u2014 Solana memecoin since Nov 2024, CEX-listed; $1.74M reserve and $109k 24h volume at recording.",
+      "label": "established",
+      "slug": "pnut",
+      "outcomeClass": "successful",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+      "recordedAt": "2026-12-12"
+    },
+    {
+      "address": "ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY",
+      "dir": "moodeng",
+      "justification": "Moo Deng (MOODENG) \u2014 Solana memecoin since Sep 2024; $1.41M reserve and $64k 24h volume at recording, sustained trading.",
+      "label": "established",
+      "slug": "moodeng",
+      "outcomeClass": "successful",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY",
+      "recordedAt": "2026-12-12"
+    },
+    {
+      "address": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
+      "dir": "pengu",
+      "justification": "Pudgy Penguins (PENGU) \u2014 token of the Pudgy Penguins NFT brand, launched Dec 2024, major CEX listings; $2.21M reserve and $496k 24h volume at recording.",
+      "label": "established",
+      "slug": "pengu",
+      "outcomeClass": "successful",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
+      "recordedAt": "2026-12-12"
+    },
+    {
+      "address": "WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk",
+      "dir": "wen",
+      "justification": "Wen (WEN) \u2014 Solana memecoin since Jan 2024 (Jupiter launchpad era); $344k reserve and $38k 24h volume at recording.",
+      "label": "established",
+      "slug": "wen",
+      "outcomeClass": "successful",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk",
+      "recordedAt": "2026-12-12"
+    },
+    {
+      "address": "ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82",
+      "dir": "bome",
+      "justification": "Book of Meme (BOME) \u2014 Solana memecoin since Mar 2024, CEX-listed; $4.10M reserve and $534k 24h volume at recording.",
+      "label": "established",
+      "slug": "bome",
+      "outcomeClass": "successful",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82",
+      "recordedAt": "2026-12-12"
+    },
+    {
+      "address": "63LfDmNb3MQ8mw9MtZ2To9bEA2M71kZUUGq5tiJxcqj9",
+      "dir": "giga",
+      "justification": "Gigachad (GIGA) \u2014 Solana memecoin since 2024; $1.18M reserve and $54k 24h volume at recording, sustained trading.",
+      "label": "established",
+      "slug": "giga",
+      "outcomeClass": "successful",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/63LfDmNb3MQ8mw9MtZ2To9bEA2M71kZUUGq5tiJxcqj9",
+      "recordedAt": "2026-12-12"
+    },
+    {
+      "address": "A8C3xuqscfmyLrte3VmTqrAq8kgMASius9AFNANwpump",
+      "dir": "fwog",
+      "justification": "FWOG \u2014 Solana memecoin since Jul 2024; $2.17M reserve and $15k 24h volume at recording, still trading with deep reserve.",
+      "label": "established",
+      "slug": "fwog",
+      "outcomeClass": "successful",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/A8C3xuqscfmyLrte3VmTqrAq8kgMASius9AFNANwpump",
+      "recordedAt": "2026-12-12"
+    },
+    {
+      "address": "Df6yfrKC8kZE3KNkrHERKzAetSxbrWeniQfyJY4Jpump",
+      "dir": "chillguy",
+      "justification": "Just a chill guy (CHILLGUY) \u2014 Solana memecoin since Nov 2024; $625k reserve and $224k 24h volume at recording.",
+      "label": "established",
+      "slug": "chillguy",
+      "outcomeClass": "successful",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/Df6yfrKC8kZE3KNkrHERKzAetSxbrWeniQfyJY4Jpump",
+      "recordedAt": "2026-12-12"
+    },
+    {
+      "address": "Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs",
+      "dir": "grass",
+      "justification": "Grass (GRASS) \u2014 token of the Grass DePIN network, launched Oct 2024, major CEX listings; $233k onchain reserve and $243k 24h volume at recording.",
+      "label": "established",
+      "slug": "grass",
+      "outcomeClass": "successful",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs",
+      "recordedAt": "2026-12-12"
+    },
+    {
+      "address": "rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof",
+      "dir": "render",
+      "justification": "Render (RENDER) \u2014 token of the Render Network GPU platform, operating since 2017 and migrated to Solana in 2023; $344k onchain reserve and $136k 24h volume at recording.",
+      "label": "established",
+      "slug": "render",
+      "outcomeClass": "successful",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof",
+      "recordedAt": "2026-12-12"
+    },
+    {
+      "address": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+      "dir": "samo",
+      "justification": "Samoyedcoin (SAMO) \u2014 Solana memecoin since 2021, still trading at recording but thin: $82k reserve and $19k 24h volume.",
+      "label": "established",
+      "slug": "samo",
+      "outcomeClass": "surviving-low-liquidity",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+      "recordedAt": "2026-12-12"
+    },
+    {
+      "address": "EchesyfXePKdLtoiZSL8pBe8Myagyy8ZRqsACNCFGnvp",
+      "dir": "fida",
+      "justification": "Bonfida (FIDA) \u2014 token of Bonfida/Solana Name Service ecosystem operating since 2021; still trading but thin at recording: $21k reserve, $1.3k 24h volume, no Jupiter route quoted.",
+      "label": "established",
+      "slug": "fida",
+      "outcomeClass": "surviving-low-liquidity",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/EchesyfXePKdLtoiZSL8pBe8Myagyy8ZRqsACNCFGnvp",
+      "recordedAt": "2026-12-12"
+    },
+    {
+      "address": "TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6",
+      "dir": "tnsr",
+      "justification": "Tensor (TNSR) \u2014 token of the Tensor NFT marketplace on Solana, launched Apr 2024; still trading but thin at recording: $63k reserve, $866 24h volume.",
+      "label": "established",
+      "slug": "tnsr",
+      "outcomeClass": "surviving-low-liquidity",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6",
+      "recordedAt": "2026-12-12"
+    },
+    {
+      "address": "8HGyAAB1yoM1ttS7pXjHMa3dukTFGQggnFFH3hJZgzQh",
+      "dir": "cope",
+      "justification": "COPE \u2014 Solana community token since 2021, still trading at recording but thin: $11k reserve and $221 24h volume.",
+      "label": "established",
+      "slug": "cope",
+      "outcomeClass": "surviving-low-liquidity",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/8HGyAAB1yoM1ttS7pXjHMa3dukTFGQggnFFH3hJZgzQh",
+      "recordedAt": "2026-12-12"
+    },
+    {
+      "address": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+      "dir": "trump",
+      "justification": "OFFICIAL TRUMP \u2014 Jan 2025 political memecoin; peaked above $75 within days of launch and collapsed >99% to $0.75 at recording, with ~80% of supply insider-controlled at launch per public reporting. Deep-but-collapsed zombie market: $4.30M reserve, $1.36M 24h volume.",
+      "label": "rug/dead",
+      "slug": "trump",
+      "outcomeClass": "rug/collapsed",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+      "recordedAt": "2026-12-12"
+    },
+    {
+      "address": "7oBYdEhV4GkXC19ZfgAvXpJWp2Rn9pm1Bx2cVNxFpump",
+      "dir": "car",
+      "justification": "CAR \u2014 Central African Republic national memecoin announced Feb 2025; lost ~97% within days amid deepfake-video and legitimacy questions, project account suspended. $101k reserve, $950 24h volume at recording.",
+      "label": "rug/dead",
+      "slug": "car",
+      "outcomeClass": "rug/collapsed",
+      "labelSource": "https://cryptonews.com/exclusives/central-african-republic-meme-big-promises-bigger-doubts/",
+      "recordedAt": "2026-12-12"
+    },
+    {
+      "address": "DrZ26cKJDksVRWib3DVVsjo9eeXccc7hKhDJviiYEEZY",
+      "dir": "yzy",
+      "justification": "YZY \u2014 Kanye West's Aug 2025 Solana token; collapsed >80% within days, ~94% of supply insider-held at launch, 51k+ traders lost $74M per Bubblemaps via Cointelegraph. $6.25M headline reserve but only $430 24h volume at recording.",
+      "label": "rug/dead",
+      "slug": "yzy",
+      "outcomeClass": "rug/collapsed",
+      "labelSource": "https://cointelegraph.com/news/kanye-west-yzy-token-crash-51000-traders-losses",
+      "recordedAt": "2026-12-12"
+    },
+    {
+      "address": "4GJ3TCt5mTgQT5BRKb14AkjddpFQqKVfphxzS3t4foZ9",
+      "dir": "jenner",
+      "justification": "Caitlyn Jenner (JENNER) \u2014 May 2024 celebrity token; all-time high $0.0256, collapsed >99% with zero 24h volume and $36k reserve at recording; subject of later crypto-scheme lawsuit reporting.",
+      "label": "rug/dead",
+      "slug": "jenner",
+      "outcomeClass": "rug/collapsed",
+      "labelSource": "https://www.LiveCoinWatch.com/price/CaitlynJennerSolana-JENNER",
+      "recordedAt": "2026-12-12"
+    },
+    {
+      "address": "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump",
+      "dir": "vine",
+      "justification": "Vine Coin (VINE) \u2014 Jan 2025 token by Vine's co-founder; peaked near $0.49 in its first week and collapsed >98% to $0.0068 at recording. Still trades ($151k 24h volume) as a post-collapse zombie.",
+      "label": "rug/dead",
+      "slug": "vine",
+      "outcomeClass": "rug/collapsed",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump",
+      "recordedAt": "2026-12-12"
+    },
+    {
+      "address": "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump",
+      "dir": "act",
+      "justification": "Act I: The AI Prophecy (ACT) \u2014 AI-agent token that peaked near $0.90 in Nov 2024 and collapsed >98% to $0.012 at recording after exchange-delisting turmoil; still trades actively as a post-collapse zombie.",
+      "label": "rug/dead",
+      "slug": "act",
+      "outcomeClass": "rug/collapsed",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump",
+      "recordedAt": "2026-12-12"
+    },
+    {
+      "address": "JABci6gc4DcZMzExxfqrmCgFNUUHxiuBrBr8ExkuoNAW",
+      "dir": "rich",
+      "justification": "Rich The Kid (RICH) \u2014 May 2024 celebrity-promoted Solana token from the compromised-account wave; objectively dead at recording: $1.81 total reserve, zero 24h volume, single pool.",
+      "label": "rug/dead",
+      "slug": "rich",
+      "outcomeClass": "dead",
+      "labelSource": "https://www.mastrlabs.com/knowledge/research/compromised-public-x-accounts-used-to-promote-crypto-scams/",
+      "recordedAt": "2026-12-12"
+    },
+    {
+      "address": "F3wVxYffMZmDgKZVmM4YGeRcDJ7NMmYavJjprnFJTndx",
+      "dir": "hulk",
+      "justification": "Hulk Hogan ($HULK) \u2014 Jun 2024 celebrity token; objectively dead at recording: reserve effectively $0, zero 24h volume, single pool.",
+      "label": "rug/dead",
+      "slug": "hulk",
+      "outcomeClass": "dead",
+      "labelSource": "https://www.mastrlabs.com/knowledge/research/compromised-public-x-accounts-used-to-promote-crypto-scams/",
+      "recordedAt": "2026-12-12"
+    },
+    {
+      "address": "7Jw4xwfsDaVtPNWzkLCZiK75MiLgiczPkUsLeUZqH7wf",
+      "dir": "doja",
+      "justification": "DojaCat \u2014 Jul 2024 token promoted from Doja Cat's compromised X account, briefly ~$1.65M market cap before collapsing; objectively dead at recording: reserve effectively $0, zero volume.",
+      "label": "rug/dead",
+      "slug": "doja",
+      "outcomeClass": "dead",
+      "labelSource": "https://www.mastrlabs.com/knowledge/research/compromised-public-x-accounts-used-to-promote-crypto-scams/",
+      "recordedAt": "2026-12-12"
+    },
+    {
+      "address": "SRMuApVNdxXokk5GT7XD5cUUgXMBCoAz2LHeuAoKWRt",
+      "dir": "srm",
+      "justification": "Serum (SRM) \u2014 token of the Serum DEX, abandoned after the FTX collapse in Nov 2022 compromised its keys; $40k reserve and $1.5k 24h volume at recording, no operating project behind it.",
+      "label": "rug/dead",
+      "slug": "srm",
+      "outcomeClass": "dead",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/SRMuApVNdxXokk5GT7XD5cUUgXMBCoAz2LHeuAoKWRt",
+      "recordedAt": "2026-12-12"
+    },
+    {
+      "address": "MangoCzJ36AjZyKwVj3VnYU4GTonjfVEnJmvvWaxLac",
+      "dir": "mngo",
+      "justification": "Mango (MNGO) \u2014 token of Mango Markets, drained in the Oct 2022 $114M exploit and later wound down amid legal action; $29k reserve and $114 24h volume at recording.",
+      "label": "rug/dead",
+      "slug": "mngo",
+      "outcomeClass": "dead",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/MangoCzJ36AjZyKwVj3VnYU4GTonjfVEnJmvvWaxLac",
+      "recordedAt": "2026-12-12"
+    },
+    {
+      "address": "Saber2gLauYim4Mvftnrasomsv6NvAuncvMEZwcLpD1",
+      "dir": "sbr",
+      "justification": "Saber (SBR) \u2014 token of the Saber stablecoin AMM, effectively abandoned after 2022; $5k reserve and $32 24h volume at recording.",
+      "label": "rug/dead",
+      "slug": "sbr",
+      "outcomeClass": "dead",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/Saber2gLauYim4Mvftnrasomsv6NvAuncvMEZwcLpD1",
+      "recordedAt": "2026-12-12"
+    },
+    {
+      "address": "PoRTjZMPXb9T7dyU7tpLEZRQj7e6ssfAE62j2oQuc6y",
+      "dir": "port",
+      "justification": "Port Finance (PORT) \u2014 Solana lending protocol token, wound down after 2022; $1.4k reserve and $5 24h volume at recording.",
+      "label": "rug/dead",
+      "slug": "port",
+      "outcomeClass": "dead",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/PoRTjZMPXb9T7dyU7tpLEZRQj7e6ssfAE62j2oQuc6y",
+      "recordedAt": "2026-12-12"
+    },
+    {
+      "address": "ATLASXmbPQxBUYbxPsV97usA3fPQYEqzQBUHgiFCUsXx",
+      "dir": "atlas",
+      "justification": "Star Atlas (ATLAS) \u2014 game token that peaked in 2021 and collapsed >99%; $127k reserve and $6k 24h volume at recording, a fraction of its former market.",
+      "label": "rug/dead",
+      "slug": "atlas",
+      "outcomeClass": "dead",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/ATLASXmbPQxBUYbxPsV97usA3fPQYEqzQBUHgiFCUsXx",
+      "recordedAt": "2026-12-12"
+    },
+    {
+      "address": "poLisWXnNRwC6oBu1vHiuKQzFjGL4XDSu4g9qjz9qVk",
+      "dir": "polis",
+      "justification": "Star Atlas DAO (POLIS) \u2014 governance token of the same collapsed game economy; $69k reserve and $7.5k 24h volume at recording.",
+      "label": "rug/dead",
+      "slug": "polis",
+      "outcomeClass": "dead",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/poLisWXnNRwC6oBu1vHiuKQzFjGL4XDSu4g9qjz9qVk",
+      "recordedAt": "2026-12-12"
     }
   ]
 }

@@ -1,0 +1,61 @@
+{
+  "status": 200,
+  "body": {
+    "inputMint": "ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY",
+    "inAmount": "392821430",
+    "outputMint": "So11111111111111111111111111111111111111112",
+    "outAmount": "171860260",
+    "otherAmountThreshold": "166704453",
+    "swapMode": "ExactIn",
+    "slippageBps": 300,
+    "platformFee": null,
+    "priceImpactPct": "0",
+    "routePlan": [
+      {
+        "swapInfo": {
+          "ammKey": "A1uVyDDizhuj6xL2AFfuUipZd3BpDRnWXABdtXvUx9Ev",
+          "label": "Raydium CLMM",
+          "inputMint": "ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY",
+          "outputMint": "J3NKxxXZcnNiMjKw9hYb2K4LUxgwB6t1FtPtQVsv3KFr",
+          "inAmount": "392821430",
+          "outAmount": "4165574109",
+          "updateContextSlot": "480445323"
+        },
+        "percent": 100,
+        "bps": null
+      },
+      {
+        "swapInfo": {
+          "ammKey": "5gwmcjXMy6jmWHAXS4rTcPSRbgkm92RnyYBRtMQJsREw",
+          "label": "Whirlpool",
+          "inputMint": "J3NKxxXZcnNiMjKw9hYb2K4LUxgwB6t1FtPtQVsv3KFr",
+          "outputMint": "So11111111111111111111111111111111111111112",
+          "inAmount": "4165574109",
+          "outAmount": "171860260",
+          "updateContextSlot": "480475923"
+        },
+        "percent": 100,
+        "bps": null
+      }
+    ],
+    "contextSlot": 480476167,
+    "timeTaken": 0.000340942,
+    "swapUsdValue": "9.970254721624050068644",
+    "mostReliableAmmsQuoteReport": {
+      "info": {
+        "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "170973979",
+        "22WrmyTj8x2TRVQen3fxxi2r4Rn6JDHWoMTpsSmn8RUd": "171618195",
+        "9t1H1uDJ558iMPNkEPSN1fqkpC4XSPQ6cqSf6uEsTfTR": "171650577"
+      }
+    },
+    "longtailMarketQuoteReport": null,
+    "useIncurredSlippageForQuoting": null,
+    "useRewards": null,
+    "loadedLongtailToken": false,
+    "instructionVersion": null,
+    "transactionVersion": 0,
+    "additionalIntermediateTokens": [
+      "EHmZM5QD7NFpu6hm3o8yYSA6EhYYunHL21fzN2ucpump"
+    ]
+  }
+}

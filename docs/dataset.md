@@ -1,8 +1,11 @@
 # Labeled dataset — definitions, leakage, and the path to 500 (v2, P1)
 
-Current state (verified 2026-12-12): **20 labeled tokens**
-(10 successful, 7 rug/collapsed, 3 dead, 0 surviving-low-liquidity).
-Target: ≥500. Gap: **480**. This document is the contract for closing
+Current state (verified 2026-12-12): **50 labeled tokens**
+(21 successful, 13 rug/collapsed, 12 dead, 4 surviving-low-liquidity).
+Target: ≥500. Gap: **450**. The 30 tokens added 2026-12-12 each carry a
+media-report or GeckoTerminal `labelSource`; adding the surviving-low-
+liquidity class dropped precision from 100% (n=20) to 85.0% (n=50) —
+the inflation this document predicted, now measured. This document is the contract for closing
 that gap without poisoning the metrics. `npm run dataset:check`
 enforces the schema (`fixtures/validation/dataset-schema.json`) and
 reports class counts + gap; a token counts toward 500 only when every
@@ -38,7 +41,7 @@ Controlled:
   in v2; scoring formulas are unchanged from the 20-token baseline.
 
 **Not controlled (known limitation, stated plainly):** feature values
-for the current 20 tokens were recorded on 2026-12-11, *after* their
+for the current 50 tokens were recorded on 2026-12-11/12, *after* their
 outcomes were known. A rug token's recorded liquidity/volume already
 reflects the collapse, so the scorer partly "detects" the aftermath,
 not the pre-rug state. Chronological splitting does not cure this
@@ -56,8 +59,8 @@ pre-rug predictive accuracy.**
 
 - The established class is selected from tokens that survived and are
   famous (BONK/WIF/JUP…), which are easier negatives than a random
-  surviving token. The missing `surviving-low-liquidity` class is the
-  main correction.
+  surviving token. The `surviving-low-liquidity` class (4 tokens since 2026-12-12)
+  is the main correction and remains under-represented.
 - The rug/dead class is selected from documented, notorious collapses,
   which may be easier positives than quiet slow-rugs.
 - Capture pipeline must sample new launches prospectively (discovery
@@ -81,5 +84,5 @@ pre-rug predictive accuracy.**
    select on validation, report test once.
 
 Realistic cost: capture is rate-limited by public RPC/GeckoTerminal;
-the 20-token set took a dedicated round. 500 is a multi-session data
+the 20→50 expansion took one dedicated round (30 captures). 500 is a multi-session data
 program, not a coding task — v2 ships the machinery and says so.

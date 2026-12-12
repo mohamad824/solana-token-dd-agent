@@ -1,0 +1,1964 @@
+{
+  "data": [
+    {
+      "id": "solana_4xxM4cdb6MEsCxM52xvYqkNbzvdeWWsPDZrBcTqVGUar",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.00117310975311706989102901393825977720088263246",
+        "base_token_price_native_currency": "0.0000203467695761366",
+        "quote_token_price_usd": "57.957876171588903578197135742",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.00002034676958",
+        "quote_token_price_base_token": "49147.8510265745",
+        "address": "4xxM4cdb6MEsCxM52xvYqkNbzvdeWWsPDZrBcTqVGUar",
+        "name": "GIGA / SOL",
+        "pool_created_at": "2026-05-01T00:01:14Z",
+        "fdv_usd": "11266223.1255284",
+        "market_cap_usd": "11266706.669294",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0.043",
+          "m30": "-0.041",
+          "h1": "0.163",
+          "h6": "0.856",
+          "h24": "-0.765"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 1,
+            "buyers": 0,
+            "sellers": 1,
+            "unique_traders": 1
+          },
+          "m15": {
+            "buys": 1,
+            "sells": 3,
+            "buyers": 1,
+            "sellers": 2,
+            "unique_traders": 3
+          },
+          "m30": {
+            "buys": 8,
+            "sells": 6,
+            "buyers": 6,
+            "sellers": 4,
+            "unique_traders": 10
+          },
+          "h1": {
+            "buys": 14,
+            "sells": 8,
+            "buyers": 10,
+            "sellers": 6,
+            "unique_traders": 15
+          },
+          "h6": {
+            "buys": 139,
+            "sells": 96,
+            "buyers": 56,
+            "sellers": 44,
+            "unique_traders": 82
+          },
+          "h24": {
+            "buys": 489,
+            "sells": 301,
+            "buyers": 127,
+            "sellers": 111,
+            "unique_traders": 190
+          }
+        },
+        "volume_usd": {
+          "m5": "100.0093566157",
+          "m15": "200.2394216057",
+          "m30": "1060.3367893965",
+          "h1": "1088.2396192323",
+          "h6": "21975.4928128749",
+          "h24": "52937.1827616093"
+        },
+        "reserve_in_usd": "913364.3166"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_63LfDmNb3MQ8mw9MtZ2To9bEA2M71kZUUGq5tiJxcqj9",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "raydium",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "robinhood_0xe96c99be1ffcc204714ebce32870ab12b8b362308fa50b9352c03b2486a5d448",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.000231043920459166",
+        "base_token_price_native_currency": "0.000000158168009898453",
+        "quote_token_price_usd": "1460.75",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.0000001581680099",
+        "quote_token_price_base_token": "6322390.98564887",
+        "address": "0xe96c99be1ffcc204714ebce32870ab12b8b362308fa50b9352c03b2486a5d448",
+        "name": "GIGATENEV / WETH",
+        "pool_created_at": "2026-10-09T18:01:40Z",
+        "fdv_usd": "231040.670851542",
+        "market_cap_usd": "231043.9205",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0.453",
+          "h1": "-0.667",
+          "h6": "7.715",
+          "h24": "-2.819"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0,
+            "unique_traders": 1
+          },
+          "m15": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0,
+            "unique_traders": 1
+          },
+          "m30": {
+            "buys": 1,
+            "sells": 1,
+            "buyers": 1,
+            "sellers": 1,
+            "unique_traders": 2
+          },
+          "h1": {
+            "buys": 4,
+            "sells": 3,
+            "buyers": 4,
+            "sellers": 3,
+            "unique_traders": 7
+          },
+          "h6": {
+            "buys": 13,
+            "sells": 19,
+            "buyers": 11,
+            "sellers": 19,
+            "unique_traders": 28
+          },
+          "h24": {
+            "buys": 72,
+            "sells": 67,
+            "buyers": 50,
+            "sellers": 52,
+            "unique_traders": 88
+          }
+        },
+        "volume_usd": {
+          "m5": "72.6723125",
+          "m15": "72.6723125",
+          "m30": "95.8467407914",
+          "h1": "356.0990398321",
+          "h6": "1780.3137957371",
+          "h24": "6278.6329437317"
+        },
+        "reserve_in_usd": "28428.5322"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "robinhood_0xc9675fe679c7d4e1b94416f66d61c96127eb964a",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "robinhood_0x0000000000000000000000000000000000000000",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "uniswap-v4-robinhood",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "base_0xfa2c7332d0b138ec22ede97b49875da30eaa75397964b671e70bd531ef8dca1c",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.0000118245408593588",
+        "base_token_price_native_currency": "0.00000000809203598701694",
+        "quote_token_price_usd": "1461.51",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.000000008092035987",
+        "quote_token_price_base_token": "123578293.720446",
+        "address": "0xfa2c7332d0b138ec22ede97b49875da30eaa75397964b671e70bd531ef8dca1c",
+        "name": "GIGA / flETH",
+        "pool_created_at": "2025-02-02T03:15:47Z",
+        "fdv_usd": "1182454.086",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "0"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 2,
+            "sells": 1,
+            "buyers": 1,
+            "sellers": 1,
+            "unique_traders": 1
+          },
+          "m30": {
+            "buys": 2,
+            "sells": 1,
+            "buyers": 1,
+            "sellers": 1,
+            "unique_traders": 1
+          },
+          "h1": {
+            "buys": 2,
+            "sells": 1,
+            "buyers": 1,
+            "sellers": 1,
+            "unique_traders": 1
+          },
+          "h6": {
+            "buys": 2,
+            "sells": 1,
+            "buyers": 1,
+            "sellers": 1,
+            "unique_traders": 1
+          },
+          "h24": {
+            "buys": 2,
+            "sells": 1,
+            "buyers": 1,
+            "sellers": 1,
+            "unique_traders": 1
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "2338778.02594197",
+          "m30": "2338778.02594197",
+          "h1": "2338778.02594197",
+          "h6": "2338778.02594197",
+          "h24": "2338778.02594197"
+        },
+        "reserve_in_usd": "1181652.5032"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "base_0xc80c0996fbf34c023b5e829efb064980ff05e4a8",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "base_0x000000000d564d5be76f7f0d28fe52605afc7cf8",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "uniswap-v4-base",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "base_0x708403bc6087d251f047176980065f9cbce101468e8a3686d796e28ec3930d66",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.00120661546751983",
+        "base_token_price_native_currency": "0.00000000807906906745166",
+        "quote_token_price_usd": "1461.54",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.000000008079069067",
+        "quote_token_price_base_token": "123776637.091608",
+        "address": "0x708403bc6087d251f047176980065f9cbce101468e8a3686d796e28ec3930d66",
+        "name": "GIGA / flETH",
+        "pool_created_at": "2025-02-01T18:37:01Z",
+        "fdv_usd": "120661546.8",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "0"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 2,
+            "sells": 1,
+            "buyers": 1,
+            "sellers": 1,
+            "unique_traders": 1
+          },
+          "m15": {
+            "buys": 2,
+            "sells": 1,
+            "buyers": 1,
+            "sellers": 1,
+            "unique_traders": 1
+          },
+          "m30": {
+            "buys": 2,
+            "sells": 1,
+            "buyers": 1,
+            "sellers": 1,
+            "unique_traders": 1
+          },
+          "h1": {
+            "buys": 2,
+            "sells": 1,
+            "buyers": 1,
+            "sellers": 1,
+            "unique_traders": 1
+          },
+          "h6": {
+            "buys": 2,
+            "sells": 1,
+            "buyers": 1,
+            "sellers": 1,
+            "unique_traders": 1
+          },
+          "h24": {
+            "buys": 2,
+            "sells": 1,
+            "buyers": 1,
+            "sellers": 1,
+            "unique_traders": 1
+          }
+        },
+        "volume_usd": {
+          "m5": "2338834.0780757",
+          "m15": "2338834.0780757",
+          "m30": "2338834.0780757",
+          "h1": "2338834.0780757",
+          "h6": "2338834.0780757",
+          "h24": "2338834.0780757"
+        },
+        "reserve_in_usd": "1180763.8673"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "base_0x4c8c6b390bd2c47157896feefcb766308a32c3d2",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "base_0x000000000d564d5be76f7f0d28fe52605afc7cf8",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "uniswap-v4-base",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_CANVTAWuEF9wQFhxmQ4NHwqxz55wLZMCFqCHDPFX626y",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.001195069426808418780136329649309077550226814",
+        "base_token_price_native_currency": "0.0000207813762566415",
+        "quote_token_price_usd": "0.0007139738822373436120664399703777318808708288",
+        "quote_token_price_native_currency": "0.0000124154794285168",
+        "base_token_price_quote_token": "1.673827932",
+        "quote_token_price_base_token": "0.5974329744",
+        "address": "CANVTAWuEF9wQFhxmQ4NHwqxz55wLZMCFqCHDPFX626y",
+        "name": "GIGA / Coinomi",
+        "pool_created_at": "2025-11-21T09:05:14Z",
+        "fdv_usd": "11477117.7894038",
+        "market_cap_usd": "11477610.384721",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "1.628",
+          "h24": "1.328"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 4,
+            "sells": 0,
+            "buyers": 3,
+            "sellers": 0,
+            "unique_traders": 3
+          },
+          "h24": {
+            "buys": 14,
+            "sells": 28,
+            "buyers": 13,
+            "sellers": 17,
+            "unique_traders": 27
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "10.3969757122",
+          "h24": "245.5719386922"
+        },
+        "reserve_in_usd": "20863.9816"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_63LfDmNb3MQ8mw9MtZ2To9bEA2M71kZUUGq5tiJxcqj9",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_EHmZM5QD7NFpu6hm3o8yYSA6EhYYunHL21fzN2ucpump",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "orca",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_J9sWboRomRpUwirBHGfsniZJJztoxw8pze7G75uBWfLn",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.0011970307773851613024049498943807447478643253934651058424808878",
+        "base_token_price_native_currency": "0.0000207875505206006",
+        "quote_token_price_usd": "0.24021385967558886946444688461676780292005326865781517914498715",
+        "quote_token_price_native_currency": "0.00417153663723055",
+        "base_token_price_quote_token": "0.00498318781",
+        "quote_token_price_base_token": "200.6747564171",
+        "address": "J9sWboRomRpUwirBHGfsniZJJztoxw8pze7G75uBWfLn",
+        "name": "GIGA / SPX",
+        "pool_created_at": "2024-10-04T00:50:01Z",
+        "fdv_usd": "11495954.0548689",
+        "market_cap_usd": "11496447.4586344",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "2.32",
+          "h24": "1.282"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 2,
+            "sells": 0,
+            "buyers": 2,
+            "sellers": 0,
+            "unique_traders": 2
+          },
+          "h24": {
+            "buys": 27,
+            "sells": 4,
+            "buyers": 17,
+            "sellers": 4,
+            "unique_traders": 20
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "76.6711407491",
+          "h24": "523.6897491704"
+        },
+        "reserve_in_usd": "5380.8369"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_63LfDmNb3MQ8mw9MtZ2To9bEA2M71kZUUGq5tiJxcqj9",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_J3NKxxXZcnNiMjKw9hYb2K4LUxgwB6t1FtPtQVsv3KFr",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "meteora",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "robinhood_0xea71ebd7b1e222b3e7cf69c009858e8f9ef7395cea8dcb885074d59fdcbc350d",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.000231569774275707",
+        "base_token_price_native_currency": "0.000000159168705297179",
+        "quote_token_price_usd": "1.00029512084774",
+        "quote_token_price_native_currency": "0.000687549486103734",
+        "base_token_price_quote_token": "0.0002315014534",
+        "quote_token_price_base_token": "4319.627308773",
+        "address": "0xea71ebd7b1e222b3e7cf69c009858e8f9ef7395cea8dcb885074d59fdcbc350d",
+        "name": "GIGATENEV / USDG 3.425%",
+        "pool_created_at": "2026-10-17T01:49:09Z",
+        "fdv_usd": "231566.517255372",
+        "market_cap_usd": "231569.7743",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "4.895",
+          "h24": "-4.85"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 4,
+            "sells": 0,
+            "buyers": 4,
+            "sellers": 0,
+            "unique_traders": 4
+          },
+          "h24": {
+            "buys": 10,
+            "sells": 10,
+            "buyers": 10,
+            "sellers": 9,
+            "unique_traders": 18
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "162.4487857294",
+          "h24": "326.2144659335"
+        },
+        "reserve_in_usd": "1771.1176"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "robinhood_0xc9675fe679c7d4e1b94416f66d61c96127eb964a",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "robinhood_0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "uniswap-v4-robinhood",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "robinhood_0xa22e33f5bd9e52a04652cf0c393ec1fb0c2c898e50fa474c3c05cc1924554ecc",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.000231363689763988",
+        "base_token_price_native_currency": "0.000000158694365784123",
+        "quote_token_price_usd": "1457.92",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.0000001586943658",
+        "quote_token_price_base_token": "6301420.94244437",
+        "address": "0xa22e33f5bd9e52a04652cf0c393ec1fb0c2c898e50fa474c3c05cc1924554ecc",
+        "name": "GIGATENEV / WETH",
+        "pool_created_at": "2026-10-29T16:54:33Z",
+        "fdv_usd": "231360.435653965",
+        "market_cap_usd": "231363.6898",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "-1.508",
+          "h6": "7.117",
+          "h24": "0.464"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 2,
+            "buyers": 0,
+            "sellers": 2,
+            "unique_traders": 2
+          },
+          "h6": {
+            "buys": 3,
+            "sells": 5,
+            "buyers": 3,
+            "sellers": 5,
+            "unique_traders": 6
+          },
+          "h24": {
+            "buys": 21,
+            "sells": 17,
+            "buyers": 17,
+            "sellers": 12,
+            "unique_traders": 22
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "11.2654946269",
+          "h6": "63.9702673681",
+          "h24": "297.640045102"
+        },
+        "reserve_in_usd": "1687.904"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "robinhood_0xc9675fe679c7d4e1b94416f66d61c96127eb964a",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "robinhood_0x0000000000000000000000000000000000000000",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "uniswap-v4-robinhood",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_CpVVFWA3NRbRH7Uc4SvejopXkz9zAYEYHgomWPhXcFQj",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.0011574338703416038612628588401801215575379186406967564574411092",
+        "base_token_price_native_currency": "0.0000205757514266978",
+        "quote_token_price_usd": "0.01875603147843877340561539162657565927639588988511468023892135",
+        "quote_token_price_native_currency": "0.000333426773952775",
+        "base_token_price_quote_token": "0.06170995563",
+        "quote_token_price_base_token": "16.2048406903",
+        "address": "CpVVFWA3NRbRH7Uc4SvejopXkz9zAYEYHgomWPhXcFQj",
+        "name": "GIGA / TROLL",
+        "pool_created_at": "2025-09-16T22:00:47Z",
+        "fdv_usd": "11115676.2605688",
+        "market_cap_usd": "11116153.3428968",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "-2.035"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h24": {
+            "buys": 21,
+            "sells": 5,
+            "buyers": 15,
+            "sellers": 5,
+            "unique_traders": 19
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "0.0",
+          "h24": "64.6555531706"
+        },
+        "reserve_in_usd": "6021.3243"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_63LfDmNb3MQ8mw9MtZ2To9bEA2M71kZUUGq5tiJxcqj9",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "meteora-damm-v2",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "robinhood_0x23b2098904100215307ad6e8af5d19d8a4523cf5",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.00155574785951983",
+        "base_token_price_native_currency": "0.000001091199083270605176176858586939",
+        "quote_token_price_usd": "0.998805884094913",
+        "quote_token_price_native_currency": "0.000693514059821077",
+        "base_token_price_quote_token": "0.001573434695",
+        "quote_token_price_base_token": "635.552274973",
+        "address": "0x23b2098904100215307ad6e8af5d19d8a4523cf5",
+        "name": "GIGA / USDG 1%",
+        "pool_created_at": "2026-08-31T21:48:49Z",
+        "fdv_usd": "1555747.86",
+        "market_cap_usd": "107550.925638405",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "-1.23"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h24": {
+            "buys": 7,
+            "sells": 12,
+            "buyers": 1,
+            "sellers": 12,
+            "unique_traders": 13
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "0.0",
+          "h24": "269.2056005536"
+        },
+        "reserve_in_usd": "55675.4597"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "robinhood_0x5baaec1b70864f01dbdb747358ff59f2e2ccf7d5",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "robinhood_0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "giga-v3",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_44bUbBQxukyZ8rr3B5W8L3Gm8dm1QcL7gERD32zL7vpY",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.00116568050059444565238893111477542712952479308151947333629434334",
+        "base_token_price_native_currency": "0.0000202137590185463",
+        "quote_token_price_usd": "57.506256555597558383134726395204430979471345586",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.00002021375902",
+        "quote_token_price_base_token": "49471.2536684785",
+        "address": "44bUbBQxukyZ8rr3B5W8L3Gm8dm1QcL7gERD32zL7vpY",
+        "name": "GIGA / SOL",
+        "pool_created_at": "2024-06-19T16:52:00Z",
+        "fdv_usd": "11194874.6344996",
+        "market_cap_usd": "11195355.1160039",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "-0.238",
+          "h24": "-0.268"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 0,
+            "sells": 2,
+            "buyers": 0,
+            "sellers": 2,
+            "unique_traders": 2
+          },
+          "h24": {
+            "buys": 4,
+            "sells": 2,
+            "buyers": 4,
+            "sellers": 2,
+            "unique_traders": 6
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "0.2899422576",
+          "h24": "1.4421820746"
+        },
+        "reserve_in_usd": "46040.7855"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_63LfDmNb3MQ8mw9MtZ2To9bEA2M71kZUUGq5tiJxcqj9",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "meteora",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "base_0x2b53d76a84223e2843a6c39c6fe4a1e9f5c69338f6332b72ad31004610afdd73",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.000000215789494200144",
+        "base_token_price_native_currency": "0.000000000149916280533656",
+        "quote_token_price_usd": "1439.4",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.0000000001499162805",
+        "quote_token_price_base_token": "6670389609.72288",
+        "address": "0x2b53d76a84223e2843a6c39c6fe4a1e9f5c69338f6332b72ad31004610afdd73",
+        "name": "GIGAONFONE / ETH 0.038%",
+        "pool_created_at": "2026-08-28T02:16:13Z",
+        "fdv_usd": "21578949.42",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "-1.233"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h24": {
+            "buys": 0,
+            "sells": 39,
+            "buyers": 0,
+            "sellers": 5,
+            "unique_traders": 5
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "0.0",
+          "h24": "432.0913507963"
+        },
+        "reserve_in_usd": "16379627.8784"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "base_0x50a3a249c5841382e274716eed6269477af7627c",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "base_0x0000000000000000000000000000000000000000",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "uniswap-v4-base",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_NaTtLY8ueKFkEYCXS3dhimGdxE2QcyiwRLsTaQSfvj3",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.0011970235423104028727831372484386819700677595672125095775279747",
+        "base_token_price_native_currency": "0.0000207874248768119",
+        "quote_token_price_usd": "0.2402708209968761731056069363245592343803983398899884299388728",
+        "quote_token_price_native_currency": "0.0041725258234456",
+        "base_token_price_quote_token": "0.004981976327",
+        "quote_token_price_base_token": "200.7235551384",
+        "address": "NaTtLY8ueKFkEYCXS3dhimGdxE2QcyiwRLsTaQSfvj3",
+        "name": "GIGA / SPX",
+        "pool_created_at": "2024-09-28T01:53:39Z",
+        "fdv_usd": "11495884.5719206",
+        "market_cap_usd": "11496377.9727039",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "1.471"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0,
+            "unique_traders": 1
+          },
+          "h24": {
+            "buys": 25,
+            "sells": 7,
+            "buyers": 14,
+            "sellers": 5,
+            "unique_traders": 16
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "1.4407279833",
+          "h24": "15.3599156502"
+        },
+        "reserve_in_usd": "1059.0649"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_63LfDmNb3MQ8mw9MtZ2To9bEA2M71kZUUGq5tiJxcqj9",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_J3NKxxXZcnNiMjKw9hYb2K4LUxgwB6t1FtPtQVsv3KFr",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "raydium",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_5AZx8ZV7NgzgyuXxCE6n8tWqH1w68xZq12QsQpDwLwhL",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.0011610175374551848709082979526458744728008961",
+        "base_token_price_native_currency": "0.0000205742776390161",
+        "quote_token_price_usd": "0.000018960597222580853351496259493095300529937894",
+        "quote_token_price_native_currency": "0.000000335998879322694",
+        "base_token_price_quote_token": "61.2331733977",
+        "quote_token_price_base_token": "0.01633101707",
+        "address": "5AZx8ZV7NgzgyuXxCE6n8tWqH1w68xZq12QsQpDwLwhL",
+        "name": "GIGA / DCA",
+        "pool_created_at": "2026-08-24T07:59:51Z",
+        "fdv_usd": "11150092.8118986",
+        "market_cap_usd": "11150571.3713772",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "-1.568"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h24": {
+            "buys": 8,
+            "sells": 0,
+            "buyers": 6,
+            "sellers": 0,
+            "unique_traders": 6
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "0.0",
+          "h24": "7.7541128968"
+        },
+        "reserve_in_usd": "1417.2438"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_63LfDmNb3MQ8mw9MtZ2To9bEA2M71kZUUGq5tiJxcqj9",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_AXQyzYRdk6ebp3VdwSNNNFR5Ssm5rMVTP84EEg98pump",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "orca",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "robinhood_0x6fc6c57751c963d56312fb60f460139692df82b9d52c5250b116eefb9151ba37",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.000223706609483581",
+        "base_token_price_native_currency": "0.000000153572925751422",
+        "quote_token_price_usd": "1.00142026156578",
+        "quote_token_price_native_currency": "0.00068746757116579",
+        "base_token_price_quote_token": "0.0002233893382",
+        "quote_token_price_base_token": "4476.489379896",
+        "address": "0x6fc6c57751c963d56312fb60f460139692df82b9d52c5250b116eefb9151ba37",
+        "name": "GIGATENEV / USDG 0.05%",
+        "pool_created_at": "2026-10-22T11:09:39Z",
+        "fdv_usd": "223703.46305132",
+        "market_cap_usd": "223706.6095",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "-3.4"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0,
+            "unique_traders": 1
+          },
+          "h24": {
+            "buys": 6,
+            "sells": 5,
+            "buyers": 6,
+            "sellers": 4,
+            "unique_traders": 10
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "1.9177508449",
+          "h24": "17.6457271516"
+        },
+        "reserve_in_usd": "444.4258"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "robinhood_0xc9675fe679c7d4e1b94416f66d61c96127eb964a",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "robinhood_0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "uniswap-v4-robinhood",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "robinhood_0x51605e886d5fbc192b805ea4dc614940844f79aa8530949890f3772a6bb89ca7",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.000227716813160693",
+        "base_token_price_native_currency": "0.000000156520385436976",
+        "quote_token_price_usd": "1454.87",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.0000001565203854",
+        "quote_token_price_base_token": "6388944.14429267",
+        "address": "0x51605e886d5fbc192b805ea4dc614940844f79aa8530949890f3772a6bb89ca7",
+        "name": "GIGATENEV / WETH 5%",
+        "pool_created_at": "2026-10-30T11:38:12Z",
+        "fdv_usd": "227713.610347532",
+        "market_cap_usd": "227716.8132",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "4.914",
+          "h24": "-5.841"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 3,
+            "sells": 0,
+            "buyers": 3,
+            "sellers": 0,
+            "unique_traders": 3
+          },
+          "h24": {
+            "buys": 4,
+            "sells": 4,
+            "buyers": 4,
+            "sellers": 4,
+            "unique_traders": 8
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "10.4545933",
+          "h24": "20.8561057456"
+        },
+        "reserve_in_usd": "328.395"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "robinhood_0xc9675fe679c7d4e1b94416f66d61c96127eb964a",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "robinhood_0x0000000000000000000000000000000000000000",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "uniswap-v4-robinhood",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_72tZoSAHAutvD7dP2fNC56aASLxbPXro9jBPohZ8aAvY",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.0000135137621143604789615408943319795693713555433433152887744634968",
+        "base_token_price_native_currency": "0.000000233134470396997",
+        "quote_token_price_usd": "57.969380198689687233323138357138618088248733306",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.0000002331344704",
+        "quote_token_price_base_token": "4289369.98590184",
+        "address": "72tZoSAHAutvD7dP2fNC56aASLxbPXro9jBPohZ8aAvY",
+        "name": "GIGACAT / SOL",
+        "pool_created_at": "2026-09-23T08:32:21Z",
+        "fdv_usd": "13110.2642945154",
+        "market_cap_usd": "13110.2642945154",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0.415",
+          "h6": "1.202",
+          "h24": "-4.469"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 1,
+            "sells": 3,
+            "buyers": 1,
+            "sellers": 2,
+            "unique_traders": 3
+          },
+          "h6": {
+            "buys": 28,
+            "sells": 21,
+            "buyers": 15,
+            "sellers": 15,
+            "unique_traders": 22
+          },
+          "h24": {
+            "buys": 59,
+            "sells": 53,
+            "buyers": 26,
+            "sellers": 38,
+            "unique_traders": 50
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.7724918258",
+          "h6": "13.3421944144",
+          "h24": "131.9703467111"
+        },
+        "reserve_in_usd": "7565.8859"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_2jcvq8QcJ8TzEYJKYMCjR61kXVSzib4mEkz89tQxpump",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "pumpswap",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_13kzWcsKeMiyJXTFzxm7npGCpqvvpSvsF15JWwmWthzL",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.0000287901924983397160715528219185601531146861371492684019032398178",
+        "base_token_price_native_currency": "0.000000505131949331908",
+        "quote_token_price_usd": "58.098590110628191903122201986838785549795631282",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.0000005051319493",
+        "quote_token_price_base_token": "1979680.75732016",
+        "address": "13kzWcsKeMiyJXTFzxm7npGCpqvvpSvsF15JWwmWthzL",
+        "name": "AGI / SOL",
+        "pool_created_at": "2026-12-12T04:11:02Z",
+        "fdv_usd": "29517.8663495179",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "10.253",
+          "m15": "46.014",
+          "m30": "68.333",
+          "h1": "161.001",
+          "h6": "161.001",
+          "h24": "161.001"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 108,
+            "sells": 96,
+            "buyers": 71,
+            "sellers": 65,
+            "unique_traders": 88
+          },
+          "m15": {
+            "buys": 325,
+            "sells": 288,
+            "buyers": 99,
+            "sellers": 100,
+            "unique_traders": 106
+          },
+          "m30": {
+            "buys": 657,
+            "sells": 578,
+            "buyers": 106,
+            "sellers": 109,
+            "unique_traders": 113
+          },
+          "h1": {
+            "buys": 2054,
+            "sells": 925,
+            "buyers": 1144,
+            "sellers": 129,
+            "unique_traders": 1145
+          },
+          "h6": {
+            "buys": 2054,
+            "sells": 925,
+            "buyers": 1144,
+            "sellers": 129,
+            "unique_traders": 1145
+          },
+          "h24": {
+            "buys": 2054,
+            "sells": 925,
+            "buyers": 1144,
+            "sellers": 129,
+            "unique_traders": 1145
+          }
+        },
+        "volume_usd": {
+          "m5": "11863.1654587146",
+          "m15": "35848.5241791099",
+          "m30": "71341.9431910616",
+          "h1": "103195.427175057",
+          "h6": "103195.427175057",
+          "h24": "103195.427175057"
+        },
+        "reserve_in_usd": "35168.5946"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_9af9aRYid6tHsSx6igNvQYLiY3v9BDKDg6JEf3yoi2UC",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "pumpswap",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_3vqKj5kZqRNkPpTG562iTGf3uVB4PdmMHbfbpJizf1AD",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.0000076338475166859565594272381370468212315702528425031787634662854",
+        "base_token_price_native_currency": "0.000000129977551837539",
+        "quote_token_price_usd": "57.585219260248415610861166098951086323522584713",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.0000001299775518",
+        "quote_token_price_base_token": "7693636.21535137",
+        "address": "3vqKj5kZqRNkPpTG562iTGf3uVB4PdmMHbfbpJizf1AD",
+        "name": "GIGAFLY / SOL",
+        "pool_created_at": "2026-05-01T06:15:27Z",
+        "fdv_usd": "7625.6746206341",
+        "market_cap_usd": "7633.847517",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "0.822"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0,
+            "unique_traders": 1
+          },
+          "h24": {
+            "buys": 2,
+            "sells": 1,
+            "buyers": 2,
+            "sellers": 1,
+            "unique_traders": 2
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "24.5293530511",
+          "h24": "30.1532445918"
+        },
+        "reserve_in_usd": "6219.8751"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_CCSEV1P3YmCmRofbY86Hr6jgb87V35vkjh5Ui2e6pump",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "pumpswap",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "robinhood_0x2df63847be60e92505579038ef572f707df15016",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.00146555863354341",
+        "base_token_price_native_currency": "0.00000109662432970769862013490527248",
+        "quote_token_price_usd": "667.792904713567",
+        "quote_token_price_native_currency": "0.463117933849001",
+        "base_token_price_quote_token": "0.000002367915923",
+        "quote_token_price_base_token": "422312.29173298",
+        "address": "0x2df63847be60e92505579038ef572f707df15016",
+        "name": "GIGA / SPY 2%",
+        "pool_created_at": "2026-08-31T21:34:17Z",
+        "fdv_usd": "1465558.634",
+        "market_cap_usd": "101316.024091498",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "-0.131"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h24": {
+            "buys": 0,
+            "sells": 2,
+            "buyers": 1,
+            "sellers": 0,
+            "unique_traders": 1
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "0.0",
+          "h24": "10.4678286193"
+        },
+        "reserve_in_usd": "16923.2351"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "robinhood_0x5baaec1b70864f01dbdb747358ff59f2e2ccf7d5",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "robinhood_0x117cc2133c37b721f49de2a7a74833232b3b4c0c",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "giga-v3",
+            "type": "dex"
+          }
+        }
+      }
+    }
+  ]
+}

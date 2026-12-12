@@ -1,0 +1,75 @@
+{
+  "status": 200,
+  "body": {
+    "inputMint": "poLisWXnNRwC6oBu1vHiuKQzFjGL4XDSu4g9qjz9qVk",
+    "inAmount": "150031319420",
+    "outputMint": "So11111111111111111111111111111111111111112",
+    "outAmount": "171848824",
+    "otherAmountThreshold": "166693360",
+    "swapMode": "ExactIn",
+    "slippageBps": 300,
+    "platformFee": null,
+    "priceImpactPct": "0.0042849155273648820057920052",
+    "routePlan": [
+      {
+        "swapInfo": {
+          "ammKey": "5tho4By9RsqTF1rbm9Akiepik3kZBT7ffUzGg8bL1mD",
+          "label": "Raydium",
+          "inputMint": "poLisWXnNRwC6oBu1vHiuKQzFjGL4XDSu4g9qjz9qVk",
+          "outputMint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+          "inAmount": "150031319420",
+          "outAmount": "8665160",
+          "updateContextSlot": "480475252"
+        },
+        "percent": 100,
+        "bps": null
+      },
+      {
+        "swapInfo": {
+          "ammKey": "6UmmUiYoBjSrhakAobJw8BvkmJtDVxaeBtbt7rxWo1mg",
+          "label": "Raydium",
+          "inputMint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "inAmount": "8665160",
+          "outAmount": "9947862",
+          "updateContextSlot": "480479470"
+        },
+        "percent": 100,
+        "bps": null
+      },
+      {
+        "swapInfo": {
+          "ammKey": "HTvjzsfX3yU6BUodCjZ5vZkUrAxMDTrBs3CJaq43ashR",
+          "label": "Meteora DLMM",
+          "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "outputMint": "So11111111111111111111111111111111111111112",
+          "inAmount": "9947862",
+          "outAmount": "171848824",
+          "updateContextSlot": "480479880"
+        },
+        "percent": 100,
+        "bps": null
+      }
+    ],
+    "contextSlot": 480479881,
+    "timeTaken": 0.00086357,
+    "swapUsdValue": "9.9450293643152500780368",
+    "mostReliableAmmsQuoteReport": {
+      "info": {
+        "9xyCzsHi1wUWva7t5Z8eAvZDRmUCVhRrbaFfm3VbU4Mf": "9947785",
+        "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU": "9952927",
+        "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "171777791",
+        "2AXXcN6oN9bBT5owwmTH53C7QHUXvhLeu718Kqt8rvY2": "171794135"
+      }
+    },
+    "longtailMarketQuoteReport": null,
+    "useIncurredSlippageForQuoting": null,
+    "useRewards": null,
+    "loadedLongtailToken": false,
+    "instructionVersion": null,
+    "transactionVersion": 0,
+    "additionalIntermediateTokens": [
+      "ATLASXmbPQxBUYbxPsV97usA3fPQYEqzQBUHgiFCUsXx"
+    ]
+  }
+}
