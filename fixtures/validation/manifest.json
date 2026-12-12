@@ -1,6 +1,6 @@
 {
-  "note": "Labeled backtest set for the risk scorer (50 tokens: 25 established incl. 4 surviving-low-liquidity, 25 rug/dead). Established = long-lived Solana tokens with sustained trading at recording. Rug/dead = documented scam/collapse histories or objectively dead markets at recording time. Scores are computed offline from the recorded fixtures in each directory; regenerate with scripts/capture-fixtures.mjs. First 20 recorded 2026-12-11; 30 added 2026-12-12 with per-token labelSource (media report or GeckoTerminal token page + objective reserve/volume facts in the justification). Features were recorded after outcomes were known \u2014 metrics are descriptive, not proven pre-rug predictive accuracy (docs/dataset.md).",
-  "recordedAt": "2026-12-12",
+  "note": "Labeled backtest set for the risk scorer (100 tokens: 50 established incl. 18 surviving-low-liquidity, 50 rug/dead). Established = long-lived Solana tokens with sustained trading at recording. Rug/dead = documented scam/collapse histories or objectively dead markets at recording time. Scores are computed offline from the recorded fixtures in each directory; regenerate with scripts/capture-fixtures.mjs. First 20 recorded 2026-12-11; 30 added 2026-12-12 and 50 added 2026-12-13, each with a per-token labelSource (media report or GeckoTerminal token page + objective reserve/volume facts in the justification; mint identity verified against the GeckoTerminal token name/symbol/CoinGecko id at capture). Features were recorded after outcomes were known \u2014 metrics are descriptive, not proven pre-rug predictive accuracy (docs/dataset.md).",
+  "recordedAt": "2026-12-13",
   "tokens": [
     {
       "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
@@ -501,6 +501,506 @@
       "outcomeClass": "dead",
       "labelSource": "https://www.geckoterminal.com/solana/tokens/poLisWXnNRwC6oBu1vHiuKQzFjGL4XDSu4g9qjz9qVk",
       "recordedAt": "2026-12-12"
+    },
+    {
+      "address": "hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux",
+      "dir": "hnt",
+      "justification": "Helium (HNT) \u2014 token of the Helium decentralized wireless network, migrated to Solana in 2023 and operating for years with sustained trading at recording. At recording: $189.2k total reserve, $70.8k 24h volume (GeckoTerminal).",
+      "label": "established",
+      "slug": "hnt",
+      "outcomeClass": "successful",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
+      "dir": "w",
+      "justification": "Wormhole (W) \u2014 governance token of the Wormhole cross-chain messaging protocol, launched Apr 2024, sustained multi-year trading at recording. At recording: $462.8k total reserve, $13.8k 24h volume (GeckoTerminal).",
+      "label": "established",
+      "slug": "w",
+      "outcomeClass": "successful",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "nosXBVoaCTtYdLvKY6Csb4AC8JCdQKKAaWYtx2ZMoo7",
+      "dir": "nos",
+      "justification": "Nosana (NOS) \u2014 token of the Nosana decentralized GPU compute network on Solana, trading since 2022 with sustained liquidity at recording. At recording: $447.4k total reserve, $68.9k 24h volume (GeckoTerminal).",
+      "label": "established",
+      "slug": "nos",
+      "outcomeClass": "successful",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/nosXBVoaCTtYdLvKY6Csb4AC8JCdQKKAaWYtx2ZMoo7",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey",
+      "dir": "mnde",
+      "justification": "Marinade (MNDE) \u2014 governance token of Marinade Finance, Solana liquid-staking protocol operating since 2021, sustained trading at recording. At recording: $498.3k total reserve, $18.5k 24h volume (GeckoTerminal).",
+      "label": "established",
+      "slug": "mnde",
+      "outcomeClass": "successful",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "SHDWyBxihqiCj6YekG2GUr7wqKLeLAMK1gHZck9pL6y",
+      "dir": "shdw",
+      "justification": "Shadow (SHDW) \u2014 token of the GenesysGo/Shadow decentralized storage network on Solana, trading since 2022 at recording. At recording: $511.8k total reserve, $26.4k 24h volume (GeckoTerminal).",
+      "label": "established",
+      "slug": "shdw",
+      "outcomeClass": "successful",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/SHDWyBxihqiCj6YekG2GUr7wqKLeLAMK1gHZck9pL6y",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "5z3EqYQo9HiCEs3R84RCDMu2n7anpDMxRhdK8PSWmrRC",
+      "dir": "ponke",
+      "justification": "Ponke (PONKE) \u2014 Solana memecoin trading since Dec 2023 with deep reserve and high 24h volume at recording, sustained multi-year market. At recording: $512.1k total reserve, $590.7k 24h volume (GeckoTerminal).",
+      "label": "established",
+      "slug": "ponke",
+      "outcomeClass": "successful",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/5z3EqYQo9HiCEs3R84RCDMu2n7anpDMxRhdK8PSWmrRC",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "KENJSUYLASHUMfHyy5o4Hp2FdNqZg1AsUPhfH2kYvEP",
+      "dir": "griffain",
+      "justification": "Griffain (GRIFFAIN) \u2014 Solana AI-agent token trading since Nov 2024 with deep reserve and six-figure 24h volume at recording. At recording: $887.9k total reserve, $109.6k 24h volume (GeckoTerminal).",
+      "label": "established",
+      "slug": "griffain",
+      "outcomeClass": "successful",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/KENJSUYLASHUMfHyy5o4Hp2FdNqZg1AsUPhfH2kYvEP",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+      "dir": "met",
+      "justification": "Meteora (MET) \u2014 token of Meteora, a major Solana liquidity/DEX protocol; deep reserve and high 24h volume at recording. At recording: $2.82M total reserve, $528.0k 24h volume (GeckoTerminal).",
+      "label": "established",
+      "slug": "met",
+      "outcomeClass": "successful",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+      "dir": "useless",
+      "justification": "Useless Coin (USELESS) \u2014 Solana memecoin trading since May 2025 (letsbonk era) with multi-million reserve and high 24h volume at recording. At recording: $2.10M total reserve, $781.7k 24h volume (GeckoTerminal).",
+      "label": "established",
+      "slug": "useless",
+      "outcomeClass": "successful",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2",
+      "dir": "troll",
+      "justification": "Troll (TROLL) \u2014 Solana memecoin trading since Apr 2025 with deep reserve and six-figure 24h volume at recording. At recording: $1.04M total reserve, $170.6k 24h volume (GeckoTerminal).",
+      "label": "established",
+      "slug": "troll",
+      "outcomeClass": "successful",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
+      "dir": "dbr",
+      "justification": "deBridge (DBR) \u2014 token of the deBridge cross-chain interoperability protocol, launched Oct 2024, deep reserve and sustained volume at recording. At recording: $2.78M total reserve, $230.5k 24h volume (GeckoTerminal).",
+      "label": "established",
+      "slug": "dbr",
+      "outcomeClass": "successful",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "4vMsoUT2BWatFweudnQM1xedRLfJgJ7hswhcpz4xgBTy",
+      "dir": "honey",
+      "justification": "Hivemapper (HONEY) \u2014 token of the Hivemapper decentralized mapping network operating since 2022; still trading at recording but onchain reserve is thin relative to turnover. At recording: $20.0k total reserve, $35.2k 24h volume (GeckoTerminal).",
+      "label": "established",
+      "slug": "honey",
+      "outcomeClass": "surviving-low-liquidity",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/4vMsoUT2BWatFweudnQM1xedRLfJgJ7hswhcpz4xgBTy",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "AURYydfxJib1ZkTir1Jn1J9ECYUtjb6rKQVmtYaixWPP",
+      "dir": "aury",
+      "justification": "Aurory (AURY) \u2014 token of the Aurory Solana game/NFT project since 2021; still trading at recording but thin, with near-zero 24h volume against its reserve. At recording: $69.5k total reserve, $97.97 24h volume (GeckoTerminal).",
+      "label": "established",
+      "slug": "aury",
+      "outcomeClass": "surviving-low-liquidity",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/AURYydfxJib1ZkTir1Jn1J9ECYUtjb6rKQVmtYaixWPP",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "kinXdEcpDQeHPEuQnqmUgtYykqKGVFq6CeVX5iAHJq6",
+      "dir": "kin",
+      "justification": "Kin (KIN) \u2014 long-lived consumer token migrated to Solana in 2020; still trading at recording but thin reserve and low 24h volume. At recording: $44.1k total reserve, $882.13 24h volume (GeckoTerminal).",
+      "label": "established",
+      "slug": "kin",
+      "outcomeClass": "surviving-low-liquidity",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/kinXdEcpDQeHPEuQnqmUgtYykqKGVFq6CeVX5iAHJq6",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "HhJpBhRRn4g56VsyLuT8DL5Bv31HkXqsrahTTUCZeZg4",
+      "dir": "myro",
+      "justification": "Myro (MYRO) \u2014 Solana memecoin since Nov 2023; still trading at recording but thin, with minimal 24h volume. At recording: $110.9k total reserve, $145.48 24h volume (GeckoTerminal).",
+      "label": "established",
+      "slug": "myro",
+      "outcomeClass": "surviving-low-liquidity",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/HhJpBhRRn4g56VsyLuT8DL5Bv31HkXqsrahTTUCZeZg4",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "5mbK36SZ7J19An8jFochhQS4of8g6BwUjbeCSxBSoWdp",
+      "dir": "michi",
+      "justification": "Michi (MICHI) \u2014 Solana cat memecoin since Apr 2024; still trading at recording but thin reserve and low 24h volume. At recording: $673.6k total reserve, $4.0k 24h volume (GeckoTerminal).",
+      "label": "established",
+      "slug": "michi",
+      "outcomeClass": "surviving-low-liquidity",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/5mbK36SZ7J19An8jFochhQS4of8g6BwUjbeCSxBSoWdp",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "3B5wuUrMEi5yATD7on46hKfej3pfmd7t1RKgrsN3pump",
+      "dir": "billy",
+      "justification": "Billy (BILLY) \u2014 Solana memecoin since Jun 2024; still trading at recording but thin reserve and low 24h volume. At recording: $409.5k total reserve, $1.9k 24h volume (GeckoTerminal).",
+      "label": "established",
+      "slug": "billy",
+      "outcomeClass": "surviving-low-liquidity",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/3B5wuUrMEi5yATD7on46hKfej3pfmd7t1RKgrsN3pump",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "6ogzHhzdrQr9Pgv6hZ2MNze7UrzBMAFyBBWUYp1Fhitx",
+      "dir": "retardio",
+      "justification": "Retardio (RETARDIO) \u2014 Solana memecoin since Feb 2024; still trading at recording but thin reserve and low 24h volume. At recording: $361.4k total reserve, $1.5k 24h volume (GeckoTerminal).",
+      "label": "established",
+      "slug": "retardio",
+      "outcomeClass": "surviving-low-liquidity",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/6ogzHhzdrQr9Pgv6hZ2MNze7UrzBMAFyBBWUYp1Fhitx",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "5SVG3T9CNQsm2kEwzbRq6hASqh1oGfjqTtLXYUibpump",
+      "dir": "sigma",
+      "justification": "Sigma (SIGMA) \u2014 Solana memecoin since Jul 2024; still trading at recording but thin reserve and low 24h volume. At recording: $305.0k total reserve, $1.8k 24h volume (GeckoTerminal).",
+      "label": "established",
+      "slug": "sigma",
+      "outcomeClass": "surviving-low-liquidity",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/5SVG3T9CNQsm2kEwzbRq6hASqh1oGfjqTtLXYUibpump",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "8Ki8DpuWNxu9VsS3kQbarsCWMcFGWkzzA8pUPto9zBd5",
+      "dir": "lockin",
+      "justification": "Lockin (LOCKIN) \u2014 Solana memecoin since Mar 2024; still trading at recording but thin reserve and low 24h volume. At recording: $383.0k total reserve, $1.4k 24h volume (GeckoTerminal).",
+      "label": "established",
+      "slug": "lockin",
+      "outcomeClass": "surviving-low-liquidity",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/8Ki8DpuWNxu9VsS3kQbarsCWMcFGWkzzA8pUPto9zBd5",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "Fch1oixTPri8zxBnmdCEADoJW2toyFHxqDZacQkwdvSP",
+      "dir": "harambe",
+      "justification": "Harambe (HARAMBE) \u2014 Solana memecoin since Jan 2024; still trading at recording but thin reserve and low 24h volume. At recording: $102.5k total reserve, $4.2k 24h volume (GeckoTerminal).",
+      "label": "established",
+      "slug": "harambe",
+      "outcomeClass": "surviving-low-liquidity",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/Fch1oixTPri8zxBnmdCEADoJW2toyFHxqDZacQkwdvSP",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "StepAscQoEioFxxWGnh2sLBDFp9d8rvKz2Yp39iDpyT",
+      "dir": "step",
+      "justification": "Step Finance (STEP) \u2014 token of the Step Finance Solana portfolio dashboard operating since 2021; still trading at recording but thin, with minimal 24h volume. At recording: $133.8k total reserve, $31.77 24h volume (GeckoTerminal).",
+      "label": "established",
+      "slug": "step",
+      "outcomeClass": "surviving-low-liquidity",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/StepAscQoEioFxxWGnh2sLBDFp9d8rvKz2Yp39iDpyT",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "3bRTivrVsitbmCTGtqwp7hxXPsybkjn4XLNtPsHqa3zR",
+      "dir": "like",
+      "justification": "Only1 (LIKE) \u2014 token of the Only1 Solana social/NFT platform since 2021; still trading at recording but thin reserve and low 24h volume. At recording: $38.5k total reserve, $268.56 24h volume (GeckoTerminal).",
+      "label": "established",
+      "slug": "like",
+      "outcomeClass": "surviving-low-liquidity",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/3bRTivrVsitbmCTGtqwp7hxXPsybkjn4XLNtPsHqa3zR",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "SarosY6Vscao718M4A778z4CGtvcwcGef5M9MEH1LGL",
+      "dir": "saros",
+      "justification": "Saros (SAROS) \u2014 token of the Saros Solana DEX/DeFi suite; still trading at recording but thin reserve. At recording: $219.9k total reserve, $2.2k 24h volume (GeckoTerminal).",
+      "label": "established",
+      "slug": "saros",
+      "outcomeClass": "surviving-low-liquidity",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/SarosY6Vscao718M4A778z4CGtvcwcGef5M9MEH1LGL",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "3FoUAsGDbvTD6YZ4wVKJgTB76onJUKz7GPEBNiR5b8wc",
+      "dir": "cheems",
+      "justification": "Cheems (CHEEMS) \u2014 Solana memecoin since 2022; still trading at recording but thin reserve and minimal 24h volume. At recording: $28.4k total reserve, $35.42 24h volume (GeckoTerminal).",
+      "label": "established",
+      "slug": "cheems",
+      "outcomeClass": "surviving-low-liquidity",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/3FoUAsGDbvTD6YZ4wVKJgTB76onJUKz7GPEBNiR5b8wc",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn",
+      "dir": "zerebro",
+      "justification": "Zerebro (ZEREBRO) \u2014 AI-agent token that peaked in late 2024, then collapsed >95% after its founder's faked-death stunt in May 2025; still trades as a post-collapse zombie at recording. At recording: $1.47M total reserve, $179.3k 24h volume (GeckoTerminal).",
+      "label": "rug/dead",
+      "slug": "zerebro",
+      "outcomeClass": "rug/collapsed",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "61V8vBaqAGMpgDQi4JcAwo1dmBGHsyhzodcPqnEVpump",
+      "dir": "arc",
+      "justification": "ai rig complex (arc) \u2014 AI-agent token that peaked in Jan 2025 and collapsed >95% from its peak; still trades as a post-collapse zombie at recording. At recording: $1.60M total reserve, $154.3k 24h volume (GeckoTerminal).",
+      "label": "rug/dead",
+      "slug": "arc",
+      "outcomeClass": "rug/collapsed",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/61V8vBaqAGMpgDQi4JcAwo1dmBGHsyhzodcPqnEVpump",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "74SBV4zDXxTRgv1pEMoECskKBkZHc2yGPnc7GYVepump",
+      "dir": "swarms",
+      "justification": "Swarms (SWARMS) \u2014 AI-agent framework token that peaked in Jan 2025 and collapsed >95% from its peak; still trades as a post-collapse zombie at recording. At recording: $864.6k total reserve, $126.6k 24h volume (GeckoTerminal).",
+      "label": "rug/dead",
+      "slug": "swarms",
+      "outcomeClass": "rug/collapsed",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/74SBV4zDXxTRgv1pEMoECskKBkZHc2yGPnc7GYVepump",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump",
+      "dir": "goat",
+      "justification": "Goatseus Maximus (GOAT) \u2014 Truth Terminal AI memecoin that peaked above $1B market cap in late 2024 and collapsed >95%; still trades as a post-collapse zombie at recording. At recording: $1.34M total reserve, $19.8k 24h volume (GeckoTerminal).",
+      "label": "rug/dead",
+      "slug": "goat",
+      "outcomeClass": "rug/collapsed",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "6SUryVEuDz5hqAxab6QrGfbzWvjN8dC7m29ezSvDpump",
+      "dir": "jason",
+      "justification": "Jason Derulo (JASON) \u2014 Jun 2024 celebrity token from the celebrity-memecoin wave; collapsed >99% from launch hype to a thin, near-dormant market at recording. At recording: $30.8k total reserve, $75.30 24h volume (GeckoTerminal).",
+      "label": "rug/dead",
+      "slug": "jason",
+      "outcomeClass": "rug/collapsed",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/6SUryVEuDz5hqAxab6QrGfbzWvjN8dC7m29ezSvDpump",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "9n8b1EXLCA8Z22mf7pjLKVNzuQgGbyPfLrmFQvEcHeSU",
+      "dir": "flocka",
+      "justification": "Waka Flocka (FLOCKA) \u2014 Jun 2024 celebrity token; collapsed >99% from its launch peak to a thin, near-dormant market at recording. At recording: $46.6k total reserve, $341.60 24h volume (GeckoTerminal).",
+      "label": "rug/dead",
+      "slug": "flocka",
+      "outcomeClass": "rug/collapsed",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/9n8b1EXLCA8Z22mf7pjLKVNzuQgGbyPfLrmFQvEcHeSU",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "Ey59PH7Z4BFU4HjyKnyMdWt5GGN76KazTAwQihoUXRnk",
+      "dir": "launchcoin",
+      "justification": "Launchcoin (LAUNCHCOIN) \u2014 Believe launchpad token that peaked near $350M market cap in May 2025 and collapsed >99% to a thin, near-dormant market at recording. At recording: $265.0k total reserve, $50.84 24h volume (GeckoTerminal).",
+      "label": "rug/dead",
+      "slug": "launchcoin",
+      "outcomeClass": "rug/collapsed",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/Ey59PH7Z4BFU4HjyKnyMdWt5GGN76KazTAwQihoUXRnk",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "DUSTawucrTsGU8hcqRdHDCbuYhCPADMLM2VcCb8VnFnQ",
+      "dir": "dust",
+      "justification": "DUST \u2014 token of the deGods NFT project, which migrated off Solana and wound down; objectively thin/dead market at recording with minimal volume. At recording: $21.1k total reserve, $18.73 24h volume (GeckoTerminal).",
+      "label": "rug/dead",
+      "slug": "dust",
+      "outcomeClass": "dead",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/DUSTawucrTsGU8hcqRdHDCbuYhCPADMLM2VcCb8VnFnQ",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "MERt85fc5boKw3BW1eYdxonEuJNvXbiMbs6hvheau5K",
+      "dir": "mer",
+      "justification": "Mercurial (MER) \u2014 token of the Mercurial stablecoin AMM, superseded by Meteora and abandoned; objectively dead market at recording with near-zero volume. At recording: $1.1k total reserve, $1.33 24h volume (GeckoTerminal).",
+      "label": "rug/dead",
+      "slug": "mer",
+      "outcomeClass": "dead",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/MERt85fc5boKw3BW1eYdxonEuJNvXbiMbs6hvheau5K",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "MAPS41MDahZ9QdKXhVa4dWB9RuyfV4XqhyAZ8XcYepb",
+      "dir": "maps",
+      "justification": "Maps (MAPS) \u2014 token of Maps.me, an FTX/Alameda-linked project abandoned after the Nov 2022 FTX collapse; objectively dead market at recording. At recording: $1.8k total reserve, $11.08 24h volume (GeckoTerminal).",
+      "label": "rug/dead",
+      "slug": "maps",
+      "outcomeClass": "dead",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/MAPS41MDahZ9QdKXhVa4dWB9RuyfV4XqhyAZ8XcYepb",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "z3dn17yLaGMKffVogeFHQ9zWVcXgqgf3PQnDsNs2g6M",
+      "dir": "oxy",
+      "justification": "Oxygen (OXY) \u2014 token of the Oxygen lending protocol, an FTX/Alameda-linked project abandoned after Nov 2022; objectively dead market at recording. At recording: $1.9k total reserve, $5.54 24h volume (GeckoTerminal).",
+      "label": "rug/dead",
+      "slug": "oxy",
+      "outcomeClass": "dead",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/z3dn17yLaGMKffVogeFHQ9zWVcXgqgf3PQnDsNs2g6M",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "JET6zMJWkCN9tpRT2v2jfAmm5VnQFDpUBCyaKojmGtz",
+      "dir": "jet",
+      "justification": "Jet Protocol (JET) \u2014 Solana lending protocol token, wound down after 2022; objectively dead market at recording with zero 24h volume. At recording: $526.37 total reserve, $0.00 24h volume (GeckoTerminal).",
+      "label": "rug/dead",
+      "slug": "jet",
+      "outcomeClass": "dead",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/JET6zMJWkCN9tpRT2v2jfAmm5VnQFDpUBCyaKojmGtz",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "DubwWZNWiNGMMeeQHPnMATNj77YZPZSAz2WVR5WjLJqz",
+      "dir": "crp",
+      "justification": "Cropper (CRP) \u2014 Solana yield-farming protocol token, abandoned after 2022; objectively dead market at recording with dust reserve. At recording: $180.25 total reserve, $19.56 24h volume (GeckoTerminal).",
+      "label": "rug/dead",
+      "slug": "crp",
+      "outcomeClass": "dead",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/DubwWZNWiNGMMeeQHPnMATNj77YZPZSAz2WVR5WjLJqz",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "PsyFiqqjiv41G7o5SMRzDJCu4psptThNR2GtfeGHfSq",
+      "dir": "psy",
+      "justification": "PsyOptions (PSY) \u2014 Solana options protocol token, wound down; objectively dead market at recording with zero 24h volume. At recording: $10.9k total reserve, $0.31 24h volume (GeckoTerminal).",
+      "label": "rug/dead",
+      "slug": "psy",
+      "outcomeClass": "dead",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/PsyFiqqjiv41G7o5SMRzDJCu4psptThNR2GtfeGHfSq",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "HBB111SCo9jkCejsZfz8Ec8nH7T6THF8KEKSnvwT6XK6",
+      "dir": "hbb",
+      "justification": "Hubble (HBB) \u2014 Solana stablecoin/lending protocol token, wound down after 2022; objectively dead market at recording with minimal volume. At recording: $7.8k total reserve, $23.98 24h volume (GeckoTerminal).",
+      "label": "rug/dead",
+      "slug": "hbb",
+      "outcomeClass": "dead",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/HBB111SCo9jkCejsZfz8Ec8nH7T6THF8KEKSnvwT6XK6",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "PRT88RkA4Kg5z7pKnezeNH4mafTvtQdfFgpQTGRjz44",
+      "dir": "prt",
+      "justification": "Parrot (PRT) \u2014 Solana margin/lending protocol token, abandoned after 2022; objectively dead market at recording with dust reserve. At recording: $113.76 total reserve, $43.16 24h volume (GeckoTerminal).",
+      "label": "rug/dead",
+      "slug": "prt",
+      "outcomeClass": "dead",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/PRT88RkA4Kg5z7pKnezeNH4mafTvtQdfFgpQTGRjz44",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "E5ndSkaB17Dm7CsD22dvcjfrYSDLCxFcMd6z8ddCk5wp",
+      "dir": "rin",
+      "justification": "Aldrin (RIN) \u2014 token of the Aldrin Solana DEX, abandoned after 2022; objectively dead market at recording with dust reserve and near-zero volume. At recording: $1.8k total reserve, $2.08 24h volume (GeckoTerminal).",
+      "label": "rug/dead",
+      "slug": "rin",
+      "outcomeClass": "dead",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/E5ndSkaB17Dm7CsD22dvcjfrYSDLCxFcMd6z8ddCk5wp",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "SLRSSpSLUTP7okbCUBYStWCo1vUgyt775faPqz8HUMr",
+      "dir": "slrs",
+      "justification": "Solrise (SLRS) \u2014 Solana fund-management protocol token, abandoned after 2022; objectively dead market at recording with dust reserve. At recording: $835.74 total reserve, $56.06 24h volume (GeckoTerminal).",
+      "label": "rug/dead",
+      "slug": "slrs",
+      "outcomeClass": "dead",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/SLRSSpSLUTP7okbCUBYStWCo1vUgyt775faPqz8HUMr",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "BRLsMczKuaR5w9vSubF4j8HwEGGprVAyyVgS4EX7DKEg",
+      "dir": "cys",
+      "justification": "Cyclos (CYS) \u2014 Solana concentrated-liquidity AMM token, abandoned after 2022; objectively dead market at recording with dust reserve and zero volume. At recording: $147.65 total reserve, $0.00 24h volume (GeckoTerminal).",
+      "label": "rug/dead",
+      "slug": "cys",
+      "outcomeClass": "dead",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/BRLsMczKuaR5w9vSubF4j8HwEGGprVAyyVgS4EX7DKEg",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "Lrxqnh6ZHKbGy3dcrCED43nsoLkM1LTzU2jRfWe8qUC",
+      "dir": "larix",
+      "justification": "Larix (LARIX) \u2014 Solana lending protocol token, wound down after 2022; objectively dead/thin market at recording with minimal volume. At recording: $7.4k total reserve, $45.91 24h volume (GeckoTerminal).",
+      "label": "rug/dead",
+      "slug": "larix",
+      "outcomeClass": "dead",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/Lrxqnh6ZHKbGy3dcrCED43nsoLkM1LTzU2jRfWe8qUC",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "DFL1zNkaGPWm1BqAVqRjCZvHmwTFrEaJtbzJWgseoNJh",
+      "dir": "dfl",
+      "justification": "DeFi Land (DFL) \u2014 Solana DeFi game token, effectively abandoned; objectively dead market at recording with near-zero 24h volume. At recording: $12.7k total reserve, $1.88 24h volume (GeckoTerminal).",
+      "label": "rug/dead",
+      "slug": "dfl",
+      "outcomeClass": "dead",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/DFL1zNkaGPWm1BqAVqRjCZvHmwTFrEaJtbzJWgseoNJh",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "GENEtH5amGSi8kHAtQoezp1XEXwZJ8vcuePYnXdKrMYz",
+      "dir": "gene",
+      "justification": "Genopets (GENE) \u2014 Solana move-to-earn game token, effectively wound down; objectively thin/dead market at recording with minimal volume. At recording: $8.9k total reserve, $91.45 24h volume (GeckoTerminal).",
+      "label": "rug/dead",
+      "slug": "gene",
+      "outcomeClass": "dead",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/GENEtH5amGSi8kHAtQoezp1XEXwZJ8vcuePYnXdKrMYz",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "3dgCCb15HMQSA4Pn3Tfii5vRk7aRqTH95LJjxzsG2Mug",
+      "dir": "hxd",
+      "justification": "Honeyland (HXD) \u2014 Solana game token, effectively wound down; objectively thin/dead market at recording with minimal volume. At recording: $23.9k total reserve, $119.99 24h volume (GeckoTerminal).",
+      "label": "rug/dead",
+      "slug": "hxd",
+      "outcomeClass": "dead",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/3dgCCb15HMQSA4Pn3Tfii5vRk7aRqTH95LJjxzsG2Mug",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "A2vMmXyAwm3U4WPLRA45Axb51VyNkELqBwrCzk5gF6EP",
+      "dir": "atrix",
+      "justification": "Atrix (ATRIX) \u2014 Solana AMM/yield protocol token, abandoned after 2022; objectively dead market at recording with effectively zero reserve. At recording: $0.03 total reserve, $0.00 24h volume (GeckoTerminal).",
+      "label": "rug/dead",
+      "slug": "atrix",
+      "outcomeClass": "dead",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/A2vMmXyAwm3U4WPLRA45Axb51VyNkELqBwrCzk5gF6EP",
+      "recordedAt": "2026-12-13"
+    },
+    {
+      "address": "ETAtLmCmsoiEEKfNrHKJ2kYy3MoABhU6NQvpSfij5tDs",
+      "dir": "media",
+      "justification": "Media Network (MEDIA) \u2014 Solana CDN protocol token, abandoned after 2022; objectively dead market at recording with near-zero 24h volume. At recording: $12.2k total reserve, $1.52 24h volume (GeckoTerminal).",
+      "label": "rug/dead",
+      "slug": "media",
+      "outcomeClass": "dead",
+      "labelSource": "https://www.geckoterminal.com/solana/tokens/ETAtLmCmsoiEEKfNrHKJ2kYy3MoABhU6NQvpSfij5tDs",
+      "recordedAt": "2026-12-13"
     }
   ]
 }

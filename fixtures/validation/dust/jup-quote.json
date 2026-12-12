@@ -1,0 +1,58 @@
+{
+  "status": 200,
+  "body": {
+    "inputMint": "DUSTawucrTsGU8hcqRdHDCbuYhCPADMLM2VcCb8VnFnQ",
+    "inAmount": "1670267597415",
+    "outputMint": "So11111111111111111111111111111111111111112",
+    "outAmount": "170087157",
+    "otherAmountThreshold": "164984543",
+    "swapMode": "ExactIn",
+    "slippageBps": 300,
+    "platformFee": null,
+    "priceImpactPct": "0.0102054349401461896460526067",
+    "routePlan": [
+      {
+        "swapInfo": {
+          "ammKey": "DySLzKey6Aqwaydi3QgpauewUtKjURaAza4rJZxkznHN",
+          "label": "Raydium",
+          "inputMint": "DUSTawucrTsGU8hcqRdHDCbuYhCPADMLM2VcCb8VnFnQ",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "inAmount": "1670267597415",
+          "outAmount": "9803666",
+          "updateContextSlot": "480763707"
+        },
+        "percent": 100,
+        "bps": null
+      },
+      {
+        "swapInfo": {
+          "ammKey": "HTvjzsfX3yU6BUodCjZ5vZkUrAxMDTrBs3CJaq43ashR",
+          "label": "Meteora DLMM",
+          "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "outputMint": "So11111111111111111111111111111111111111112",
+          "inAmount": "9803666",
+          "outAmount": "170087157",
+          "updateContextSlot": "480781048"
+        },
+        "percent": 100,
+        "bps": null
+      }
+    ],
+    "contextSlot": 480781049,
+    "timeTaken": 0.001377431,
+    "swapUsdValue": "9.8047803410127798479757",
+    "mostReliableAmmsQuoteReport": {
+      "info": {
+        "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU": "9806065",
+        "DySLzKey6Aqwaydi3QgpauewUtKjURaAza4rJZxkznHN": "9803666",
+        "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "170050030"
+      }
+    },
+    "longtailMarketQuoteReport": null,
+    "useIncurredSlippageForQuoting": null,
+    "useRewards": null,
+    "loadedLongtailToken": false,
+    "instructionVersion": null,
+    "transactionVersion": 0
+  }
+}

@@ -1,0 +1,1964 @@
+{
+  "data": [
+    {
+      "id": "bsc_0x38231d4ef9d33ebea944c75a21301ff6986499c3",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.00000028655786049937",
+        "base_token_price_native_currency": "0.000000000634124998767441",
+        "quote_token_price_usd": "451.81",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.0000000006341249988",
+        "quote_token_price_base_token": "1576976151.30095",
+        "address": "0x38231d4ef9d33ebea944c75a21301ff6986499c3",
+        "name": "Cheems / WBNB 0.25%",
+        "pool_created_at": "2024-09-28T03:42:48Z",
+        "fdv_usd": "58364085.3866289",
+        "market_cap_usd": "58364085.3866289",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0.761",
+          "m30": "0.571",
+          "h1": "0.576",
+          "h6": "-0.739",
+          "h24": "-10.198"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0,
+            "unique_traders": 1
+          },
+          "m15": {
+            "buys": 6,
+            "sells": 2,
+            "buyers": 5,
+            "sellers": 2,
+            "unique_traders": 7
+          },
+          "m30": {
+            "buys": 6,
+            "sells": 3,
+            "buyers": 5,
+            "sellers": 3,
+            "unique_traders": 8
+          },
+          "h1": {
+            "buys": 6,
+            "sells": 6,
+            "buyers": 5,
+            "sellers": 6,
+            "unique_traders": 11
+          },
+          "h6": {
+            "buys": 53,
+            "sells": 87,
+            "buyers": 32,
+            "sellers": 39,
+            "unique_traders": 52
+          },
+          "h24": {
+            "buys": 576,
+            "sells": 742,
+            "buyers": 109,
+            "sellers": 125,
+            "unique_traders": 176
+          }
+        },
+        "volume_usd": {
+          "m5": "1.2417738766",
+          "m15": "1829.5057397066",
+          "m30": "2182.4066398377",
+          "h1": "2182.6740108475",
+          "h6": "24381.0251946036",
+          "h24": "266621.190089321"
+        },
+        "reserve_in_usd": "3060643.4857"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "bsc_0x0df0587216a4a1bb7d5082fdc491d93d2dd4b413",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "bsc_0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "pancakeswap-v3-bsc",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "base_0xaa335ad6fcb60e7936b16ef467de7de1060f1533f5be443367869333fee36e5e",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.00120717100191223",
+        "base_token_price_native_currency": "0.000000825568482326464",
+        "quote_token_price_usd": "1462.23",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.0000008255684823",
+        "quote_token_price_base_token": "1211286.551519",
+        "address": "0xaa335ad6fcb60e7936b16ef467de7de1060f1533f5be443367869333fee36e5e",
+        "name": "$CHEEMS / flETH",
+        "pool_created_at": "2025-02-01T13:15:25Z",
+        "fdv_usd": "1181159.1",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "0"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h24": {
+            "buys": 2,
+            "sells": 1,
+            "buyers": 1,
+            "sellers": 1,
+            "unique_traders": 1
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "0.0",
+          "h24": "2339157.95933249"
+        },
+        "reserve_in_usd": "121335635.2729"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "base_0xffd2871b95f91e530a7771ba3fac1d3c3d521406",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "base_0x000000000d564d5be76f7f0d28fe52605afc7cf8",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "uniswap-v4-base",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "bsc_0xaf0eb8f2f114917ef0026105c070cf08423f488e",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.000000286436663407227",
+        "base_token_price_native_currency": "0.000000000632696487229773",
+        "quote_token_price_usd": "451.69",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.0000000006326964872",
+        "quote_token_price_base_token": "1580536671.5065",
+        "address": "0xaf0eb8f2f114917ef0026105c070cf08423f488e",
+        "name": "Cheems / WBNB",
+        "pool_created_at": "2024-09-28T03:45:30Z",
+        "fdv_usd": "58339400.8154897",
+        "market_cap_usd": "58339400.8154897",
+        "price_change_percentage": {
+          "m5": "0.264",
+          "m15": "0.775",
+          "m30": "0.539",
+          "h1": "0.085",
+          "h6": "-1.049",
+          "h24": "-10.402"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 5,
+            "sells": 1,
+            "buyers": 4,
+            "sellers": 1,
+            "unique_traders": 5
+          },
+          "m15": {
+            "buys": 7,
+            "sells": 2,
+            "buyers": 5,
+            "sellers": 2,
+            "unique_traders": 7
+          },
+          "m30": {
+            "buys": 7,
+            "sells": 3,
+            "buyers": 5,
+            "sellers": 3,
+            "unique_traders": 8
+          },
+          "h1": {
+            "buys": 11,
+            "sells": 4,
+            "buyers": 9,
+            "sellers": 4,
+            "unique_traders": 12
+          },
+          "h6": {
+            "buys": 53,
+            "sells": 80,
+            "buyers": 30,
+            "sellers": 38,
+            "unique_traders": 46
+          },
+          "h24": {
+            "buys": 511,
+            "sells": 639,
+            "buyers": 117,
+            "sellers": 124,
+            "unique_traders": 180
+          }
+        },
+        "volume_usd": {
+          "m5": "947.2980441019",
+          "m15": "1474.0553579966",
+          "m30": "1537.0156799505",
+          "h1": "1537.4610611232",
+          "h6": "15061.4673718474",
+          "h24": "153742.06258919"
+        },
+        "reserve_in_usd": "1038410.1509"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "bsc_0x0df0587216a4a1bb7d5082fdc491d93d2dd4b413",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "bsc_0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "pancakeswap_v2",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "bsc_0xdb34b6781868690e3b8db7a55337269249e4adce",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.0000250182612386241",
+        "base_token_price_native_currency": "0.0000000552352529211105",
+        "quote_token_price_usd": "451.81",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.00000005523525292",
+        "quote_token_price_base_token": "18104379.8500976",
+        "address": "0xdb34b6781868690e3b8db7a55337269249e4adce",
+        "name": "Totakeke / WBNB",
+        "pool_created_at": "2025-07-10T09:27:31Z",
+        "fdv_usd": "24989.8679595695",
+        "market_cap_usd": "25018.26124",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "-7.436"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h24": {
+            "buys": 15,
+            "sells": 11,
+            "buyers": 9,
+            "sellers": 3,
+            "unique_traders": 11
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "0.0",
+          "h24": "1478.8701229429"
+        },
+        "reserve_in_usd": "25988.7289"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "bsc_0xd743d3c50ebd82f9173b599383979d10f3494444",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "bsc_0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "pancakeswap_v2",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_3FRFbRMvUjjufZBAjbdGcb1PYYyH9MJAyRQ7WuHuXTXe",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.000080430497803766747099655872980952609507996502",
+        "base_token_price_native_currency": "0.00000139155957672931",
+        "quote_token_price_usd": "1.0013994193040272661040852391688959550077559",
+        "quote_token_price_native_currency": "0.0173680899990191",
+        "base_token_price_quote_token": "0.00008012162401",
+        "quote_token_price_base_token": "12481.0250954836",
+        "address": "3FRFbRMvUjjufZBAjbdGcb1PYYyH9MJAyRQ7WuHuXTXe",
+        "name": "CHEEMS / USDC",
+        "pool_created_at": "2023-12-22T19:40:17Z",
+        "fdv_usd": "196373.457068647",
+        "market_cap_usd": "196373.457068647",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0.497",
+          "h24": "-0.034"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0,
+            "unique_traders": 1
+          },
+          "m15": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0,
+            "unique_traders": 1
+          },
+          "m30": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0,
+            "unique_traders": 1
+          },
+          "h1": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0,
+            "unique_traders": 1
+          },
+          "h6": {
+            "buys": 1,
+            "sells": 3,
+            "buyers": 1,
+            "sellers": 2,
+            "unique_traders": 3
+          },
+          "h24": {
+            "buys": 14,
+            "sells": 8,
+            "buyers": 10,
+            "sellers": 5,
+            "unique_traders": 14
+          }
+        },
+        "volume_usd": {
+          "m5": "0.7829912018",
+          "m15": "0.7829912018",
+          "m30": "0.7829912018",
+          "h1": "0.7829912018",
+          "h6": "10.3653698417",
+          "h24": "28.8625254305"
+        },
+        "reserve_in_usd": "28863.8008"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_3FoUAsGDbvTD6YZ4wVKJgTB76onJUKz7GPEBNiR5b8wc",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "raydium",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_FXh1NZwvGnk9qwzfCvqEkzUysdCuG7KPEUiGUZ6mUSWB",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.0000069059153723945053594519561960405778592957677454040041858273885",
+        "base_token_price_native_currency": "0.000000119559483348279",
+        "quote_token_price_usd": "57.760868348233152777758206715799974487181441565",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.0000001195594833",
+        "quote_token_price_base_token": "8364037.48155202",
+        "address": "FXh1NZwvGnk9qwzfCvqEkzUysdCuG7KPEUiGUZ6mUSWB",
+        "name": "CHEEMS / SOL",
+        "pool_created_at": "2026-07-29T23:15:54Z",
+        "fdv_usd": "6709.6913603237",
+        "market_cap_usd": "6709.6913603237",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "-0.076",
+          "h1": "1.442",
+          "h6": "-0.359",
+          "h24": "0.962"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0,
+            "unique_traders": 1
+          },
+          "m30": {
+            "buys": 4,
+            "sells": 0,
+            "buyers": 2,
+            "sellers": 0,
+            "unique_traders": 2
+          },
+          "h1": {
+            "buys": 7,
+            "sells": 3,
+            "buyers": 3,
+            "sellers": 3,
+            "unique_traders": 6
+          },
+          "h6": {
+            "buys": 61,
+            "sells": 25,
+            "buyers": 32,
+            "sellers": 21,
+            "unique_traders": 42
+          },
+          "h24": {
+            "buys": 91,
+            "sells": 43,
+            "buyers": 46,
+            "sellers": 34,
+            "unique_traders": 63
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.006170709087",
+          "m30": "0.036053993",
+          "h1": "0.6062913611",
+          "h6": "20.8223163327",
+          "h24": "31.9719674925"
+        },
+        "reserve_in_usd": "6338.0832"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_73DRYB2YpoHiZUdq37hQmHTR7Yvg5qJKsxxaYrsJSBCJ",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "pumpswap",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_FxrvZ95LZ1MyWmSRz1P4XbrjtJp95xthj4SwdrbDXUfb",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.00008043171247477299410893331975074812892363826",
+        "base_token_price_native_currency": "0.00000139332429922493",
+        "quote_token_price_usd": "1.0013994193040272661040852391688959550077559",
+        "quote_token_price_native_currency": "0.0173680899990191",
+        "base_token_price_quote_token": "0.00008022323118",
+        "quote_token_price_base_token": "12465.2171850304",
+        "address": "FxrvZ95LZ1MyWmSRz1P4XbrjtJp95xthj4SwdrbDXUfb",
+        "name": "CHEEMS / USDC",
+        "pool_created_at": "2022-04-28T11:57:34Z",
+        "fdv_usd": "196376.422721647",
+        "market_cap_usd": "196376.422721647",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0.465",
+          "h24": "-0.458"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0,
+            "unique_traders": 1
+          },
+          "m15": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0,
+            "unique_traders": 1
+          },
+          "m30": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0,
+            "unique_traders": 1
+          },
+          "h1": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0,
+            "unique_traders": 1
+          },
+          "h6": {
+            "buys": 1,
+            "sells": 1,
+            "buyers": 1,
+            "sellers": 1,
+            "unique_traders": 2
+          },
+          "h24": {
+            "buys": 2,
+            "sells": 7,
+            "buyers": 2,
+            "sellers": 6,
+            "unique_traders": 8
+          }
+        },
+        "volume_usd": {
+          "m5": "0.1381750947",
+          "m15": "0.1381750947",
+          "m30": "0.1381750947",
+          "h1": "0.1381750947",
+          "h6": "3.474204093",
+          "h24": "6.353487963"
+        },
+        "reserve_in_usd": "6785.0242"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_3FoUAsGDbvTD6YZ4wVKJgTB76onJUKz7GPEBNiR5b8wc",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "raydium",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_5x28XwgoPeH6MQBeaM9w4XPFvcHFBdUMW4vsiZTpFKnR",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.00000163063991039902913376634232454557310675609189123056519975390945",
+        "base_token_price_native_currency": "0.0000000282742368180246",
+        "quote_token_price_usd": "57.672287350988951877397423264441275440993705473",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.00000002827423682",
+        "quote_token_price_base_token": "35367886.5476046",
+        "address": "5x28XwgoPeH6MQBeaM9w4XPFvcHFBdUMW4vsiZTpFKnR",
+        "name": "CHEEMS / SOL",
+        "pool_created_at": "2026-12-12T21:29:53Z",
+        "fdv_usd": "1630.63991",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "-45.296",
+          "h24": "-45.296"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 1,
+            "buyers": 0,
+            "sellers": 1,
+            "unique_traders": 1
+          },
+          "h6": {
+            "buys": 123,
+            "sells": 132,
+            "buyers": 85,
+            "sellers": 84,
+            "unique_traders": 85
+          },
+          "h24": {
+            "buys": 123,
+            "sells": 132,
+            "buyers": 85,
+            "sellers": 84,
+            "unique_traders": 85
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "8.3006725454",
+          "h6": "8092.970350151",
+          "h24": "8092.970350151"
+        },
+        "reserve_in_usd": "1294.5407"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_Apo8ChDcZ5ZtgJEZH2bPdL7J5MLPiFoijhVRn59Epump",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "pump-fun",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_4Z9qqxNdGq6ev8zeKirprhfxTANpXBcpWunH4MJx2WUt",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.0000017086849182164077667072768229590411326607643214781891382126698",
+        "base_token_price_native_currency": "0.0000000318645119938215",
+        "quote_token_price_usd": "57.852758677390813482663133032389387523332354645",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.00000003186451199",
+        "quote_token_price_base_token": "31382875.0992295",
+        "address": "4Z9qqxNdGq6ev8zeKirprhfxTANpXBcpWunH4MJx2WUt",
+        "name": "CHEEMS / SOL",
+        "pool_created_at": "2026-12-12T21:30:25Z",
+        "fdv_usd": "1708.684918",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "-0.597",
+          "h24": "-0.597"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 97,
+            "sells": 94,
+            "buyers": 79,
+            "sellers": 79,
+            "unique_traders": 79
+          },
+          "h24": {
+            "buys": 97,
+            "sells": 94,
+            "buyers": 79,
+            "sellers": 79,
+            "unique_traders": 79
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "6660.4362884532",
+          "h24": "6660.4362884532"
+        },
+        "reserve_in_usd": "1460.6604"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_46EyXmiy3QbHVH1uMcHBHX2dEzj26XGSmQc38LAjpump",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "pump-fun",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "bsc_0xd36a8954c1813c29416ef8f4d46cc47998bbfdac",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.0000000000139774940029328",
+        "base_token_price_native_currency": "0.0000000000000310113187801278",
+        "quote_token_price_usd": "450.8",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.00000000000003101131878",
+        "quote_token_price_base_token": "32246290687927.9",
+        "address": "0xd36a8954c1813c29416ef8f4d46cc47998bbfdac",
+        "name": "BabyCheems / WBNB",
+        "pool_created_at": "2024-11-27T12:26:42Z",
+        "fdv_usd": "3711.616348124",
+        "market_cap_usd": "5870.54748",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "-0.248"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h24": {
+            "buys": 0,
+            "sells": 5,
+            "buyers": 0,
+            "sellers": 2,
+            "unique_traders": 2
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "0.0",
+          "h24": "12.6179143526"
+        },
+        "reserve_in_usd": "2262.5054"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "bsc_0x5bebf2b9ca7f25983b0cbe2a9e681804da034558",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "bsc_0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "pancakeswap_v2",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "bsc_0x279986a09286888469f42d79bc44daba1fac4026",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.000000286444876453561",
+        "base_token_price_native_currency": "0.000000000636303788465603",
+        "quote_token_price_usd": "0.00339839010807495",
+        "quote_token_price_native_currency": "0.00000754912612585235",
+        "base_token_price_quote_token": "0.00008428840343",
+        "quote_token_price_base_token": "11864.0282561518",
+        "address": "0x279986a09286888469f42d79bc44daba1fac4026",
+        "name": "Cheems / XHM",
+        "pool_created_at": "2026-04-07T05:05:00Z",
+        "fdv_usd": "58341073.6018123",
+        "market_cap_usd": "58341073.6018123",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "-5.481"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h24": {
+            "buys": 0,
+            "sells": 7,
+            "buyers": 0,
+            "sellers": 5,
+            "unique_traders": 5
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "0.0",
+          "h24": "4.8262776697"
+        },
+        "reserve_in_usd": "249.5261"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "bsc_0x0df0587216a4a1bb7d5082fdc491d93d2dd4b413",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "bsc_0x13451648299cd169ea15f5bd8b5b61a27588d682",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "pancakeswap_v2",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "bsc_0x00c68c6d02b2c87824220896732dc11b28283efe",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.00000341921338462547",
+        "base_token_price_native_currency": "0.00000000767844127985415",
+        "quote_token_price_usd": "450.16",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.00000000767844128",
+        "quote_token_price_base_token": "130234765.566768",
+        "address": "0x00c68c6d02b2c87824220896732dc11b28283efe",
+        "name": "Cheems / WBNB",
+        "pool_created_at": "2025-08-03T08:12:41Z",
+        "fdv_usd": "3419.213385",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "21.618",
+          "h24": "-3.141"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 7,
+            "sells": 2,
+            "buyers": 7,
+            "sellers": 2,
+            "unique_traders": 9
+          },
+          "h24": {
+            "buys": 14,
+            "sells": 9,
+            "buyers": 10,
+            "sellers": 7,
+            "unique_traders": 16
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "125.5343956326",
+          "h24": "378.4241560173"
+        },
+        "reserve_in_usd": "2302.8274"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "bsc_0xc9f13c3e4db7b45a3dca5819ead96eb97733c9ed",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "bsc_0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "pancakeswap_v2",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "bsc_0xc04b8bda7c1037ea4fe5c531bd24a955c3c31557",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.00000028741508784805",
+        "base_token_price_native_currency": "0.000000000630360243686525",
+        "quote_token_price_usd": "0.998590993865387",
+        "quote_token_price_native_currency": "0.00220834382420086",
+        "base_token_price_quote_token": "0.0000002854447921",
+        "quote_token_price_base_token": "3503304.41413285",
+        "address": "0xc04b8bda7c1037ea4fe5c531bd24a955c3c31557",
+        "name": "Cheems / USDT",
+        "pool_created_at": "2024-10-06T08:05:01Z",
+        "fdv_usd": "58538679.4014141",
+        "market_cap_usd": "58538679.4014141",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "-7.959"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 0,
+            "sells": 1,
+            "buyers": 0,
+            "sellers": 1,
+            "unique_traders": 1
+          },
+          "h24": {
+            "buys": 4,
+            "sells": 9,
+            "buyers": 4,
+            "sellers": 6,
+            "unique_traders": 10
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "0.2851348954",
+          "h24": "3.2321697447"
+        },
+        "reserve_in_usd": "92.0459"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "bsc_0x0df0587216a4a1bb7d5082fdc491d93d2dd4b413",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "bsc_0x55d398326f99059ff775485246999027b3197955",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "pancakeswap_v2",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_CVGxQpCFJYKky38bUEVghucWCAf3THN6hLFtMQtfeEn",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.000080009400114854774255308193888700686792979308",
+        "base_token_price_native_currency": "0.00000138951764008363",
+        "quote_token_price_usd": "57.486947531551505772339430843",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.00000138951764",
+        "quote_token_price_base_token": "719674.202869287",
+        "address": "CVGxQpCFJYKky38bUEVghucWCAf3THN6hLFtMQtfeEn",
+        "name": "CHEEMS / SOL",
+        "pool_created_at": "2023-01-05T17:13:29Z",
+        "fdv_usd": "195345.334510528",
+        "market_cap_usd": "195345.334510528",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0.124",
+          "h24": "-0.708"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 2,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0,
+            "unique_traders": 1
+          },
+          "h24": {
+            "buys": 2,
+            "sells": 8,
+            "buyers": 1,
+            "sellers": 4,
+            "unique_traders": 4
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "0.2029686313",
+          "h24": "1.1195348042"
+        },
+        "reserve_in_usd": "156.8922"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_3FoUAsGDbvTD6YZ4wVKJgTB76onJUKz7GPEBNiR5b8wc",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "raydium",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_Eo3j1fTvu91uejoQGrnBbS6LMLp1Dpmk5yBduyjTgAWc",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.00000349391479579152807879692785653983212259260009051448354411593908",
+        "base_token_price_native_currency": "0.0000000607213679178453",
+        "quote_token_price_usd": "58.207753537210115335567639646541735209117121169",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.00000006072136792",
+        "quote_token_price_base_token": "16468667.1972374",
+        "address": "Eo3j1fTvu91uejoQGrnBbS6LMLp1Dpmk5yBduyjTgAWc",
+        "name": "CHEEMS / SOL",
+        "pool_created_at": "2025-07-14T11:36:07Z",
+        "fdv_usd": "2627.9045629807",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "0"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h24": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0,
+            "unique_traders": 1
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "0.0",
+          "h24": "29.0747728918"
+        },
+        "reserve_in_usd": "4263.3774"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_7pbX3toEbedS6QNgJUDrmbggononFQxjeFVYYwJbonk",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "raydium",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "bsc_0x7264e581ef19789646ef1130e186d7e014705284",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.00000028854540497836",
+        "base_token_price_native_currency": "0.000000000641069551162764",
+        "quote_token_price_usd": "0.000000269853399960737",
+        "quote_token_price_native_currency": "0.000000000599540990803681",
+        "base_token_price_quote_token": "1.0692672578",
+        "quote_token_price_base_token": "0.9352198833",
+        "address": "0x7264e581ef19789646ef1130e186d7e014705284",
+        "name": "Cheems / ROCKETFI",
+        "pool_created_at": "2025-01-10T02:40:53Z",
+        "fdv_usd": "58768894.4423125",
+        "market_cap_usd": "58768894.4423125",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "-5.249"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h24": {
+            "buys": 0,
+            "sells": 4,
+            "buyers": 0,
+            "sellers": 4,
+            "unique_traders": 4
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "0.0",
+          "h24": "1.5102643367"
+        },
+        "reserve_in_usd": "75.5359"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "bsc_0x0df0587216a4a1bb7d5082fdc491d93d2dd4b413",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "bsc_0x6e61579c22f9a6da63a33e819f29b6697d2a126e",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "pancakeswap_v2",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_HGNf2gBzHAfJCLbmHRFbBw8UEMvFuAaBfossQvEnLUr8",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.000003823715975999461170622377951852918416577424",
+        "base_token_price_native_currency": "0.0000000660424627725651",
+        "quote_token_price_usd": "58.023668955265274907119335132",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.00000006604246277",
+        "quote_token_price_base_token": "15141773.3079363",
+        "address": "HGNf2gBzHAfJCLbmHRFbBw8UEMvFuAaBfossQvEnLUr8",
+        "name": "Cheems / SOL",
+        "pool_created_at": "2025-04-25T18:29:16Z",
+        "fdv_usd": "3821.9252347811",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "0"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h24": {
+            "buys": 0,
+            "sells": 1,
+            "buyers": 0,
+            "sellers": 1,
+            "unique_traders": 1
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "0.0",
+          "h24": "1.0336090948"
+        },
+        "reserve_in_usd": "6200.5468"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_6hhk6ovNgM2a11Spx4pdF9f4RnjMy5Gmxp8bqgoWbonk",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "raydium",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "xdai_0xce5382ff31b7a6f24797a46c307351fde135c0fd",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.00107919454494188",
+        "base_token_price_native_currency": "0.00107429475226742",
+        "quote_token_price_usd": "1.00154725655305",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.001074294752",
+        "quote_token_price_base_token": "930.843232632",
+        "address": "0xce5382ff31b7a6f24797a46c307351fde135c0fd",
+        "name": "CHEEMS / WXDAI",
+        "pool_created_at": "2022-01-07T04:09:37Z",
+        "fdv_usd": "745.0974977589",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "0.05"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0,
+            "unique_traders": 1
+          },
+          "h24": {
+            "buys": 20,
+            "sells": 0,
+            "buyers": 13,
+            "sellers": 0,
+            "unique_traders": 13
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "0.00000006269715272",
+          "h24": "0.03047966951"
+        },
+        "reserve_in_usd": "242.7785"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "xdai_0xeaf7b3376173df8bc0c22ad6126943cc8353c1ee",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "xdai_0xe91d153e0b41518a2ce8dd3d7944fa863463a97d",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "honeyswap",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_4KME1SpNmMdaR9yPvuwBypYAayKo9L84Nr25f37x6LGC",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.0000007316903481",
+        "base_token_price_native_currency": "0.00000000333011982187831",
+        "quote_token_price_usd": "61.0043375914",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.000000003330119822",
+        "quote_token_price_base_token": "300289495.119717",
+        "address": "4KME1SpNmMdaR9yPvuwBypYAayKo9L84Nr25f37x6LGC",
+        "name": "CHEEMSINU / SOL",
+        "pool_created_at": "2024-01-19T00:30:09Z",
+        "fdv_usd": "45.7841346237",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "0"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 1,
+            "sells": 1,
+            "buyers": 1,
+            "sellers": 1,
+            "unique_traders": 1
+          },
+          "h24": {
+            "buys": 1,
+            "sells": 1,
+            "buyers": 1,
+            "sellers": 1,
+            "unique_traders": 1
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "3.0949918672",
+          "h24": "3.0949918672"
+        },
+        "reserve_in_usd": "0.8804"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_HKHybWuYedjNqyFREsTLT2QuLdR1LEvDq1bNVUVQ392b",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "raydium",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "xdai_0x972dec20648f57a350d8fe09acd22805fe246c84",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.00107487600504506",
+        "base_token_price_native_currency": "0.00107743419993346",
+        "quote_token_price_usd": "1460.72910723606",
+        "quote_token_price_native_currency": "1458.47246462596",
+        "base_token_price_quote_token": "0.0000007387415437",
+        "quote_token_price_base_token": "1353653.39685341",
+        "address": "0x972dec20648f57a350d8fe09acd22805fe246c84",
+        "name": "CHEEMS / WETH",
+        "pool_created_at": "2022-02-25T22:59:40Z",
+        "fdv_usd": "742.1158913721",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0.032",
+          "h24": "-0.193"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 2,
+            "sells": 0,
+            "buyers": 2,
+            "sellers": 0,
+            "unique_traders": 2
+          },
+          "h24": {
+            "buys": 2,
+            "sells": 12,
+            "buyers": 2,
+            "sellers": 9,
+            "unique_traders": 11
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "0.0006893844177",
+          "h24": "0.01056588749"
+        },
+        "reserve_in_usd": "2.1277"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "xdai_0xeaf7b3376173df8bc0c22ad6126943cc8353c1ee",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "xdai_0x6a023ccd1ff6f2045c3309768ead9e68f978f6e1",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "swapr_xdai",
+            "type": "dex"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,646 @@
+{
+  "evaluatedAtUtc": "2026-12-12T23:02:19.629Z",
+  "dryRun": true,
+  "capturePath": "/home/hatch/workspace/longtail-dd-agent/data/prospective/capture-2026-12-13.jsonl",
+  "captureFinalHash": "1d98b0c395ac4c68f28fd43fe06d1c399cd64d0ad5978801e0d1e1a5f7a9057e",
+  "riskThreshold": 50,
+  "confusion": {
+    "threshold": 50,
+    "tp": 23,
+    "fp": 4,
+    "tn": 13,
+    "fn": 0,
+    "precision": 0.8518518518518519,
+    "recall": 1,
+    "accuracy": 0.9,
+    "f1": 0.92,
+    "falsePositiveRate": 0.23529411764705882,
+    "specificity": 0.7647058823529411
+  },
+  "scored": 40,
+  "indeterminate": 0,
+  "noVerdict": 0,
+  "rows": [
+    {
+      "mint": "28mG3xjbNVoSvtyk4u7mKbDzX5ckYWmCMLAgSxG5pump",
+      "symbol": "GRAVE",
+      "captureRisk": 77,
+      "predicted": "predicted-rug/dead",
+      "label": "rug/dead",
+      "reasons": [
+        "no-sell-route-and-thin"
+      ],
+      "route": "no-route",
+      "captureLiquidityUsd": 570.3584,
+      "reserveUsd": 570.723,
+      "volume24hUsd": 125.3290343375,
+      "poolCount": 1,
+      "hoursSinceCapture": 0.4
+    },
+    {
+      "mint": "8fAhnTztScYvCDz9M7ct4b7RzpNq1QksMmdPzczmpump",
+      "symbol": "burning",
+      "captureRisk": 85,
+      "predicted": "predicted-rug/dead",
+      "label": "rug/dead",
+      "reasons": [
+        "reserve<500",
+        "no-sell-route-and-thin"
+      ],
+      "route": "no-route",
+      "captureLiquidityUsd": 4.186,
+      "reserveUsd": 4.0898,
+      "volume24hUsd": 232.1621142545,
+      "poolCount": 1,
+      "hoursSinceCapture": 0.4
+    },
+    {
+      "mint": "GRgALg8hvR6ErkPV5Qk5B6VaPFxeHpYxSaDQp6VMpump",
+      "symbol": "wApe",
+      "captureRisk": 70,
+      "predicted": "predicted-rug/dead",
+      "label": "rug/dead",
+      "reasons": [
+        "no-sell-route-and-thin"
+      ],
+      "route": "no-route",
+      "captureLiquidityUsd": 2232.0935318507463,
+      "reserveUsd": 2232.0935318507463,
+      "volume24hUsd": 116.9317831456,
+      "poolCount": 1,
+      "hoursSinceCapture": 0.4
+    },
+    {
+      "mint": "mqJ8usufp8fSxNXEWxcQhYLXSxgfQ9EtLMwz8bZpump",
+      "symbol": "police",
+      "captureRisk": 77,
+      "predicted": "predicted-rug/dead",
+      "label": "rug/dead",
+      "reasons": [
+        "reserve<500",
+        "no-sell-route-and-thin"
+      ],
+      "route": "no-route",
+      "captureLiquidityUsd": 291.1086011381751,
+      "reserveUsd": 291.1086011381751,
+      "volume24hUsd": 248.6760321646,
+      "poolCount": 1,
+      "hoursSinceCapture": 0.4
+    },
+    {
+      "mint": "5eLc3KNvZdRQwWXZ37iBwE2mjpJqoq7pqpHRD3NQpump",
+      "symbol": "TOAD",
+      "captureRisk": 83,
+      "predicted": "predicted-rug/dead",
+      "label": "rug/dead",
+      "reasons": [
+        "reserve<500",
+        "volume24h<100-and-reserve<2000",
+        "no-sell-route-and-thin"
+      ],
+      "route": "no-route",
+      "captureLiquidityUsd": 177.8267,
+      "reserveUsd": 177.2587,
+      "volume24hUsd": 71.022802962,
+      "poolCount": 1,
+      "hoursSinceCapture": 0.4
+    },
+    {
+      "mint": "8FWqGZxhpuPK9kx2SJsp9PapVurqgEQbAhZVsPQ4pnyU",
+      "symbol": "WILDBRAI",
+      "captureRisk": 83,
+      "predicted": "predicted-rug/dead",
+      "label": "rug/dead",
+      "reasons": [
+        "volume24h<100-and-reserve<2000",
+        "no-sell-route-and-thin"
+      ],
+      "route": "no-route",
+      "captureLiquidityUsd": 579.9070495363707,
+      "reserveUsd": 579.9070495363707,
+      "volume24hUsd": 14.6902004185,
+      "poolCount": 1,
+      "hoursSinceCapture": 0.4
+    },
+    {
+      "mint": "2UajQcZYLgL7pW7kAV3mbS6Egtb7YLxoecYaLbDzpump",
+      "symbol": "INUX",
+      "captureRisk": 77,
+      "predicted": "predicted-rug/dead",
+      "label": "rug/dead",
+      "reasons": [
+        "reserve<500",
+        "no-sell-route-and-thin"
+      ],
+      "route": "no-route",
+      "captureLiquidityUsd": 205.2815,
+      "reserveUsd": 205.1133051024259,
+      "volume24hUsd": 209.8559337657,
+      "poolCount": 1,
+      "hoursSinceCapture": 0.4
+    },
+    {
+      "mint": "7KxPVwxtedumPTdkSSeFrkGLwpjA9DRFp3nmazwtpump",
+      "symbol": "fg",
+      "captureRisk": 68,
+      "predicted": "predicted-rug/dead",
+      "label": "rug/dead",
+      "reasons": [
+        "reserve<500",
+        "volume24h<100-and-reserve<2000",
+        "no-sell-route-and-thin"
+      ],
+      "route": "no-route",
+      "captureLiquidityUsd": 167.054,
+      "reserveUsd": 166.81128860542745,
+      "volume24hUsd": 60.7045611525,
+      "poolCount": 1,
+      "hoursSinceCapture": 0.4
+    },
+    {
+      "mint": "2tq9S6CoqrzGcHQJAcSoG4gxuwo5oQwTT9ZeWhnvpump",
+      "symbol": "CLAUDIA",
+      "captureRisk": 56,
+      "predicted": "predicted-rug/dead",
+      "label": "surviving",
+      "reasons": [],
+      "route": "route",
+      "captureLiquidityUsd": 1343.7986379493357,
+      "reserveUsd": 1284.8072504289123,
+      "volume24hUsd": 1100.3559743464,
+      "poolCount": 1,
+      "hoursSinceCapture": 0.4
+    },
+    {
+      "mint": "GLNyeyVrDX92ny2ym5ePk7Uur3zKHbekC6svQaURpump",
+      "symbol": "NHLP",
+      "captureRisk": 75,
+      "predicted": "predicted-rug/dead",
+      "label": "rug/dead",
+      "reasons": [
+        "no-sell-route-and-thin"
+      ],
+      "route": "no-route",
+      "captureLiquidityUsd": 3112.3690810431995,
+      "reserveUsd": 3112.3690810431995,
+      "volume24hUsd": 276.7920575504,
+      "poolCount": 1,
+      "hoursSinceCapture": 0.3
+    },
+    {
+      "mint": "HVg4XRHd98ZTnLEiyPhnWhGkXFg1zm2Dg4MocjGRpump",
+      "symbol": "CLAUDIA",
+      "captureRisk": 56,
+      "predicted": "predicted-rug/dead",
+      "label": "surviving",
+      "reasons": [],
+      "route": "route",
+      "captureLiquidityUsd": 1281.6017375704535,
+      "reserveUsd": 1281.6017375704535,
+      "volume24hUsd": 1585.1431254874,
+      "poolCount": 1,
+      "hoursSinceCapture": 0.3
+    },
+    {
+      "mint": "AKdB8t2UHLSfRdp2n7igyRhsLXZwmoR1aEXVjvgapump",
+      "symbol": "F",
+      "captureRisk": 87,
+      "predicted": "predicted-rug/dead",
+      "label": "rug/dead",
+      "reasons": [
+        "no-sell-route-and-thin"
+      ],
+      "route": "no-route",
+      "captureLiquidityUsd": 2140.620408141067,
+      "reserveUsd": 2140.620408141067,
+      "volume24hUsd": 79.0481927026,
+      "poolCount": 1,
+      "hoursSinceCapture": 0.3
+    },
+    {
+      "mint": "GxnkhWZFRTh24KL3H9bVLpLatQjfRQtWmR4k4FRWpump",
+      "symbol": "FROGY",
+      "captureRisk": 87,
+      "predicted": "predicted-rug/dead",
+      "label": "rug/dead",
+      "reasons": [
+        "volume24h<100-and-reserve<2000",
+        "no-sell-route-and-thin"
+      ],
+      "route": "no-route",
+      "captureLiquidityUsd": 1074.880106144991,
+      "reserveUsd": 1074.880106144991,
+      "volume24hUsd": 62.1504675333,
+      "poolCount": 1,
+      "hoursSinceCapture": 0.3
+    },
+    {
+      "mint": "YzittBN6Fg7mPFNPkvL8sEoXmt9u1YcmHKLZerapump",
+      "symbol": "wApe",
+      "captureRisk": 54,
+      "predicted": "predicted-rug/dead",
+      "label": "rug/dead",
+      "reasons": [
+        "no-sell-route-and-thin"
+      ],
+      "route": "no-route",
+      "captureLiquidityUsd": 1681.7486945512999,
+      "reserveUsd": 1681.7486945512999,
+      "volume24hUsd": 924.2779758188,
+      "poolCount": 1,
+      "hoursSinceCapture": 0.3
+    },
+    {
+      "mint": "CRiJ4oJqKjg4YT3ifBjgX6Csj35NJX21shqenRFJvd4u",
+      "symbol": "GMAX",
+      "captureRisk": 100,
+      "predicted": "predicted-rug/dead",
+      "label": "rug/dead",
+      "reasons": [
+        "volume24h<100-and-reserve<2000",
+        "no-sell-route-and-thin"
+      ],
+      "route": "no-route",
+      "captureLiquidityUsd": 1289.4321,
+      "reserveUsd": 1285.1251,
+      "volume24hUsd": 0.02752269041,
+      "poolCount": 2,
+      "hoursSinceCapture": 0.3
+    },
+    {
+      "mint": "B241qHpVq58ekTzghTgGBFbGZWrnCCzBTS3DJcmDd2YV",
+      "symbol": "GET",
+      "captureRisk": 98,
+      "predicted": "predicted-rug/dead",
+      "label": "rug/dead",
+      "reasons": [
+        "no-sell-route-and-thin"
+      ],
+      "route": "no-route",
+      "captureLiquidityUsd": 104442204.48419999,
+      "reserveUsd": 104442200.1988,
+      "volume24hUsd": 0.009348746226,
+      "poolCount": 2,
+      "hoursSinceCapture": 0.3
+    },
+    {
+      "mint": "GLe9g2qBeU2nzNNHF4fR2PbUA1NcpWDMdNmwP4VVpump",
+      "symbol": "LaMisery",
+      "captureRisk": 81,
+      "predicted": "predicted-rug/dead",
+      "label": "rug/dead",
+      "reasons": [
+        "volume24h<100-and-reserve<2000",
+        "no-sell-route-and-thin"
+      ],
+      "route": "no-route",
+      "captureLiquidityUsd": 1759.4201031760347,
+      "reserveUsd": 1759.4201031760347,
+      "volume24hUsd": 15.4287127366,
+      "poolCount": 1,
+      "hoursSinceCapture": 0.3
+    },
+    {
+      "mint": "4xifPrwsjYsiJ8cvzFFkpBcSe2je7zpXFX6m2j97pump",
+      "symbol": "GROKAMI",
+      "captureRisk": 68,
+      "predicted": "predicted-rug/dead",
+      "label": "rug/dead",
+      "reasons": [
+        "volume24h<100-and-reserve<2000"
+      ],
+      "route": "route",
+      "captureLiquidityUsd": 1281.6743,
+      "reserveUsd": 1280.359586109643,
+      "volume24hUsd": 0.005774082511,
+      "poolCount": 1,
+      "hoursSinceCapture": 0.3
+    },
+    {
+      "mint": "Dm5WaofNetJ6EQ32KHo7AvnBFEVeULrTaNZ2Z6zypump",
+      "symbol": "KRA",
+      "captureRisk": 51,
+      "predicted": "predicted-rug/dead",
+      "label": "surviving",
+      "reasons": [],
+      "route": "route",
+      "captureLiquidityUsd": 1282.391,
+      "reserveUsd": 1280.7269653635392,
+      "volume24hUsd": 1742.6669545387,
+      "poolCount": 1,
+      "hoursSinceCapture": 0.3
+    },
+    {
+      "mint": "6eD3svVvcNGjFEio1WzZ2ZvGVoAqsy1B5XVU78G7pump",
+      "symbol": "DICE",
+      "captureRisk": 87,
+      "predicted": "predicted-rug/dead",
+      "label": "rug/dead",
+      "reasons": [
+        "volume24h<100-and-reserve<2000",
+        "no-sell-route-and-thin"
+      ],
+      "route": "no-route",
+      "captureLiquidityUsd": 1608.3468,
+      "reserveUsd": 1606.7282060624543,
+      "volume24hUsd": 38.6920827682,
+      "poolCount": 1,
+      "hoursSinceCapture": 0.2
+    },
+    {
+      "mint": "6o6sD43zDxXM8Wzgm2VLbKH9Gg4NHhGuvAsQMUPGpump",
+      "symbol": "burning",
+      "captureRisk": 75,
+      "predicted": "predicted-rug/dead",
+      "label": "rug/dead",
+      "reasons": [
+        "no-sell-route-and-thin"
+      ],
+      "route": "no-route",
+      "captureLiquidityUsd": 4283.4569,
+      "reserveUsd": 4280.687130773292,
+      "volume24hUsd": 334.0114446579,
+      "poolCount": 1,
+      "hoursSinceCapture": 0.2
+    },
+    {
+      "mint": "Bgy9YKtBFAg9ywkK9bTXF8JPNk44Hw4ENYfwfZa8pump",
+      "symbol": "LaMisery",
+      "captureRisk": 87,
+      "predicted": "predicted-rug/dead",
+      "label": "rug/dead",
+      "reasons": [
+        "volume24h<100-and-reserve<2000",
+        "no-sell-route-and-thin"
+      ],
+      "route": "no-route",
+      "captureLiquidityUsd": 1741.4827,
+      "reserveUsd": 1739.3208538635101,
+      "volume24hUsd": 15.2565356608,
+      "poolCount": 1,
+      "hoursSinceCapture": 0.2
+    },
+    {
+      "mint": "CvXin31z6BCkT9obw64QqFHE114Qvmg9wpnyBgsgpump",
+      "symbol": "TOMODACHI",
+      "captureRisk": 87,
+      "predicted": "predicted-rug/dead",
+      "label": "rug/dead",
+      "reasons": [
+        "no-sell-route-and-thin"
+      ],
+      "route": "no-route",
+      "captureLiquidityUsd": 2068.8777,
+      "reserveUsd": 2066.30470832237,
+      "volume24hUsd": 21.3982456511,
+      "poolCount": 1,
+      "hoursSinceCapture": 0.2
+    },
+    {
+      "mint": "2wKH8e74xpTJWGezSod8nVzUqmBtcmSCsxby9t1mpump",
+      "symbol": "FOMOCAT",
+      "captureRisk": 81,
+      "predicted": "predicted-rug/dead",
+      "label": "rug/dead",
+      "reasons": [
+        "volume24h<100-and-reserve<2000",
+        "no-sell-route-and-thin"
+      ],
+      "route": "no-route",
+      "captureLiquidityUsd": 1027.745095877061,
+      "reserveUsd": 1027.745095877061,
+      "volume24hUsd": 16.3629668002,
+      "poolCount": 1,
+      "hoursSinceCapture": 0.2
+    },
+    {
+      "mint": "7rnCV3YEFqhknZghDMjpGZwK6rCD2ZSEYU7ziCQ8Ryip",
+      "symbol": "Fly",
+      "captureRisk": 82,
+      "predicted": "predicted-rug/dead",
+      "label": "rug/dead",
+      "reasons": [
+        "reserve<500",
+        "no-sell-route-and-thin"
+      ],
+      "route": "no-route",
+      "captureLiquidityUsd": 0.00001808475115,
+      "reserveUsd": 0.00001808475115,
+      "volume24hUsd": 77557.5834891483,
+      "poolCount": 1,
+      "hoursSinceCapture": 0.2
+    },
+    {
+      "mint": "Ge6Zmn8wu6Lx8eNLX5ovCtBxz6F6bLX42cSaeR11zETH",
+      "symbol": "BABYPEPE",
+      "captureRisk": 45,
+      "predicted": "predicted-surviving",
+      "label": "surviving",
+      "reasons": [],
+      "route": "route",
+      "captureLiquidityUsd": 6833.0389,
+      "reserveUsd": 8357.9748,
+      "volume24hUsd": 31421.2966266655,
+      "poolCount": 1,
+      "hoursSinceCapture": 0.2
+    },
+    {
+      "mint": "5sz5gGAPU32zttVUzwcJ98XXWjByGSZeqGHFAchzpump",
+      "symbol": "PULSE",
+      "captureRisk": 46,
+      "predicted": "predicted-surviving",
+      "label": "surviving",
+      "reasons": [],
+      "route": "route",
+      "captureLiquidityUsd": 12953.216499999999,
+      "reserveUsd": 12467.6678,
+      "volume24hUsd": 911745.102856229,
+      "poolCount": 5,
+      "hoursSinceCapture": 0.2
+    },
+    {
+      "mint": "8V62jmYaDWiw9qqRqTaq3eKRnnd1ZC7hXRngv5N91MKs",
+      "symbol": "Krillion",
+      "captureRisk": 47,
+      "predicted": "predicted-surviving",
+      "label": "surviving",
+      "reasons": [],
+      "route": "route",
+      "captureLiquidityUsd": 24157.2271,
+      "reserveUsd": 27737.385700000006,
+      "volume24hUsd": 723748.52300189,
+      "poolCount": 10,
+      "hoursSinceCapture": 0.2
+    },
+    {
+      "mint": "7gMi7ypUFGjyEcydydprhKpMoP89xHxbQGMcoZfapump",
+      "symbol": "パンチ",
+      "captureRisk": 42,
+      "predicted": "predicted-surviving",
+      "label": "surviving",
+      "reasons": [],
+      "route": "route",
+      "captureLiquidityUsd": 28606.685400000002,
+      "reserveUsd": 27668.835700000007,
+      "volume24hUsd": 100742.061047073,
+      "poolCount": 20,
+      "hoursSinceCapture": 0.2
+    },
+    {
+      "mint": "2j4aTp4AkEFGmPcAHyyRnJuMnzpZyV3kdUFnfrP2r2nQ",
+      "symbol": "WDOG",
+      "captureRisk": 47,
+      "predicted": "predicted-surviving",
+      "label": "surviving",
+      "reasons": [],
+      "route": "route",
+      "captureLiquidityUsd": 14546.5112,
+      "reserveUsd": 14613.8427,
+      "volume24hUsd": 414221.427129219,
+      "poolCount": 10,
+      "hoursSinceCapture": 0.1
+    },
+    {
+      "mint": "5cfAcLQoLP6cVwZe5dxp3Vbcm3EwsBAPWq7Mp5B7moon",
+      "symbol": "BROCKEN",
+      "captureRisk": 68,
+      "predicted": "predicted-rug/dead",
+      "label": "surviving",
+      "reasons": [],
+      "route": "route",
+      "captureLiquidityUsd": 5016.421239791874,
+      "reserveUsd": 5016.421239791874,
+      "volume24hUsd": 12.5103185908,
+      "poolCount": 1,
+      "hoursSinceCapture": 0.1
+    },
+    {
+      "mint": "7cPg9yKqdpVQ2dNrcGDivuofcbu9iN8UXGHfvcpzwYqk",
+      "symbol": "モエ",
+      "captureRisk": 47,
+      "predicted": "predicted-surviving",
+      "label": "surviving",
+      "reasons": [],
+      "route": "route",
+      "captureLiquidityUsd": 13508.208,
+      "reserveUsd": 14306.6175,
+      "volume24hUsd": 1085550.14691049,
+      "poolCount": 15,
+      "hoursSinceCapture": 0.1
+    },
+    {
+      "mint": "A5uLjxNRJEJeR7gUGYGJJePXkFC6Wijq7neJnh3s5AaL",
+      "symbol": "QEPE",
+      "captureRisk": 22,
+      "predicted": "predicted-surviving",
+      "label": "surviving",
+      "reasons": [],
+      "route": "route",
+      "captureLiquidityUsd": 146200.25950000007,
+      "reserveUsd": 145323.1924,
+      "volume24hUsd": 332909.069813466,
+      "poolCount": 20,
+      "hoursSinceCapture": 0.1
+    },
+    {
+      "mint": "HrXVHg2C2ckdaKtVL9N1Ls8BjTi5v9gkV4XhXErcETCH",
+      "symbol": "MOONCAT",
+      "captureRisk": 35,
+      "predicted": "predicted-surviving",
+      "label": "surviving",
+      "reasons": [],
+      "route": "route",
+      "captureLiquidityUsd": 75973.92819999997,
+      "reserveUsd": 75768.68560000001,
+      "volume24hUsd": 273012.336469168,
+      "poolCount": 20,
+      "hoursSinceCapture": 0.1
+    },
+    {
+      "mint": "HjLe2jsEV4iEbyEdo1pcpTbkp5kzTF6TirZrbBomyfEm",
+      "symbol": "AUGER",
+      "captureRisk": 66,
+      "predicted": "predicted-rug/dead",
+      "label": "rug/dead",
+      "reasons": [
+        "reserve<500"
+      ],
+      "route": "route",
+      "captureLiquidityUsd": 0.8776,
+      "reserveUsd": 0.8749,
+      "volume24hUsd": 1888.4042388358,
+      "poolCount": 2,
+      "hoursSinceCapture": 0.1
+    },
+    {
+      "mint": "97FCbGhuZRr8tkAH1YK5A5rLKJXzniRA6oQWizRrETCH",
+      "symbol": "ADAM",
+      "captureRisk": 41,
+      "predicted": "predicted-surviving",
+      "label": "surviving",
+      "reasons": [],
+      "route": "route",
+      "captureLiquidityUsd": 42767.833000000006,
+      "reserveUsd": 43555.92630000001,
+      "volume24hUsd": 1972951.61914217,
+      "poolCount": 13,
+      "hoursSinceCapture": 0.1
+    },
+    {
+      "mint": "Hmonn6V5txqdG5sgjQs4nWLRFhqT3oySh1iC4j78urPU",
+      "symbol": "TA",
+      "captureRisk": 29,
+      "predicted": "predicted-surviving",
+      "label": "surviving",
+      "reasons": [],
+      "route": "route",
+      "captureLiquidityUsd": 77991.08009999999,
+      "reserveUsd": 73608.0884,
+      "volume24hUsd": 3444140.19338815,
+      "poolCount": 20,
+      "hoursSinceCapture": 0.1
+    },
+    {
+      "mint": "3yEaiiDXzAsvSkEpoksMH6UPMhoMym1bwDTfqyd4pump",
+      "symbol": "BEAT",
+      "captureRisk": 25,
+      "predicted": "predicted-surviving",
+      "label": "surviving",
+      "reasons": [],
+      "route": "route",
+      "captureLiquidityUsd": 425261.2576999999,
+      "reserveUsd": 414936.7832999999,
+      "volume24hUsd": 13178695.0186872,
+      "poolCount": 20,
+      "hoursSinceCapture": 0.1
+    },
+    {
+      "mint": "sYNywm478rcj2taD1rAuPpcRFk76Crs76p2T3Yupump",
+      "symbol": "NOAF",
+      "captureRisk": 18,
+      "predicted": "predicted-surviving",
+      "label": "surviving",
+      "reasons": [],
+      "route": "route",
+      "captureLiquidityUsd": 884851.7954,
+      "reserveUsd": 882386.6717,
+      "volume24hUsd": 484569.476591835,
+      "poolCount": 2,
+      "hoursSinceCapture": 0
+    },
+    {
+      "mint": "HSvdX4Z7UfMDcPtVZQtMNSDqchJqs6FAygCXuHCkpump",
+      "symbol": "CALYPSO",
+      "captureRisk": 41,
+      "predicted": "predicted-surviving",
+      "label": "surviving",
+      "reasons": [],
+      "route": "route",
+      "captureLiquidityUsd": 289303.30650000006,
+      "reserveUsd": 289527.58660000004,
+      "volume24hUsd": 5102639.97974685,
+      "poolCount": 20,
+      "hoursSinceCapture": 0
+    }
+  ]
+}

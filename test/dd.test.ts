@@ -563,14 +563,14 @@ test("error paths: unknown sample token throws; gaps never fabricate", async () 
   assert.ok(r.dataGaps.some((g) => g.section.includes("comparables")));
 });
 
-test("validation backtest: 50 labeled tokens, confusion matrix at threshold 50", async () => {
+test("validation backtest: 100 labeled tokens, confusion matrix at threshold 50", async () => {
   const dir = validationFixturesDir();
   const manifest = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8")) as {
     tokens: Array<{ slug: string; address: string; dir: string; label: string }>;
   };
-  assert.equal(manifest.tokens.length, 50, "labeled set must hold 50 tokens");
-  assert.equal(manifest.tokens.filter((t) => t.label === "established").length, 25);
-  assert.equal(manifest.tokens.filter((t) => t.label === "rug/dead").length, 25);
+  assert.equal(manifest.tokens.length, 100, "labeled set must hold 100 tokens");
+  assert.equal(manifest.tokens.filter((t) => t.label === "established").length, 50);
+  assert.equal(manifest.tokens.filter((t) => t.label === "rug/dead").length, 50);
   const rows: Array<{ label: "established" | "rug/dead"; riskScore: number; slug: string }> = [];
   for (const t of manifest.tokens) {
     const fx = loadFixturesFromDir(join(dir, t.dir));
@@ -580,16 +580,17 @@ test("validation backtest: 50 labeled tokens, confusion matrix at threshold 50",
     rows.push({ label: t.label as "established" | "rug/dead", riskScore: r.risk.score, slug: t.slug });
   }
   const cm = computeConfusion(rows, 50);
-  // Documented result on the recorded set (see README tuning log): at n=50
-  // the surviving-low-liquidity class produces 3 false positives (FIDA,
-  // TNSR, COPE — structurally indistinguishable from dead tokens) and the
-  // 8 false negatives are post-collapse zombies whose present-tense
-  // structure scores below the rug threshold. Precision 100% at n=20 was
-  // an artifact of the missing hard-negative class.
-  assert.equal(cm.tp, 17);
-  assert.equal(cm.fp, 3);
-  assert.equal(cm.fn, 8);
-  assert.equal(cm.tn, 22);
-  assert.equal(cm.precision, 0.85);
-  assert.ok((cm.accuracy ?? 0) >= 0.78);
+  // Documented result on the recorded set (see README tuning log): at n=100
+  // all 9 false positives are the surviving-low-liquidity class (thin
+  // survivors structurally indistinguishable from dead tokens) and 11 of the
+  // 14 false negatives are post-collapse rug/collapsed zombies whose
+  // present-tense structure scores below the rug threshold. Precision 100%
+  // at n=20 was an artifact of the missing hard-negative class; n=50 gave
+  // 85.0% and n=100 gives 80.0% with no scoring-formula changes.
+  assert.equal(cm.tp, 36);
+  assert.equal(cm.fp, 9);
+  assert.equal(cm.fn, 14);
+  assert.equal(cm.tn, 41);
+  assert.equal(cm.precision, 0.8);
+  assert.ok((cm.accuracy ?? 0) >= 0.77);
 });

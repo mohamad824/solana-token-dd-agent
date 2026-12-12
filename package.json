@@ -16,7 +16,10 @@
     "validate": "node scripts/validate.mjs",
     "dataset:check": "node scripts/dataset-check.mjs",
     "backtest": "node scripts/backtest-momentum.mjs",
-    "demo:build": "node scripts/build-demo.mjs"
+    "demo:build": "node scripts/build-demo.mjs",
+    "prospective:capture": "node scripts/capture-prospective.mjs",
+    "prospective:evaluate": "node scripts/evaluate-prospective.mjs",
+    "prospective:verify": "node scripts/evaluate-prospective.mjs --verify-only"
   },
   "engines": {
     "node": ">=20"

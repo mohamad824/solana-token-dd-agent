@@ -1,0 +1,62 @@
+{
+  "status": 200,
+  "body": {
+    "inputMint": "3dgCCb15HMQSA4Pn3Tfii5vRk7aRqTH95LJjxzsG2Mug",
+    "inAmount": "168181937854733",
+    "outputMint": "So11111111111111111111111111111111111111112",
+    "outAmount": "171829949",
+    "otherAmountThreshold": "166675051",
+    "swapMode": "ExactIn",
+    "slippageBps": 300,
+    "platformFee": null,
+    "priceImpactPct": "0.0085389157186615611494464314",
+    "routePlan": [
+      {
+        "swapInfo": {
+          "ammKey": "HbSgCfKD1WyS19gUBbn13oAWFvXtZ8CnfGbr35VVTvB5",
+          "label": "Raydium",
+          "inputMint": "3dgCCb15HMQSA4Pn3Tfii5vRk7aRqTH95LJjxzsG2Mug",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "inAmount": "168181937854733",
+          "outAmount": "9899913",
+          "updateContextSlot": "480778571"
+        },
+        "percent": 100,
+        "bps": null
+      },
+      {
+        "swapInfo": {
+          "ammKey": "CYbD9RaToYMtWKA7QZyoLahnHdWq553Vm62Lh6qWtuxq",
+          "label": "Raydium CLMM",
+          "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "outputMint": "So11111111111111111111111111111111111111112",
+          "inAmount": "9899913",
+          "outAmount": "171829949",
+          "updateContextSlot": "480782146"
+        },
+        "percent": 100,
+        "bps": null
+      }
+    ],
+    "contextSlot": 480782147,
+    "timeTaken": 0.00136283,
+    "swapUsdValue": "9.9048583406486215914686",
+    "mostReliableAmmsQuoteReport": {
+      "info": {
+        "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU": "9902308",
+        "HbSgCfKD1WyS19gUBbn13oAWFvXtZ8CnfGbr35VVTvB5": "9899913",
+        "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "171727311"
+      }
+    },
+    "longtailMarketQuoteReport": null,
+    "useIncurredSlippageForQuoting": null,
+    "useRewards": null,
+    "loadedLongtailToken": false,
+    "instructionVersion": null,
+    "transactionVersion": 0,
+    "additionalIntermediateTokens": [
+      "Ga12mfcSti1x8Q8vVBjZmVvtbRsPq73UoSr3heLYpump",
+      "G74SSWk4qF4BeWfyR53fVZYqdNWo9wH7UR55jF4uuxds"
+    ]
+  }
+}

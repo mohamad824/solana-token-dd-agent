@@ -1,12 +1,20 @@
 # Labeled dataset — definitions, leakage, and the path to 500 (v2, P1)
 
-Current state (verified 2026-12-12): **50 labeled tokens**
-(21 successful, 13 rug/collapsed, 12 dead, 4 surviving-low-liquidity).
-Target: ≥500. Gap: **450**. The 30 tokens added 2026-12-12 each carry a
-media-report or GeckoTerminal `labelSource`; adding the surviving-low-
-liquidity class dropped precision from 100% (n=20) to 85.0% (n=50) —
-the inflation this document predicted, now measured. This document is the contract for closing
-that gap without poisoning the metrics. `npm run dataset:check`
+Current state (verified 2026-12-13): **100 labeled tokens**
+(32 successful, 20 rug/collapsed, 30 dead, 18 surviving-low-liquidity;
+50 established / 50 rug/dead). Target: ≥500. Gap: **400**. The 50 tokens
+added 2026-12-13 (+11 successful, +14 surviving-low-liquidity,
++7 rug/collapsed, +18 dead) each carry a GeckoTerminal `labelSource` with
+mint identity verified against the token name/symbol/CoinGecko id at
+capture; ambiguous candidates (e.g. SLERF, WOJAK, celebrity impersonation
+tokens with no canonical mint, tokens whose mint could not be verified on
+GeckoTerminal) were excluded rather than forced into a class. Expanding
+50→100 with no scoring-formula changes moved precision 85.0%→80.0%,
+recall 68.0%→72.0%, F1 75.6%→75.8%, FPR 12.0%→18.0%, accuracy
+78.0%→77.0% (TP 36 / FP 9 / TN 41 / FN 14 at threshold 50): all 9 false
+positives are surviving-low-liquidity, and 11 of 14 false negatives are
+post-collapse rug/collapsed zombies. This document is the contract for
+closing the remaining gap without poisoning the metrics. `npm run dataset:check`
 enforces the schema (`fixtures/validation/dataset-schema.json`) and
 reports class counts + gap; a token counts toward 500 only when every
 required field is present and its label is verifiable from `labelSource`.
@@ -19,7 +27,7 @@ outcome taxonomy:
 | outcomeClass | Binary label | Definition |
 |---|---|---|
 | `successful` | established | Multi-month/year sustained trading, deep liquidity, identifiable project or durable memecoin market at recording time. |
-| `surviving-low-liquidity` | established | Still trading with a functioning sell route at recording time, but thin liquidity / small market. The hardest negative class — currently **missing** from the set, which inflates precision. |
+| `surviving-low-liquidity` | established | Still trading with a functioning sell route at recording time, but thin liquidity / small market. The hardest negative class — 18 tokens since 2026-12-13; all 9 false positives at n=100 come from this class. |
 | `rug/collapsed` | rug/dead | Documented insider extraction, scam, or >90% collapse from peak with abandonment. Label source must cite the documented event or objective price/liquidity facts. |
 | `dead` | rug/dead | Objectively dead market at recording time: near-zero reserve/volume, no sell route, impersonation token disavowed, or launch liquidity collapsed to dust. |
 
@@ -41,7 +49,7 @@ Controlled:
   in v2; scoring formulas are unchanged from the 20-token baseline.
 
 **Not controlled (known limitation, stated plainly):** feature values
-for the current 50 tokens were recorded on 2026-12-11/12, *after* their
+for the current 100 tokens were recorded on 2026-12-11/12/13, *after* their
 outcomes were known. A rug token's recorded liquidity/volume already
 reflects the collapse, so the scorer partly "detects" the aftermath,
 not the pre-rug state. Chronological splitting does not cure this
@@ -59,8 +67,9 @@ pre-rug predictive accuracy.**
 
 - The established class is selected from tokens that survived and are
   famous (BONK/WIF/JUP…), which are easier negatives than a random
-  surviving token. The `surviving-low-liquidity` class (4 tokens since 2026-12-12)
-  is the main correction and remains under-represented.
+  surviving token. The `surviving-low-liquidity` class (18 tokens since 2026-12-13)
+  is the main correction and remains under-represented relative to the
+  ≥100 target at n=500.
 - The rug/dead class is selected from documented, notorious collapses,
   which may be easier positives than quiet slow-rugs.
 - Capture pipeline must sample new launches prospectively (discovery
@@ -84,5 +93,7 @@ pre-rug predictive accuracy.**
    select on validation, report test once.
 
 Realistic cost: capture is rate-limited by public RPC/GeckoTerminal;
-the 20→50 expansion took one dedicated round (30 captures). 500 is a multi-session data
+the 20→50 expansion took one dedicated round (30 captures) and
+50→100 another (50 captures, ~15 min at 3-way parallelism with
+rate-limit backoff). 500 is a multi-session data
 program, not a coding task — v2 ships the machinery and says so.

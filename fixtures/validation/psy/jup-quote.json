@@ -1,0 +1,58 @@
+{
+  "status": 200,
+  "body": {
+    "inputMint": "PsyFiqqjiv41G7o5SMRzDJCu4psptThNR2GtfeGHfSq",
+    "inAmount": "60955204481",
+    "outputMint": "So11111111111111111111111111111111111111112",
+    "outAmount": "173294262",
+    "otherAmountThreshold": "168095435",
+    "swapMode": "ExactIn",
+    "slippageBps": 300,
+    "platformFee": null,
+    "priceImpactPct": "0",
+    "routePlan": [
+      {
+        "swapInfo": {
+          "ammKey": "2N8mqURr4HoCtp22b3ZAeQRTutvoc3YphNcRTruzBfYZ",
+          "label": "Meteora DLMM",
+          "inputMint": "PsyFiqqjiv41G7o5SMRzDJCu4psptThNR2GtfeGHfSq",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "inAmount": "60955204481",
+          "outAmount": "9982622",
+          "updateContextSlot": "480598514"
+        },
+        "percent": 100,
+        "bps": null
+      },
+      {
+        "swapInfo": {
+          "ammKey": "DJNtGuBGEQiUCWE8F981M2C3ZghZt2XLD8f2sQdZ6rsZ",
+          "label": "PancakeSwap",
+          "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "outputMint": "So11111111111111111111111111111111111111112",
+          "inAmount": "9982622",
+          "outAmount": "173294262",
+          "updateContextSlot": "480781470"
+        },
+        "percent": 100,
+        "bps": null
+      }
+    ],
+    "contextSlot": 480781470,
+    "timeTaken": 0.001301467,
+    "swapUsdValue": "9.981538352746960634586",
+    "mostReliableAmmsQuoteReport": {
+      "info": {
+        "2N8mqURr4HoCtp22b3ZAeQRTutvoc3YphNcRTruzBfYZ": "9982622",
+        "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU": "9985065",
+        "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "173184809"
+      }
+    },
+    "longtailMarketQuoteReport": null,
+    "useIncurredSlippageForQuoting": null,
+    "useRewards": null,
+    "loadedLongtailToken": false,
+    "instructionVersion": null,
+    "transactionVersion": 0
+  }
+}

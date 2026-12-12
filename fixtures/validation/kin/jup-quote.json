@@ -1,0 +1,61 @@
+{
+  "status": 200,
+  "body": {
+    "inputMint": "kinXdEcpDQeHPEuQnqmUgtYykqKGVFq6CeVX5iAHJq6",
+    "inAmount": "31572",
+    "outputMint": "So11111111111111111111111111111111111111112",
+    "outAmount": "2",
+    "otherAmountThreshold": "2",
+    "swapMode": "ExactIn",
+    "slippageBps": 300,
+    "platformFee": null,
+    "priceImpactPct": "0.3029012901152407449947038052",
+    "routePlan": [
+      {
+        "swapInfo": {
+          "ammKey": "EYfad3jEjJXNHTyXRU3XSmpJ1DTRMfUaYAe5xiPaxqSQ",
+          "label": "Raydium CLMM",
+          "inputMint": "kinXdEcpDQeHPEuQnqmUgtYykqKGVFq6CeVX5iAHJq6",
+          "outputMint": "CPcf58MNikQw2G23kTVWQevRDeFDpdxMH7KkR7Lhpump",
+          "inAmount": "31572",
+          "outAmount": "1410",
+          "updateContextSlot": "480765423"
+        },
+        "percent": 100,
+        "bps": null
+      },
+      {
+        "swapInfo": {
+          "ammKey": "mfx2W3yXS5mKw8qNcLH4QGZMMLM86TRNcHZKaKL9yWb",
+          "label": "Raydium",
+          "inputMint": "CPcf58MNikQw2G23kTVWQevRDeFDpdxMH7KkR7Lhpump",
+          "outputMint": "So11111111111111111111111111111111111111112",
+          "inAmount": "1410",
+          "outAmount": "2",
+          "updateContextSlot": "480772981"
+        },
+        "percent": 100,
+        "bps": null
+      }
+    ],
+    "contextSlot": 480779500,
+    "timeTaken": 0.000108061,
+    "swapUsdValue": "0.0000001151445981556684",
+    "mostReliableAmmsQuoteReport": {
+      "info": {
+        "5USnFxcTieXWDExmK3a6aTiKDG3a16CuyHxtVD4nJETu": "Not found",
+        "mfx2W3yXS5mKw8qNcLH4QGZMMLM86TRNcHZKaKL9yWb": "2",
+        "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "Not used RG: FullLiquidIntermediate, contains ALT: true"
+      }
+    },
+    "longtailMarketQuoteReport": null,
+    "useIncurredSlippageForQuoting": null,
+    "useRewards": null,
+    "loadedLongtailToken": false,
+    "instructionVersion": null,
+    "transactionVersion": 0,
+    "additionalIntermediateTokens": [
+      "CPcf58MNikQw2G23kTVWQevRDeFDpdxMH7KkR7Lhpump"
+    ]
+  }
+}

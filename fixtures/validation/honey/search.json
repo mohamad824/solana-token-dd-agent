@@ -1,0 +1,1964 @@
+{
+  "data": [
+    {
+      "id": "berachain_0x9eb897d400f245e151dafd4c81176397d7798c9c",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "1.0023536681093",
+        "base_token_price_native_currency": "15.0727608323078",
+        "quote_token_price_usd": "1475.09115399582",
+        "quote_token_price_native_currency": "22169.3205838359",
+        "base_token_price_quote_token": "0.0006798927723",
+        "quote_token_price_base_token": "1470.8201656273",
+        "address": "0x9eb897d400f245e151dafd4c81176397d7798c9c",
+        "name": "HONEY / WETH 0.3%",
+        "pool_created_at": "2025-02-06T13:56:38Z",
+        "fdv_usd": "4031011.7814103",
+        "market_cap_usd": "4031011.82241581",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0.009",
+          "h1": "0.009",
+          "h6": "-0.189",
+          "h24": "0.076"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 3,
+            "buyers": 0,
+            "sellers": 1,
+            "unique_traders": 1
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 3,
+            "buyers": 0,
+            "sellers": 1,
+            "unique_traders": 1
+          },
+          "h6": {
+            "buys": 18,
+            "sells": 10,
+            "buyers": 7,
+            "sellers": 1,
+            "unique_traders": 7
+          },
+          "h24": {
+            "buys": 56,
+            "sells": 113,
+            "buyers": 24,
+            "sellers": 55,
+            "unique_traders": 71
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "96.482902185",
+          "h1": "96.482902185",
+          "h6": "1382.0243171131",
+          "h24": "19324.8415935403"
+        },
+        "reserve_in_usd": "113727.6811"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "berachain_0xfcbd14dc51f0a4d49d5e53c2e0950e0bc26d0dce",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "berachain_0x2f6f07cdcf3588944bf4c42ac74ff24bf56e7590",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "kodiak-v3",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "berachain_0x2c4a603a2aa5596287a06886862dc29d56dbc354",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "1.00200699461016",
+        "base_token_price_native_currency": "15.0492254059785",
+        "quote_token_price_usd": "0.066478",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "15.049225406",
+        "quote_token_price_base_token": "0.0664486027",
+        "address": "0x2c4a603a2aa5596287a06886862dc29d56dbc354",
+        "name": "HONEY / WBERA 0.3%",
+        "pool_created_at": "2025-02-06T13:22:41Z",
+        "fdv_usd": "4029617.6178458",
+        "market_cap_usd": "4029617.65883714",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "-0.032",
+          "h6": "-0.709",
+          "h24": "0.45"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 2,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0,
+            "unique_traders": 1
+          },
+          "h6": {
+            "buys": 7,
+            "sells": 14,
+            "buyers": 3,
+            "sellers": 4,
+            "unique_traders": 5
+          },
+          "h24": {
+            "buys": 264,
+            "sells": 227,
+            "buyers": 64,
+            "sellers": 51,
+            "unique_traders": 84
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "66.1036801473",
+          "h6": "655.27266147",
+          "h24": "22790.1702632868"
+        },
+        "reserve_in_usd": "84564.7705"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "berachain_0xfcbd14dc51f0a4d49d5e53c2e0950e0bc26d0dce",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "berachain_0x6969696969696969696969696969696969696969",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "bex",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "berachain_0x545bea6ea7f8fd8dcc5c9a6802a8ebf3dbfc1c6e",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "1.00223308602264",
+        "base_token_price_native_currency": "15.0727608323078",
+        "quote_token_price_usd": "48244.4065161864",
+        "quote_token_price_native_currency": "725643.115262025",
+        "base_token_price_quote_token": "0.00002077158939",
+        "quote_token_price_base_token": "48142.6809152734",
+        "address": "0x545bea6ea7f8fd8dcc5c9a6802a8ebf3dbfc1c6e",
+        "name": "HONEY / WBTC 0.3%",
+        "pool_created_at": "2025-02-06T13:56:44Z",
+        "fdv_usd": "4030526.85490063",
+        "market_cap_usd": "4030526.89590121",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0.074",
+          "h1": "0.074",
+          "h6": "-0.325",
+          "h24": "0.064"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 3,
+            "buyers": 0,
+            "sellers": 1,
+            "unique_traders": 1
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 3,
+            "buyers": 0,
+            "sellers": 1,
+            "unique_traders": 1
+          },
+          "h6": {
+            "buys": 12,
+            "sells": 8,
+            "buyers": 7,
+            "sellers": 5,
+            "unique_traders": 11
+          },
+          "h24": {
+            "buys": 32,
+            "sells": 91,
+            "buyers": 15,
+            "sellers": 62,
+            "unique_traders": 70
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "157.9639566201",
+          "h1": "157.9639566201",
+          "h6": "843.6319349712",
+          "h24": "9878.3531919147"
+        },
+        "reserve_in_usd": "65529.1759"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "berachain_0xfcbd14dc51f0a4d49d5e53c2e0950e0bc26d0dce",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "berachain_0x0555e30da8f98308edb960aa94c0db47230d2b9c",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "kodiak-v3",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "base_0xb7fedaf5149f29a4f97432b610017103e7c006cdbf4c5723ef7234a45602d1c5",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.000011803024592816",
+        "base_token_price_native_currency": "0.00000000807732897422932",
+        "quote_token_price_usd": "1461.0",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.000000008077328974",
+        "quote_token_price_base_token": "123803302.204292",
+        "address": "0xb7fedaf5149f29a4f97432b610017103e7c006cdbf4c5723ef7234a45602d1c5",
+        "name": "HNY / flETH",
+        "pool_created_at": "2025-01-31T19:58:21Z",
+        "fdv_usd": "123487191.0",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "0"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h24": {
+            "buys": 2,
+            "sells": 1,
+            "buyers": 1,
+            "sellers": 1,
+            "unique_traders": 1
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "0.0",
+          "h24": "2337928.5387432"
+        },
+        "reserve_in_usd": "1187124.5772"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "base_0xcfb8191feba5caddc5f218dde77870b67a5cec66",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "base_0x000000000d564d5be76f7f0d28fe52605afc7cf8",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "uniswap-v4-base",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_EPacVgk1JSysXuGhaeg6Ef8N2t4YSHkq5KZu6yr1dQPq",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.00004726574213680348638484372890060240994460727450947791133076998",
+        "base_token_price_native_currency": "0.000000818920930058078",
+        "quote_token_price_usd": "57.717079608560424937142019634078550540223331745",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.0000008189209301",
+        "quote_token_price_base_token": "1221119.11333012",
+        "address": "EPacVgk1JSysXuGhaeg6Ef8N2t4YSHkq5KZu6yr1dQPq",
+        "name": "HONEY / SOL",
+        "pool_created_at": "2025-03-08T08:39:50Z",
+        "fdv_usd": "871898.209863163",
+        "market_cap_usd": "871898.209863162",
+        "price_change_percentage": {
+          "m5": "3.344",
+          "m15": "3.344",
+          "m30": "7.791",
+          "h1": "6.743",
+          "h6": "20.041",
+          "h24": "23.364"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 30,
+            "sells": 30,
+            "buyers": 19,
+            "sellers": 19,
+            "unique_traders": 35
+          },
+          "m15": {
+            "buys": 30,
+            "sells": 30,
+            "buyers": 19,
+            "sellers": 19,
+            "unique_traders": 35
+          },
+          "m30": {
+            "buys": 30,
+            "sells": 38,
+            "buyers": 19,
+            "sellers": 23,
+            "unique_traders": 38
+          },
+          "h1": {
+            "buys": 87,
+            "sells": 203,
+            "buyers": 35,
+            "sellers": 55,
+            "unique_traders": 80
+          },
+          "h6": {
+            "buys": 451,
+            "sells": 471,
+            "buyers": 112,
+            "sellers": 117,
+            "unique_traders": 171
+          },
+          "h24": {
+            "buys": 580,
+            "sells": 581,
+            "buyers": 136,
+            "sellers": 151,
+            "unique_traders": 213
+          }
+        },
+        "volume_usd": {
+          "m5": "581.117796348",
+          "m15": "581.117796348",
+          "m30": "599.5875779714",
+          "h1": "1430.7953257316",
+          "h6": "9966.6548392605",
+          "h24": "14800.4569606276"
+        },
+        "reserve_in_usd": "7786.9687"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_4vMsoUT2BWatFweudnQM1xedRLfJgJ7hswhcpz4xgBTy",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "meteora",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_ENYEHSyduTbFN1xoSEGaLu7c1F8AqKucdscMuV5Yypy2",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.0000469492865534744842073766141761338728975837068",
+        "base_token_price_native_currency": "0.000000809615234574761",
+        "quote_token_price_usd": "57.693991517138210507651221558",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.0000008096152346",
+        "quote_token_price_base_token": "1235154.62320226",
+        "address": "ENYEHSyduTbFN1xoSEGaLu7c1F8AqKucdscMuV5Yypy2",
+        "name": "HONEY / SOL",
+        "pool_created_at": "2026-05-01T00:03:42Z",
+        "fdv_usd": "870708.84427057",
+        "market_cap_usd": "870708.84427057",
+        "price_change_percentage": {
+          "m5": "7.724",
+          "m15": "7.579",
+          "m30": "5.437",
+          "h1": "4.5",
+          "h6": "23.828",
+          "h24": "21.433"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 89,
+            "sells": 184,
+            "buyers": 20,
+            "sellers": 56,
+            "unique_traders": 60
+          },
+          "m15": {
+            "buys": 132,
+            "sells": 227,
+            "buyers": 29,
+            "sellers": 57,
+            "unique_traders": 64
+          },
+          "m30": {
+            "buys": 234,
+            "sells": 275,
+            "buyers": 46,
+            "sellers": 57,
+            "unique_traders": 72
+          },
+          "h1": {
+            "buys": 627,
+            "sells": 732,
+            "buyers": 69,
+            "sellers": 80,
+            "unique_traders": 101
+          },
+          "h6": {
+            "buys": 2908,
+            "sells": 2993,
+            "buyers": 138,
+            "sellers": 154,
+            "unique_traders": 198
+          },
+          "h24": {
+            "buys": 3973,
+            "sells": 4123,
+            "buyers": 199,
+            "sellers": 212,
+            "unique_traders": 303
+          }
+        },
+        "volume_usd": {
+          "m5": "896.0281944037",
+          "m15": "996.8225104424",
+          "m30": "1176.3831219224",
+          "h1": "2862.92871163",
+          "h6": "10293.7108276624",
+          "h24": "13742.6003309073"
+        },
+        "reserve_in_usd": "2278.8169"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_4vMsoUT2BWatFweudnQM1xedRLfJgJ7hswhcpz4xgBTy",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "orca",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_FyBpdNzbXUyMKBE5fyPe1Tf51mfBa3cZWBuQuJuoFqEU",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.000047274450510796085666719175640069679827558611233064089301024175",
+        "base_token_price_native_currency": "0.000000809615234574761",
+        "quote_token_price_usd": "0.0001449879699686397155006010421131473376329061021827107645831281",
+        "quote_token_price_native_currency": "0.00000251023712474393",
+        "base_token_price_quote_token": "0.3225254007",
+        "quote_token_price_base_token": "3.10053099",
+        "address": "FyBpdNzbXUyMKBE5fyPe1Tf51mfBa3cZWBuQuJuoFqEU",
+        "name": "HONEY / NATIX",
+        "pool_created_at": "2026-05-14T19:23:48Z",
+        "fdv_usd": "872058.860742533",
+        "market_cap_usd": "872058.860742532",
+        "price_change_percentage": {
+          "m5": "7.646",
+          "m15": "7.758",
+          "m30": "5.495",
+          "h1": "2.531",
+          "h6": "21.525",
+          "h24": "22.303"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 21,
+            "sells": 11,
+            "buyers": 14,
+            "sellers": 8,
+            "unique_traders": 20
+          },
+          "m15": {
+            "buys": 21,
+            "sells": 12,
+            "buyers": 14,
+            "sellers": 8,
+            "unique_traders": 20
+          },
+          "m30": {
+            "buys": 21,
+            "sells": 32,
+            "buyers": 14,
+            "sellers": 21,
+            "unique_traders": 31
+          },
+          "h1": {
+            "buys": 35,
+            "sells": 70,
+            "buyers": 22,
+            "sellers": 33,
+            "unique_traders": 45
+          },
+          "h6": {
+            "buys": 329,
+            "sells": 338,
+            "buyers": 75,
+            "sellers": 87,
+            "unique_traders": 112
+          },
+          "h24": {
+            "buys": 468,
+            "sells": 403,
+            "buyers": 92,
+            "sellers": 100,
+            "unique_traders": 136
+          }
+        },
+        "volume_usd": {
+          "m5": "171.5941073071",
+          "m15": "171.6566749884",
+          "m30": "208.2572903456",
+          "h1": "310.8525993914",
+          "h6": "2970.3302099804",
+          "h24": "3997.9973339586"
+        },
+        "reserve_in_usd": "6574.862"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_4vMsoUT2BWatFweudnQM1xedRLfJgJ7hswhcpz4xgBTy",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_FRySi8LPkuByB7VPSCCggxpewFUeeJiwEGRKKuhwpKcX",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "meteora-damm-v2",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "bsc_0x8b193ddfad8b7e968e546be470a253cb35adc78a",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.0273679875152964",
+        "base_token_price_native_currency": "0.0000608975935455295",
+        "quote_token_price_usd": "0.0208181105523942",
+        "quote_token_price_native_currency": "0.0000463232027600504",
+        "base_token_price_quote_token": "1.3146239879",
+        "quote_token_price_base_token": "0.7606737814",
+        "address": "0x8b193ddfad8b7e968e546be470a253cb35adc78a",
+        "name": "HONEY / BEE",
+        "pool_created_at": "2026-11-09T01:57:02Z",
+        "fdv_usd": "27367987.52",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "-0.647",
+          "h24": "0.791"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 1,
+            "sells": 4,
+            "buyers": 1,
+            "sellers": 4,
+            "unique_traders": 5
+          },
+          "h24": {
+            "buys": 10,
+            "sells": 51,
+            "buyers": 10,
+            "sellers": 48,
+            "unique_traders": 56
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "521.2658542353",
+          "h24": "6411.6320339436"
+        },
+        "reserve_in_usd": "1480865.7269"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "bsc_0x858fbb73a04f7f9467453b1a462cba421ed1a880",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "bsc_0xdb6f1f098b55e36b036603c8e54663a8d907d6e1",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "pancakeswap_v2",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "berachain_0x610d4f0eca45cb04cc576bed0e547139213720e9",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "1.00935391109992",
+        "base_token_price_native_currency": "15.0045712175003",
+        "quote_token_price_usd": "1.00980278044981",
+        "quote_token_price_native_currency": "15.0586474462377",
+        "base_token_price_quote_token": "0.9964089584",
+        "quote_token_price_base_token": "1.0036039836",
+        "address": "0x610d4f0eca45cb04cc576bed0e547139213720e9",
+        "name": "HONEY / USDC.e 0.05%",
+        "pool_created_at": "2025-02-06T13:56:38Z",
+        "fdv_usd": "4059163.58341769",
+        "market_cap_usd": "4059163.62470958",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "0.658"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h24": {
+            "buys": 8,
+            "sells": 4,
+            "buyers": 5,
+            "sellers": 4,
+            "unique_traders": 8
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "0.0",
+          "h24": "335.69779554"
+        },
+        "reserve_in_usd": "20714.3506"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "berachain_0xfcbd14dc51f0a4d49d5e53c2e0950e0bc26d0dce",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "berachain_0x549943e04f40284185054145c6e4e9568c1d3241",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "kodiak-v3",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "berachain_0xb16ffd445d3c785476f87017b79423ec9057406b",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.99906708641671",
+        "base_token_price_native_currency": "15.015210881415",
+        "quote_token_price_usd": "0.99822806918239",
+        "quote_token_price_native_currency": "15.0492254059785",
+        "base_token_price_quote_token": "0.9977397824",
+        "quote_token_price_base_token": "1.0022653378",
+        "address": "0xb16ffd445d3c785476f87017b79423ec9057406b",
+        "name": "USDC.e / HONEY 0.01%",
+        "pool_created_at": "2025-02-20T19:46:42Z",
+        "fdv_usd": "4185776.88860935",
+        "market_cap_usd": "13457346.3528213",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "-0.256",
+          "h24": "-0.356"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 2,
+            "buyers": 0,
+            "sellers": 1,
+            "unique_traders": 1
+          },
+          "h6": {
+            "buys": 26,
+            "sells": 25,
+            "buyers": 20,
+            "sellers": 14,
+            "unique_traders": 29
+          },
+          "h24": {
+            "buys": 542,
+            "sells": 386,
+            "buyers": 197,
+            "sellers": 137,
+            "unique_traders": 244
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "148.9309305721",
+          "h6": "3772.8013418575",
+          "h24": "55256.4253121186"
+        },
+        "reserve_in_usd": "112741.1128"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "berachain_0x549943e04f40284185054145c6e4e9568c1d3241",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "berachain_0xfcbd14dc51f0a4d49d5e53c2e0950e0bc26d0dce",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "kodiak-v3",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "berachain_0x33c6a8903d2737d3d89fd6e6d13455c8deddc8d9",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "1.00350121967394",
+        "base_token_price_native_currency": "15.074252399472589232148324726",
+        "quote_token_price_usd": "1.0028661419776",
+        "quote_token_price_native_currency": "15.0727608323078",
+        "base_token_price_quote_token": "1.0000989578",
+        "quote_token_price_base_token": "0.999901052",
+        "address": "0x33c6a8903d2737d3d89fd6e6d13455c8deddc8d9",
+        "name": "USD₮0 / HONEY 0.01%",
+        "pool_created_at": "2025-04-02T22:42:59Z",
+        "fdv_usd": "9232860.34144996",
+        "market_cap_usd": "3399607429.34049",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0.039",
+          "m30": "0.124",
+          "h1": "0.051",
+          "h6": "0.215",
+          "h24": "0.108"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 1,
+            "buyers": 0,
+            "sellers": 1,
+            "unique_traders": 1
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 2,
+            "buyers": 0,
+            "sellers": 1,
+            "unique_traders": 1
+          },
+          "m30": {
+            "buys": 1,
+            "sells": 4,
+            "buyers": 1,
+            "sellers": 1,
+            "unique_traders": 2
+          },
+          "h1": {
+            "buys": 4,
+            "sells": 7,
+            "buyers": 4,
+            "sellers": 2,
+            "unique_traders": 6
+          },
+          "h6": {
+            "buys": 27,
+            "sells": 35,
+            "buyers": 19,
+            "sellers": 13,
+            "unique_traders": 29
+          },
+          "h24": {
+            "buys": 444,
+            "sells": 385,
+            "buyers": 164,
+            "sellers": 133,
+            "unique_traders": 224
+          }
+        },
+        "volume_usd": {
+          "m5": "98.5146560195",
+          "m15": "199.5116352522",
+          "m30": "359.7860100434",
+          "h1": "417.2066581842",
+          "h6": "1430.0817284877",
+          "h24": "25942.9658509799"
+        },
+        "reserve_in_usd": "100510.6376"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "berachain_0x779ded0c9e1022225f8e0630b35a9b54be713736",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "berachain_0xfcbd14dc51f0a4d49d5e53c2e0950e0bc26d0dce",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "kodiak-v3",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "eth_0xa5b0f8ca80840c474e1554cf2cd6726ce1284d9d",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.0143796482120766",
+        "base_token_price_native_currency": "0.00000981877412102814",
+        "quote_token_price_usd": "1467.99",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.000009818774121",
+        "quote_token_price_base_token": "101845.707791401",
+        "address": "0xa5b0f8ca80840c474e1554cf2cd6726ce1284d9d",
+        "name": "HOBA / WETH",
+        "pool_created_at": "2023-12-18T21:21:47Z",
+        "fdv_usd": "121668.223704304",
+        "market_cap_usd": "0.0",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0.377",
+          "h24": "-0.04"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 1,
+            "buyers": 0,
+            "sellers": 1,
+            "unique_traders": 1
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 1,
+            "buyers": 0,
+            "sellers": 1,
+            "unique_traders": 1
+          },
+          "h6": {
+            "buys": 1,
+            "sells": 2,
+            "buyers": 1,
+            "sellers": 2,
+            "unique_traders": 3
+          },
+          "h24": {
+            "buys": 1,
+            "sells": 8,
+            "buyers": 1,
+            "sellers": 7,
+            "unique_traders": 8
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "10.7415972144",
+          "h1": "10.7415972144",
+          "h6": "29.5794980867",
+          "h24": "92.3320355745"
+        },
+        "reserve_in_usd": "34334.0004"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "eth_0x25cbb21a9da7c3c63bb77ccca5b2e2482aedb710",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "eth_0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "uniswap_v2",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_AYVX89mhvAPCxPaen1PtASQ86oDmzVGvogacoEa1vHuk",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.0000472464526738720136522306218380634543014609",
+        "base_token_price_native_currency": "0.00000081892101760206",
+        "quote_token_price_usd": "0.08519728783084101559992420020590938270528795",
+        "quote_token_price_native_currency": "0.00147672144042153",
+        "base_token_price_quote_token": "0.0005545534826",
+        "quote_token_price_base_token": "1803.2525831925",
+        "address": "AYVX89mhvAPCxPaen1PtASQ86oDmzVGvogacoEa1vHuk",
+        "name": "HONEY / SJ",
+        "pool_created_at": "2025-12-20T05:06:04Z",
+        "fdv_usd": "871542.382289095",
+        "market_cap_usd": "871542.382289094",
+        "price_change_percentage": {
+          "m5": "7.753",
+          "m15": "7.774",
+          "m30": "5.398",
+          "h1": "2.543",
+          "h6": "21.486",
+          "h24": "22.809"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 21,
+            "sells": 7,
+            "buyers": 17,
+            "sellers": 6,
+            "unique_traders": 20
+          },
+          "m15": {
+            "buys": 22,
+            "sells": 13,
+            "buyers": 18,
+            "sellers": 9,
+            "unique_traders": 22
+          },
+          "m30": {
+            "buys": 22,
+            "sells": 21,
+            "buyers": 18,
+            "sellers": 15,
+            "unique_traders": 25
+          },
+          "h1": {
+            "buys": 41,
+            "sells": 42,
+            "buyers": 25,
+            "sellers": 20,
+            "unique_traders": 32
+          },
+          "h6": {
+            "buys": 230,
+            "sells": 193,
+            "buyers": 48,
+            "sellers": 41,
+            "unique_traders": 56
+          },
+          "h24": {
+            "buys": 528,
+            "sells": 545,
+            "buyers": 62,
+            "sellers": 60,
+            "unique_traders": 77
+          }
+        },
+        "volume_usd": {
+          "m5": "13.0204704218",
+          "m15": "17.6940531685",
+          "m30": "20.3833367193",
+          "h1": "34.0617934986",
+          "h6": "205.1109736757",
+          "h24": "623.608634066"
+        },
+        "reserve_in_usd": "438.7291"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_4vMsoUT2BWatFweudnQM1xedRLfJgJ7hswhcpz4xgBTy",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_FKU35pM9FujrBMkMDXM7QpZ1Xxcfodw64S1rcvY92mCq",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "orca",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "berachain_0x1127f801cb3ab7bdf8923272949aa7dba94b5805",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.066499",
+        "base_token_price_native_currency": "1.0",
+        "quote_token_price_usd": "1.00324186672777",
+        "quote_token_price_native_currency": "15.0727608323078",
+        "base_token_price_quote_token": "0.06634484625",
+        "quote_token_price_base_token": "15.0727608323",
+        "address": "0x1127f801cb3ab7bdf8923272949aa7dba94b5805",
+        "name": "WBERA / HONEY 0.3%",
+        "pool_created_at": "2025-02-06T13:56:38Z",
+        "fdv_usd": "5832740.73256688",
+        "market_cap_usd": "1835.16492312",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "-0.156",
+          "h6": "0.681",
+          "h24": "2.089"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 1,
+            "sells": 5,
+            "buyers": 1,
+            "sellers": 4,
+            "unique_traders": 5
+          },
+          "h6": {
+            "buys": 18,
+            "sells": 35,
+            "buyers": 11,
+            "sellers": 27,
+            "unique_traders": 32
+          },
+          "h24": {
+            "buys": 843,
+            "sells": 934,
+            "buyers": 177,
+            "sellers": 237,
+            "unique_traders": 297
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "78.7437128416",
+          "h6": "1067.3849954859",
+          "h24": "40309.8585710179"
+        },
+        "reserve_in_usd": "50943.2008"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "berachain_0x6969696969696969696969696969696969696969",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "berachain_0xfcbd14dc51f0a4d49d5e53c2e0950e0bc26d0dce",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "kodiak-v3",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_4fqTf4Sf2zsKYqfjwVkMqRZxaGPGSbNB7GMisXN5xSxt",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.000047142065237224145372644750914385519159776738",
+        "base_token_price_native_currency": "0.00000081892101760206",
+        "quote_token_price_usd": "57.693540229578746812905940515",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.0000008189210176",
+        "quote_token_price_base_token": "1221118.98279051",
+        "address": "4fqTf4Sf2zsKYqfjwVkMqRZxaGPGSbNB7GMisXN5xSxt",
+        "name": "HONEY / SOL",
+        "pool_created_at": "2026-10-15T15:26:02Z",
+        "fdv_usd": "869616.775935985",
+        "market_cap_usd": "869616.775935985",
+        "price_change_percentage": {
+          "m5": "7.364",
+          "m15": "7.933",
+          "m30": "5.077",
+          "h1": "5.224",
+          "h6": "21.989",
+          "h24": "21.325"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 20,
+            "sells": 5,
+            "buyers": 12,
+            "sellers": 4,
+            "unique_traders": 16
+          },
+          "m15": {
+            "buys": 21,
+            "sells": 20,
+            "buyers": 12,
+            "sellers": 11,
+            "unique_traders": 21
+          },
+          "m30": {
+            "buys": 21,
+            "sells": 38,
+            "buyers": 12,
+            "sellers": 19,
+            "unique_traders": 26
+          },
+          "h1": {
+            "buys": 34,
+            "sells": 68,
+            "buyers": 19,
+            "sellers": 24,
+            "unique_traders": 35
+          },
+          "h6": {
+            "buys": 179,
+            "sells": 222,
+            "buyers": 56,
+            "sellers": 54,
+            "unique_traders": 74
+          },
+          "h24": {
+            "buys": 260,
+            "sells": 312,
+            "buyers": 71,
+            "sellers": 76,
+            "unique_traders": 101
+          }
+        },
+        "volume_usd": {
+          "m5": "21.7344091952",
+          "m15": "32.8049036984",
+          "m30": "41.526433603",
+          "h1": "74.1223606426",
+          "h6": "351.7063970202",
+          "h24": "719.4077524532"
+        },
+        "reserve_in_usd": "84.2603"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_4vMsoUT2BWatFweudnQM1xedRLfJgJ7hswhcpz4xgBTy",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "orca",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "berachain_0xacfbaa2dd79818c32804c5d79ec63079d1291e83",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.999547671320895",
+        "base_token_price_native_currency": "15.0090852897314",
+        "quote_token_price_usd": "0.066439",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "15.0090852897",
+        "quote_token_price_base_token": "0.06662631204",
+        "address": "0xacfbaa2dd79818c32804c5d79ec63079d1291e83",
+        "name": "HONEY / WBERA",
+        "pool_created_at": "2025-02-06T13:56:43Z",
+        "fdv_usd": "4019727.33509222",
+        "market_cap_usd": "4019727.37598295",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0.069",
+          "h6": "-0.662",
+          "h24": "-0.081"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0,
+            "unique_traders": 1
+          },
+          "h1": {
+            "buys": 2,
+            "sells": 0,
+            "buyers": 2,
+            "sellers": 0,
+            "unique_traders": 2
+          },
+          "h6": {
+            "buys": 5,
+            "sells": 6,
+            "buyers": 5,
+            "sellers": 5,
+            "unique_traders": 10
+          },
+          "h24": {
+            "buys": 106,
+            "sells": 209,
+            "buyers": 62,
+            "sellers": 75,
+            "unique_traders": 109
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.1433557118",
+          "h1": "0.2853051959",
+          "h6": "2.2505943812",
+          "h24": "132.7817039738"
+        },
+        "reserve_in_usd": "447.6532"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "berachain_0xfcbd14dc51f0a4d49d5e53c2e0950e0bc26d0dce",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "berachain_0x6969696969696969696969696969696969696969",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "kodiak-v2",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_ADNTXTwCXwxo9HvHPp3ynPxwPApsPtuvhBMtg1D9CvHN",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.0000472392621997909882566360072172312947978779865",
+        "base_token_price_native_currency": "0.000000818921273775783",
+        "quote_token_price_usd": "57.693540229578746812905940515",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.0000008189212738",
+        "quote_token_price_base_token": "1221118.60080191",
+        "address": "ADNTXTwCXwxo9HvHPp3ynPxwPApsPtuvhBMtg1D9CvHN",
+        "name": "HONEY / SOL",
+        "pool_created_at": "2026-05-01T00:21:37Z",
+        "fdv_usd": "871409.741656848",
+        "market_cap_usd": "871409.741656847",
+        "price_change_percentage": {
+          "m5": "7.65",
+          "m15": "8.164",
+          "m30": "5.538",
+          "h1": "4.657",
+          "h6": "21.958",
+          "h24": "21.454"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 22,
+            "sells": 9,
+            "buyers": 14,
+            "sellers": 7,
+            "unique_traders": 19
+          },
+          "m15": {
+            "buys": 23,
+            "sells": 17,
+            "buyers": 15,
+            "sellers": 10,
+            "unique_traders": 22
+          },
+          "m30": {
+            "buys": 25,
+            "sells": 23,
+            "buyers": 17,
+            "sellers": 13,
+            "unique_traders": 25
+          },
+          "h1": {
+            "buys": 45,
+            "sells": 44,
+            "buyers": 22,
+            "sellers": 19,
+            "unique_traders": 32
+          },
+          "h6": {
+            "buys": 274,
+            "sells": 325,
+            "buyers": 60,
+            "sellers": 67,
+            "unique_traders": 88
+          },
+          "h24": {
+            "buys": 438,
+            "sells": 496,
+            "buyers": 94,
+            "sellers": 98,
+            "unique_traders": 138
+          }
+        },
+        "volume_usd": {
+          "m5": "6.1180286269",
+          "m15": "8.6512232545",
+          "m30": "10.0090450785",
+          "h1": "17.0051030427",
+          "h6": "184.126940522",
+          "h24": "272.4151751958"
+        },
+        "reserve_in_usd": "181.4058"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_4vMsoUT2BWatFweudnQM1xedRLfJgJ7hswhcpz4xgBTy",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "raydium",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "berachain_0x9e4c460645b39628c631003eb9911651d5441dd8",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "1.00217714464884",
+        "base_token_price_native_currency": "15.0781015574885",
+        "quote_token_price_usd": "1.00232352258764",
+        "quote_token_price_native_currency": "15.0727608323078",
+        "base_token_price_quote_token": "1.0003543296",
+        "quote_token_price_base_token": "0.9996457959",
+        "address": "0x9e4c460645b39628c631003eb9911651d5441dd8",
+        "name": "USDe / HONEY 0.05%",
+        "pool_created_at": "2025-02-06T13:57:31Z",
+        "fdv_usd": "9181451.80875857",
+        "market_cap_usd": "4719846518.39481",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "-0.304",
+          "h24": "0.103"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 1,
+            "buyers": 0,
+            "sellers": 1,
+            "unique_traders": 1
+          },
+          "h6": {
+            "buys": 3,
+            "sells": 7,
+            "buyers": 2,
+            "sellers": 3,
+            "unique_traders": 5
+          },
+          "h24": {
+            "buys": 53,
+            "sells": 56,
+            "buyers": 20,
+            "sellers": 21,
+            "unique_traders": 27
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "7.2203948872",
+          "h6": "179.2745142049",
+          "h24": "574.8456509218"
+        },
+        "reserve_in_usd": "583659.9119"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "berachain_0x5d3a1ff2b6bab83b63cd9ad0787074081a52ef34",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "berachain_0xfcbd14dc51f0a4d49d5e53c2e0950e0bc26d0dce",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "kodiak-v3",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_HbSgCfKD1WyS19gUBbn13oAWFvXtZ8CnfGbr35VVTvB5",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.00005945941715304273177149010985788489026407822",
+        "base_token_price_native_currency": "0.0000010282433455302",
+        "quote_token_price_usd": "1.0011193248310189854397142727045051788",
+        "quote_token_price_native_currency": "0.0173560774",
+        "base_token_price_quote_token": "0.00005924399401",
+        "quote_token_price_base_token": "16879.3481382081",
+        "address": "HbSgCfKD1WyS19gUBbn13oAWFvXtZ8CnfGbr35VVTvB5",
+        "name": "HXD / USDC",
+        "pool_created_at": "2023-03-16T02:00:03Z",
+        "fdv_usd": "46050.2284911525",
+        "market_cap_usd": "35604.2941104496",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "-0.082",
+          "h6": "1.293",
+          "h24": "-2.743"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0,
+            "unique_traders": 1
+          },
+          "m15": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0,
+            "unique_traders": 1
+          },
+          "m30": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0,
+            "unique_traders": 1
+          },
+          "h1": {
+            "buys": 4,
+            "sells": 3,
+            "buyers": 4,
+            "sellers": 3,
+            "unique_traders": 7
+          },
+          "h6": {
+            "buys": 15,
+            "sells": 6,
+            "buyers": 9,
+            "sellers": 6,
+            "unique_traders": 15
+          },
+          "h24": {
+            "buys": 46,
+            "sells": 14,
+            "buyers": 27,
+            "sellers": 13,
+            "unique_traders": 38
+          }
+        },
+        "volume_usd": {
+          "m5": "0.008372360914",
+          "m15": "0.008372360914",
+          "m30": "0.008372360914",
+          "h1": "1.0530638352",
+          "h6": "9.3575238499",
+          "h24": "91.2778053901"
+        },
+        "reserve_in_usd": "5058.4175"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_3dgCCb15HMQSA4Pn3Tfii5vRk7aRqTH95LJjxzsG2Mug",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "raydium",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "bsc_0x643d3f1c1fa1a7d5d6bde50bd3fdd1cdd8a85692",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.524115653650191",
+        "base_token_price_native_currency": "0.00115651045217493",
+        "quote_token_price_usd": "452.06",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.001156510452",
+        "quote_token_price_base_token": "864.670092795",
+        "address": "0x643d3f1c1fa1a7d5d6bde50bd3fdd1cdd8a85692",
+        "name": "MOON / WBNB",
+        "pool_created_at": "2021-09-03T15:18:30Z",
+        "fdv_usd": "28659.0472569866",
+        "market_cap_usd": "0.0",
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "1.371"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0,
+            "unique_traders": 1
+          },
+          "h6": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0,
+            "unique_traders": 1
+          },
+          "h24": {
+            "buys": 1,
+            "sells": 5,
+            "buyers": 1,
+            "sellers": 5,
+            "unique_traders": 6
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0851613231",
+          "h6": "0.0851613231",
+          "h24": "18.7210017103"
+        },
+        "reserve_in_usd": "13185.6118"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "bsc_0xe8c93310af068aa50bd7bf0ebfa459df2a02ceba",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "bsc_0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "pancakeswap_v2",
+            "type": "dex"
+          }
+        }
+      }
+    }
+  ]
+}

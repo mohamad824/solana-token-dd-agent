@@ -1,0 +1,41 @@
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": {
+      "slot": 480782019,
+      "apiVersion": "4.5.0-rc.1+cloudbreak0.3.0-dev.gitb16e70f.grpc18.0.0-rc6"
+    },
+    "value": [
+      {
+        "pubkey": "EWQvuvnztvPksEkKewbvZdXiXF4QYsF4m81sqcVrqc2H",
+        "account": {
+          "lamports": 2041283,
+          "data": {
+            "program": "spl-token",
+            "parsed": {
+              "info": {
+                "isNative": false,
+                "mint": "GENEtH5amGSi8kHAtQoezp1XEXwZJ8vcuePYnXdKrMYz",
+                "owner": "EWQvuvnztvPksEkKewbvZdXiXF4QYsF4m81sqcVrqc2H",
+                "state": "initialized",
+                "tokenAmount": {
+                  "amount": "10190156004043430",
+                  "decimals": 9,
+                  "uiAmount": 10190156.00404343,
+                  "uiAmountString": "10190156.00404343"
+                }
+              },
+              "type": "account"
+            },
+            "space": 165
+          },
+          "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "executable": false,
+          "rentEpoch": 18446744073709552000,
+          "space": 165
+        }
+      }
+    ]
+  },
+  "id": 1
+}

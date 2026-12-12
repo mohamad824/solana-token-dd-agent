@@ -1,0 +1,61 @@
+{
+  "status": 200,
+  "body": {
+    "inputMint": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
+    "inAmount": "1425347017",
+    "outputMint": "So11111111111111111111111111111111111111112",
+    "outAmount": "173626362",
+    "otherAmountThreshold": "168417572",
+    "swapMode": "ExactIn",
+    "slippageBps": 300,
+    "platformFee": null,
+    "priceImpactPct": "0.0005764295714870612769196385",
+    "routePlan": [
+      {
+        "swapInfo": {
+          "ammKey": "4gBdoceUxqqcyzgAqkN3wC5FivB34FwFJvTvgdUf6vLz",
+          "label": "Pump.fun Amm",
+          "inputMint": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "inAmount": "1425347017",
+          "outAmount": "10001608",
+          "updateContextSlot": "480778172"
+        },
+        "percent": 100,
+        "bps": null
+      },
+      {
+        "swapInfo": {
+          "ammKey": "8Wk2L1yDovBJifCN1o86X7g7pDcqLau39m6tEsJ9Sheh",
+          "label": "Deriverse",
+          "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "outputMint": "So11111111111111111111111111111111111111112",
+          "inAmount": "10001608",
+          "outAmount": "173626362",
+          "updateContextSlot": "480778414"
+        },
+        "percent": 100,
+        "bps": null
+      }
+    ],
+    "contextSlot": 480778414,
+    "timeTaken": 0.001482976,
+    "swapUsdValue": "10.0031937797395140881526",
+    "mostReliableAmmsQuoteReport": {
+      "info": {
+        "4gBdoceUxqqcyzgAqkN3wC5FivB34FwFJvTvgdUf6vLz": "10001608",
+        "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "173587286",
+        "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU": "10004084"
+      }
+    },
+    "longtailMarketQuoteReport": null,
+    "useIncurredSlippageForQuoting": null,
+    "useRewards": null,
+    "loadedLongtailToken": false,
+    "instructionVersion": null,
+    "transactionVersion": 0,
+    "additionalIntermediateTokens": [
+      "GAV5a9WJVLm9geL9ti8YQGzoxgmN9AGLbkEgANAHaeCy"
+    ]
+  }
+}

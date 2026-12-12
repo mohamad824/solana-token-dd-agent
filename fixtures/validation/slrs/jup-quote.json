@@ -1,0 +1,58 @@
+{
+  "status": 200,
+  "body": {
+    "inputMint": "SLRSSpSLUTP7okbCUBYStWCo1vUgyt775faPqz8HUMr",
+    "inAmount": "111274835488",
+    "outputMint": "So11111111111111111111111111111111111111112",
+    "outAmount": "169837562",
+    "otherAmountThreshold": "164742436",
+    "swapMode": "ExactIn",
+    "slippageBps": 300,
+    "platformFee": null,
+    "priceImpactPct": "0.0209282160647778277164677144",
+    "routePlan": [
+      {
+        "swapInfo": {
+          "ammKey": "7XXKU8oGDbeGrkPyK5yHKzdsrMJtB7J2TMugjbrXEhB5",
+          "label": "Raydium",
+          "inputMint": "SLRSSpSLUTP7okbCUBYStWCo1vUgyt775faPqz8HUMr",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "inAmount": "111274835488",
+          "outAmount": "9792941",
+          "updateContextSlot": "480612178"
+        },
+        "percent": 100,
+        "bps": null
+      },
+      {
+        "swapInfo": {
+          "ammKey": "DJNtGuBGEQiUCWE8F981M2C3ZghZt2XLD8f2sQdZ6rsZ",
+          "label": "PancakeSwap",
+          "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "outputMint": "So11111111111111111111111111111111111111112",
+          "inAmount": "9792941",
+          "outAmount": "169837562",
+          "updateContextSlot": "480781728"
+        },
+        "percent": 100,
+        "bps": null
+      }
+    ],
+    "contextSlot": 480781728,
+    "timeTaken": 0.001427825,
+    "swapUsdValue": "9.7863081697568268177542",
+    "mostReliableAmmsQuoteReport": {
+      "info": {
+        "7XXKU8oGDbeGrkPyK5yHKzdsrMJtB7J2TMugjbrXEhB5": "9792941",
+        "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU": "9795337",
+        "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "169803934"
+      }
+    },
+    "longtailMarketQuoteReport": null,
+    "useIncurredSlippageForQuoting": null,
+    "useRewards": null,
+    "loadedLongtailToken": false,
+    "instructionVersion": null,
+    "transactionVersion": 0
+  }
+}

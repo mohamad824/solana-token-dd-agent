@@ -1,0 +1,58 @@
+{
+  "status": 200,
+  "body": {
+    "inputMint": "MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey",
+    "inAmount": "575426218818",
+    "outputMint": "So11111111111111111111111111111111111111112",
+    "outAmount": "173485031",
+    "otherAmountThreshold": "168280481",
+    "swapMode": "ExactIn",
+    "slippageBps": 300,
+    "platformFee": null,
+    "priceImpactPct": "0.0002716589723793576585346823",
+    "routePlan": [
+      {
+        "swapInfo": {
+          "ammKey": "vjHagYsgZwG9icyFLHu2xWHWdtiS5gfeNzRhDcPt5xq",
+          "label": "Orca V2",
+          "inputMint": "MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey",
+          "outputMint": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+          "inAmount": "575426218818",
+          "outAmount": "122097420",
+          "updateContextSlot": "480775847"
+        },
+        "percent": 100,
+        "bps": null
+      },
+      {
+        "swapInfo": {
+          "ammKey": "8EzbUfvcRT1Q6RL462ekGkgqbxsPmwC5FMLQZhSPMjJ3",
+          "label": "Raydium CLMM",
+          "inputMint": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+          "outputMint": "So11111111111111111111111111111111111111112",
+          "inAmount": "122097420",
+          "outAmount": "173485031",
+          "updateContextSlot": "480778159"
+        },
+        "percent": 100,
+        "bps": null
+      }
+    ],
+    "contextSlot": 480778313,
+    "timeTaken": 0.000793493,
+    "swapUsdValue": "9.9869660423431961690187",
+    "mostReliableAmmsQuoteReport": {
+      "info": {
+        "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "173446037",
+        "ByXmPDEzK68zV2werup4fhhhUPwXDWD1PWBqkXEdbQyi": "170516803",
+        "8EzbUfvcRT1Q6RL462ekGkgqbxsPmwC5FMLQZhSPMjJ3": "173485031"
+      }
+    },
+    "longtailMarketQuoteReport": null,
+    "useIncurredSlippageForQuoting": null,
+    "useRewards": null,
+    "loadedLongtailToken": false,
+    "instructionVersion": null,
+    "transactionVersion": 0
+  }
+}

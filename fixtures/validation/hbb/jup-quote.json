@@ -1,0 +1,75 @@
+{
+  "status": 200,
+  "body": {
+    "inputMint": "HBB111SCo9jkCejsZfz8Ec8nH7T6THF8KEKSnvwT6XK6",
+    "inAmount": "7392012222",
+    "outputMint": "So11111111111111111111111111111111111111112",
+    "outAmount": "173020158",
+    "otherAmountThreshold": "167829554",
+    "swapMode": "ExactIn",
+    "slippageBps": 300,
+    "platformFee": null,
+    "priceImpactPct": "1.0",
+    "routePlan": [
+      {
+        "swapInfo": {
+          "ammKey": "CyrgnWfdQG27mGjGLPh6wQ7i8WiEAWbFahpoXZKfK182",
+          "label": "Raydium",
+          "inputMint": "HBB111SCo9jkCejsZfz8Ec8nH7T6THF8KEKSnvwT6XK6",
+          "outputMint": "USDH1SM1ojwWUga67PGrgFWUHibbjqMvuMaDkRJTgkX",
+          "inAmount": "7392012222",
+          "outAmount": "10020027",
+          "updateContextSlot": "480703369"
+        },
+        "percent": 100,
+        "bps": null
+      },
+      {
+        "swapInfo": {
+          "ammKey": "MARpDPs5A7XiyCWPNH8GsMWPLxmwNn9SBmKvPa9LzgA",
+          "label": "Saber",
+          "inputMint": "USDH1SM1ojwWUga67PGrgFWUHibbjqMvuMaDkRJTgkX",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "inAmount": "10020027",
+          "outAmount": "9967284",
+          "updateContextSlot": "480746288"
+        },
+        "percent": 100,
+        "bps": null
+      },
+      {
+        "swapInfo": {
+          "ammKey": "DJNtGuBGEQiUCWE8F981M2C3ZghZt2XLD8f2sQdZ6rsZ",
+          "label": "PancakeSwap",
+          "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "outputMint": "So11111111111111111111111111111111111111112",
+          "inAmount": "9967284",
+          "outAmount": "173020158",
+          "updateContextSlot": "480781492"
+        },
+        "percent": 100,
+        "bps": null
+      }
+    ],
+    "contextSlot": 480781492,
+    "timeTaken": 0.0004356,
+    "swapUsdValue": "9.9640812010971092177574",
+    "mostReliableAmmsQuoteReport": {
+      "info": {
+        "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "172926325",
+        "963Do8Jw6aKaRB7YLorAGrqAJqhWqVGAStkewfne1SX5": "9967709",
+        "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU": "Not used RG: FullLiquidIntermediate, contains ALT: true",
+        "HB5oKhBBHLpHozdcGVbpDqVPZp7MYryPGBcAPSXzMo7c": "Not found"
+      }
+    },
+    "longtailMarketQuoteReport": null,
+    "useIncurredSlippageForQuoting": null,
+    "useRewards": null,
+    "loadedLongtailToken": false,
+    "instructionVersion": null,
+    "transactionVersion": 0,
+    "additionalIntermediateTokens": [
+      "USDH1SM1ojwWUga67PGrgFWUHibbjqMvuMaDkRJTgkX"
+    ]
+  }
+}

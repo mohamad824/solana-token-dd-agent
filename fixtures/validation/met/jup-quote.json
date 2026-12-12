@@ -1,0 +1,62 @@
+{
+  "status": 200,
+  "body": {
+    "inputMint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+    "inAmount": "62319369",
+    "outputMint": "So11111111111111111111111111111111111111112",
+    "outAmount": "171673790",
+    "otherAmountThreshold": "166523577",
+    "swapMode": "ExactIn",
+    "slippageBps": 300,
+    "platformFee": null,
+    "priceImpactPct": "0.0022776279666346422923697981",
+    "routePlan": [
+      {
+        "swapInfo": {
+          "ammKey": "D8YtN2CJXodE17hhh7zARVKEKbNkPuK4hu31ZjCeNmpL",
+          "label": "Meteora DLMM",
+          "inputMint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "inAmount": "62319369",
+          "outAmount": "9885374",
+          "updateContextSlot": "480778589"
+        },
+        "percent": 100,
+        "bps": null
+      },
+      {
+        "swapInfo": {
+          "ammKey": "8sLbNZoA1cfnvMJLPfp98ZLAnFSYCFApfJKMbiXNLwxj",
+          "label": "Raydium CLMM",
+          "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "outputMint": "So11111111111111111111111111111111111111112",
+          "inAmount": "9885374",
+          "outAmount": "171673790",
+          "updateContextSlot": "480778782"
+        },
+        "percent": 100,
+        "bps": null
+      }
+    ],
+    "contextSlot": 480778783,
+    "timeTaken": 0.002358647,
+    "swapUsdValue": "9.883044316831786193321",
+    "mostReliableAmmsQuoteReport": {
+      "info": {
+        "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU": "9433215",
+        "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "163678635",
+        "D8YtN2CJXodE17hhh7zARVKEKbNkPuK4hu31ZjCeNmpL": "9885374"
+      }
+    },
+    "longtailMarketQuoteReport": null,
+    "useIncurredSlippageForQuoting": null,
+    "useRewards": null,
+    "loadedLongtailToken": false,
+    "instructionVersion": null,
+    "transactionVersion": 0,
+    "additionalIntermediateTokens": [
+      "dropSzfiqaLQvuyw5H1Cci42Sxx5WaKNm9RvvjJtwsF",
+      "icehuuTatbRoRQat6RoxGqBqqGnSvzMuEPz5zAm8ice"
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "status": 200,
+  "body": {
+    "inputMint": "hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux",
+    "inAmount": "5389209246",
+    "outputMint": "So11111111111111111111111111111111111111112",
+    "outAmount": "173113210",
+    "otherAmountThreshold": "167919814",
+    "swapMode": "ExactIn",
+    "slippageBps": 300,
+    "platformFee": null,
+    "priceImpactPct": "0",
+    "routePlan": [
+      {
+        "swapInfo": {
+          "ammKey": "91axdGmMoqQQg2MPUXKxT3bdqX4p2RMLXqZSQgXn2JpM",
+          "label": "Raydium",
+          "inputMint": "hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux",
+          "outputMint": "So11111111111111111111111111111111111111112",
+          "inAmount": "5389209246",
+          "outAmount": "173113210",
+          "updateContextSlot": "480775171"
+        },
+        "percent": 100,
+        "bps": null
+      }
+    ],
+    "contextSlot": 480777423,
+    "timeTaken": 0.001675253,
+    "swapUsdValue": "9.985147984295120616428",
+    "mostReliableAmmsQuoteReport": {
+      "info": {
+        "91axdGmMoqQQg2MPUXKxT3bdqX4p2RMLXqZSQgXn2JpM": "173113210",
+        "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "171150080"
+      }
+    },
+    "longtailMarketQuoteReport": null,
+    "useIncurredSlippageForQuoting": null,
+    "useRewards": null,
+    "loadedLongtailToken": false,
+    "instructionVersion": null,
+    "transactionVersion": 0,
+    "additionalIntermediateTokens": [
+      "mb1eu7TzEc71KxDpsmsKoucSSuuoGLv1drys1oP2jh6"
+    ]
+  }
+}

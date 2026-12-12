@@ -1,0 +1,69 @@
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": {
+      "apiVersion": "4.5.0",
+      "slot": 480780855
+    },
+    "value": {
+      "data": {
+        "parsed": {
+          "info": {
+            "decimals": 9,
+            "extensions": [
+              {
+                "extension": "transferFeeConfig",
+                "state": {
+                  "newerTransferFee": {
+                    "epoch": 731,
+                    "maximumFee": 20000000,
+                    "transferFeeBasisPoints": 200
+                  },
+                  "olderTransferFee": {
+                    "epoch": 731,
+                    "maximumFee": 20000000,
+                    "transferFeeBasisPoints": 200
+                  },
+                  "transferFeeConfigAuthority": "CCeRxvW2bQYYbLxqcjeAZsddjbaeg2ei2tQueewH5ofK",
+                  "withdrawWithheldAuthority": "BKjdDNNNQe3z48Zx9Fjwakz6Mv911NH5h7gooNk1CY3r",
+                  "withheldAmount": 46990198889274
+                }
+              },
+              {
+                "extension": "metadataPointer",
+                "state": {
+                  "authority": "CCeRxvW2bQYYbLxqcjeAZsddjbaeg2ei2tQueewH5ofK",
+                  "metadataAddress": "Ey59PH7Z4BFU4HjyKnyMdWt5GGN76KazTAwQihoUXRnk"
+                }
+              },
+              {
+                "extension": "tokenMetadata",
+                "state": {
+                  "additionalMetadata": [],
+                  "mint": "Ey59PH7Z4BFU4HjyKnyMdWt5GGN76KazTAwQihoUXRnk",
+                  "name": "Launch Coin (Deprecated)",
+                  "symbol": "LAUNCHCOIN",
+                  "updateAuthority": "CCeRxvW2bQYYbLxqcjeAZsddjbaeg2ei2tQueewH5ofK",
+                  "uri": ""
+                }
+              }
+            ],
+            "freezeAuthority": null,
+            "isInitialized": true,
+            "mintAuthority": null,
+            "supply": "998693546319277663"
+          },
+          "type": "mint"
+        },
+        "program": "spl-token-2022",
+        "space": 464
+      },
+      "executable": false,
+      "lamports": 1827290737982,
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "rentEpoch": 18446744073709552000,
+      "space": 464
+    }
+  },
+  "id": 1
+}

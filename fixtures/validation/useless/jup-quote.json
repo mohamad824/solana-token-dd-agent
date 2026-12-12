@@ -1,0 +1,72 @@
+{
+  "status": 200,
+  "body": {
+    "inputMint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+    "inAmount": "128735212",
+    "outputMint": "So11111111111111111111111111111111111111112",
+    "outAmount": "173532916",
+    "otherAmountThreshold": "168326929",
+    "swapMode": "ExactIn",
+    "slippageBps": 300,
+    "platformFee": null,
+    "priceImpactPct": "0.0036615192367182937972598404",
+    "routePlan": [
+      {
+        "swapInfo": {
+          "ammKey": "BT8XLZm2MhXfap4CnWeSPk8BmJQ8CS1A2fsBwUbvx5PY",
+          "label": "Scorch",
+          "inputMint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+          "outputMint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+          "inAmount": "128735212",
+          "outAmount": "9999800",
+          "updateContextSlot": "480778895"
+        },
+        "percent": 100,
+        "bps": null
+      },
+      {
+        "swapInfo": {
+          "ammKey": "H7o7KCr5n3whqcPsPkeCPWrzivKrarqzidD3kt8fijvB",
+          "label": "Deriverse",
+          "inputMint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "inAmount": "9999800",
+          "outAmount": "9996360",
+          "updateContextSlot": "480778893"
+        },
+        "percent": 100,
+        "bps": null
+      },
+      {
+        "swapInfo": {
+          "ammKey": "8Wk2L1yDovBJifCN1o86X7g7pDcqLau39m6tEsJ9Sheh",
+          "label": "Deriverse",
+          "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "outputMint": "So11111111111111111111111111111111111111112",
+          "inAmount": "9996360",
+          "outAmount": "173532916",
+          "updateContextSlot": "480778894"
+        },
+        "percent": 100,
+        "bps": null
+      }
+    ],
+    "contextSlot": 480778895,
+    "timeTaken": 0.002131228,
+    "swapUsdValue": "9.9977016047771969417088",
+    "mostReliableAmmsQuoteReport": {
+      "info": {
+        "Q2sPHPdUWFMg7M7wwrQKLrn619cAucfRsmhVJffodSp": "173118940",
+        "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "173492777",
+        "8sjV1AqBFvFuADBCQHhotaRq5DFFYSjjg1jMyVWMqXvZ": "Not found",
+        "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU": "9995324"
+      }
+    },
+    "longtailMarketQuoteReport": null,
+    "useIncurredSlippageForQuoting": null,
+    "useRewards": null,
+    "loadedLongtailToken": false,
+    "instructionVersion": null,
+    "transactionVersion": 0
+  }
+}
