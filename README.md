@@ -25,6 +25,8 @@ Backtested on 50 established (32 successful + 18 surviving-low-liquidity) vs 50 
 
 **Prospective validation (running):** on 2026-12-13 we locked a 40-token cohort of young pools (keyless GeckoTerminal new + trending feeds, reserve-stratified), recorded each verdict with a UTC timestamp in an append-only, hash-chained capture file (`data/prospective/capture-2026-12-13.jsonl`), and published the outcome-label definition before any outcome was known (`docs/prospective-validation.md`). 27/40 were predicted rug/dead (risk ≥50), 13 surviving. Outcomes are scored 14 Dec (interim) and 15 Dec (primary endpoint) with `npm run prospective:evaluate` — the first pre-rug predictive read, reported whatever it shows.
 
+**Dataset download:** the 100-token labeled set is published as a versioned release — [dataset-v1.0](https://github.com/mohamad824/solana-token-dd-agent/releases/tag/dataset-v1.0) (`manifest.json`, `labels.csv`, `metrics.json`, `dataset-schema.json`), with label definitions, leakage statement, and citation format in [`docs/dataset.md`](docs/dataset.md).
+
 Three interfaces over one core:
 
 | Interface | What it does |

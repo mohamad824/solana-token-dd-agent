@@ -1,5 +1,38 @@
 # Labeled dataset — definitions, leakage, and the path to 500 (v2, P1)
 
+## Download (dataset-v1.0)
+
+Versioned release: https://github.com/mohamad824/solana-token-dd-agent/releases/tag/dataset-v1.0
+
+Assets: `manifest.json` (100 tokens with label, outcome class,
+justification, checkable `labelSource`, recording date), `labels.csv`
+(same labels, flat), `metrics.json` (confusion matrix + precision/recall/F1
+at threshold 50, chronological splits, leakage statement), and
+`dataset-schema.json` (the schema every entry must satisfy). The recorded
+fixtures behind each label live in `fixtures/validation/` in this
+repository; `npm run validate` recomputes every metric from them and
+`npm run dataset:check` enforces the schema.
+
+Headline metrics at n=100, threshold 50: precision 80.0%, recall 72.0%,
+F1 75.8%, FPR 18.0%, accuracy 77.0% (TP 36 / FP 9 / TN 41 / FN 14).
+Features were recorded after outcomes were known, so these are
+descriptive fit on recorded aftermath data — not proven pre-rug
+predictive accuracy (see Leakage below).
+
+## How to cite
+
+```bibtex
+@misc{solana-token-dd-dataset-v1,
+  title        = {Solana Token DD Agent: Labeled Validation Dataset v1.0
+                  (100 tokens)},
+  howpublished = {\url{https://github.com/mohamad824/solana-token-dd-agent/releases/tag/dataset-v1.0}},
+  year         = {2026},
+  note         = {Labels with per-token justification and checkable source;
+                  metrics descriptive, features recorded after outcomes
+                  were known}
+}
+```
+
 Current state (verified 2026-12-13): **100 labeled tokens**
 (32 successful, 20 rug/collapsed, 30 dead, 18 surviving-low-liquidity;
 50 established / 50 rug/dead). Target: ≥500. Gap: **400**. The 50 tokens
