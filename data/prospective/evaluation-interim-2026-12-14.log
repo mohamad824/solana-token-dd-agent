@@ -1,0 +1,113 @@
+
+> solana-token-dd-agent@0.1.0 prospective:evaluate
+> node scripts/evaluate-prospective.mjs --out data/prospective/evaluation-interim-2026-12-14.json
+
+Capture: /home/hatch/workspace/longtail-dd-agent/data/prospective/capture-2026-12-13.jsonl
+Hash chain: OK (42 records, final hash 1d98b0c395ac4c68f28fd43fe06d1c399cd64d0ad5978801e0d1e1a5f7a9057e)
+Cohort: 40 tokens, captured from 2026-12-12T22:36:52.851Z
+Evaluation at 2026-12-13T22:33:24.496Z
+[1/40] GRAVE risk=77 -> rug/dead (no-sell-route-and-thin) reserve=$571 vol24h=$125 route=no-route
+[2/40] burning risk=85 -> rug/dead (reserve<500, no-sell-route-and-thin) reserve=$3 vol24h=$233 route=no-route
+  [pace] GeckoTerminal 429, backing off 15s
+[3/40] wApe risk=70 -> rug/dead (no-sell-route-and-thin) reserve=$2232 vol24h=$117 route=no-route
+[4/40] police risk=77 -> rug/dead (reserve<500, no-sell-route-and-thin) reserve=$291 vol24h=$249 route=no-route
+[5/40] TOAD risk=83 -> rug/dead (reserve<500, volume24h<100-and-reserve<2000, no-sell-route-and-thin) reserve=$177 vol24h=$71 route=no-route
+  [pace] GeckoTerminal 429, backing off 15s
+[6/40] WILDBRAI risk=83 -> rug/dead (volume24h<100-and-reserve<2000, no-sell-route-and-thin) reserve=$580 vol24h=$15 route=no-route
+[7/40] INUX risk=77 -> rug/dead (reserve<500, no-sell-route-and-thin) reserve=$205 vol24h=$210 route=no-route
+[8/40] fg risk=68 -> rug/dead (reserve<500, volume24h<100-and-reserve<2000, no-sell-route-and-thin) reserve=$167 vol24h=$61 route=no-route
+  [pace] GeckoTerminal 429, backing off 15s
+[9/40] CLAUDIA risk=56 -> surviving reserve=$1285 vol24h=$1100 route=route
+[10/40] NHLP risk=75 -> rug/dead (no-sell-route-and-thin) reserve=$3112 vol24h=$277 route=no-route
+  [pace] GeckoTerminal 429, backing off 15s
+[11/40] CLAUDIA risk=56 -> surviving reserve=$1282 vol24h=$1585 route=route
+[12/40] F risk=87 -> rug/dead (no-sell-route-and-thin) reserve=$2141 vol24h=$79 route=no-route
+  [pace] GeckoTerminal 429, backing off 15s
+[13/40] FROGY risk=87 -> rug/dead (volume24h<100-and-reserve<2000, no-sell-route-and-thin) reserve=$1075 vol24h=$62 route=no-route
+[14/40] wApe risk=54 -> rug/dead (no-sell-route-and-thin) reserve=$1682 vol24h=$924 route=no-route
+[15/40] GMAX risk=100 -> rug/dead (volume24h<100-and-reserve<2000, no-sell-route-and-thin) reserve=$1283 vol24h=$0 route=no-route
+  [pace] GeckoTerminal 429, backing off 15s
+[16/40] GET risk=98 -> rug/dead (no-sell-route-and-thin) reserve=$104442196 vol24h=$0 route=no-route
+[17/40] LaMisery risk=81 -> rug/dead (volume24h<100-and-reserve<2000, no-sell-route-and-thin) reserve=$1759 vol24h=$15 route=no-route
+[18/40] GROKAMI risk=68 -> rug/dead (volume24h<100-and-reserve<2000) reserve=$1280 vol24h=$0 route=route
+  [pace] GeckoTerminal 429, backing off 15s
+[19/40] KRA risk=51 -> surviving reserve=$1273 vol24h=$1743 route=route
+[20/40] DICE risk=87 -> rug/dead (volume24h<100-and-reserve<2000, no-sell-route-and-thin) reserve=$1607 vol24h=$39 route=no-route
+[21/40] burning risk=75 -> rug/dead (no-sell-route-and-thin) reserve=$4281 vol24h=$334 route=no-route
+  [pace] GeckoTerminal 429, backing off 15s
+[22/40] LaMisery risk=87 -> rug/dead (volume24h<100-and-reserve<2000, no-sell-route-and-thin) reserve=$1739 vol24h=$15 route=no-route
+[23/40] TOMODACHI risk=87 -> rug/dead (no-sell-route-and-thin) reserve=$2066 vol24h=$21 route=no-route
+  [pace] GeckoTerminal 429, backing off 15s
+[24/40] FOMOCAT risk=81 -> rug/dead (volume24h<100-and-reserve<2000, no-sell-route-and-thin) reserve=$1028 vol24h=$16 route=no-route
+[25/40] Fly risk=82 -> rug/dead (reserve<500, no-sell-route-and-thin) reserve=$0 vol24h=$77558 route=no-route
+[26/40] BABYPEPE risk=45 -> rug/dead (reserve<500, reserve-fell>=90%-and<5000) reserve=$0 vol24h=$55024 route=route
+  [pace] GeckoTerminal 429, backing off 15s
+[27/40] PULSE risk=46 -> surviving reserve=$2981 vol24h=$71692 route=route
+[28/40] Krillion risk=47 -> surviving reserve=$26489 vol24h=$369919 route=route
+[29/40] パンチ risk=42 -> surviving reserve=$26426 vol24h=$51164 route=route
+  [pace] GeckoTerminal 429, backing off 15s
+[30/40] WDOG risk=47 -> surviving reserve=$6730 vol24h=$16403 route=route
+[31/40] BROCKEN risk=68 -> rug/dead (no-sell-route-and-thin) reserve=$5012 vol24h=$14 route=no-route
+[32/40] モエ risk=47 -> surviving reserve=$13846 vol24h=$60552 route=route
+  [pace] GeckoTerminal 429, backing off 15s
+[33/40] QEPE risk=22 -> surviving reserve=$133047 vol24h=$182801 route=route
+[34/40] MOONCAT risk=35 -> surviving reserve=$69752 vol24h=$226491 route=route
+  [pace] GeckoTerminal 429, backing off 15s
+[35/40] AUGER risk=66 -> rug/dead (reserve<500) reserve=$1 vol24h=$1888 route=route
+[36/40] ADAM risk=41 -> surviving reserve=$48823 vol24h=$636104 route=route
+[37/40] TA risk=29 -> surviving reserve=$68375 vol24h=$982741 route=route
+  [pace] GeckoTerminal 429, backing off 15s
+[38/40] BEAT risk=25 -> surviving reserve=$134162 vol24h=$5956403 route=route
+[39/40] NOAF risk=18 -> surviving reserve=$958071 vol24h=$100892 route=route
+[40/40] CALYPSO risk=41 -> surviving reserve=$178634 vol24h=$2532798 route=route
+
+| Token | Capture risk | Predicted | Outcome | Reserve now | Vol 24h | Route |
+|---|---|---|---|---|---|---|
+| GRAVE | 77 | predicted-rug/dead | rug/dead (no-sell-route-and-thin) | $571 | $125 | no-route |
+| burning | 85 | predicted-rug/dead | rug/dead (reserve<500, no-sell-route-and-thin) | $3 | $233 | no-route |
+| wApe | 70 | predicted-rug/dead | rug/dead (no-sell-route-and-thin) | $2232 | $117 | no-route |
+| police | 77 | predicted-rug/dead | rug/dead (reserve<500, no-sell-route-and-thin) | $291 | $249 | no-route |
+| TOAD | 83 | predicted-rug/dead | rug/dead (reserve<500, volume24h<100-and-reserve<2000, no-sell-route-and-thin) | $177 | $71 | no-route |
+| WILDBRAI | 83 | predicted-rug/dead | rug/dead (volume24h<100-and-reserve<2000, no-sell-route-and-thin) | $580 | $15 | no-route |
+| INUX | 77 | predicted-rug/dead | rug/dead (reserve<500, no-sell-route-and-thin) | $205 | $210 | no-route |
+| fg | 68 | predicted-rug/dead | rug/dead (reserve<500, volume24h<100-and-reserve<2000, no-sell-route-and-thin) | $167 | $61 | no-route |
+| CLAUDIA | 56 | predicted-rug/dead | surviving | $1285 | $1100 | route |
+| NHLP | 75 | predicted-rug/dead | rug/dead (no-sell-route-and-thin) | $3112 | $277 | no-route |
+| CLAUDIA | 56 | predicted-rug/dead | surviving | $1282 | $1585 | route |
+| F | 87 | predicted-rug/dead | rug/dead (no-sell-route-and-thin) | $2141 | $79 | no-route |
+| FROGY | 87 | predicted-rug/dead | rug/dead (volume24h<100-and-reserve<2000, no-sell-route-and-thin) | $1075 | $62 | no-route |
+| wApe | 54 | predicted-rug/dead | rug/dead (no-sell-route-and-thin) | $1682 | $924 | no-route |
+| GMAX | 100 | predicted-rug/dead | rug/dead (volume24h<100-and-reserve<2000, no-sell-route-and-thin) | $1283 | $0 | no-route |
+| GET | 98 | predicted-rug/dead | rug/dead (no-sell-route-and-thin) | $104442196 | $0 | no-route |
+| LaMisery | 81 | predicted-rug/dead | rug/dead (volume24h<100-and-reserve<2000, no-sell-route-and-thin) | $1759 | $15 | no-route |
+| GROKAMI | 68 | predicted-rug/dead | rug/dead (volume24h<100-and-reserve<2000) | $1280 | $0 | route |
+| KRA | 51 | predicted-rug/dead | surviving | $1273 | $1743 | route |
+| DICE | 87 | predicted-rug/dead | rug/dead (volume24h<100-and-reserve<2000, no-sell-route-and-thin) | $1607 | $39 | no-route |
+| burning | 75 | predicted-rug/dead | rug/dead (no-sell-route-and-thin) | $4281 | $334 | no-route |
+| LaMisery | 87 | predicted-rug/dead | rug/dead (volume24h<100-and-reserve<2000, no-sell-route-and-thin) | $1739 | $15 | no-route |
+| TOMODACHI | 87 | predicted-rug/dead | rug/dead (no-sell-route-and-thin) | $2066 | $21 | no-route |
+| FOMOCAT | 81 | predicted-rug/dead | rug/dead (volume24h<100-and-reserve<2000, no-sell-route-and-thin) | $1028 | $16 | no-route |
+| Fly | 82 | predicted-rug/dead | rug/dead (reserve<500, no-sell-route-and-thin) | $0 | $77558 | no-route |
+| BABYPEPE | 45 | predicted-surviving | rug/dead (reserve<500, reserve-fell>=90%-and<5000) | $0 | $55024 | route |
+| PULSE | 46 | predicted-surviving | surviving | $2981 | $71692 | route |
+| Krillion | 47 | predicted-surviving | surviving | $26489 | $369919 | route |
+| パンチ | 42 | predicted-surviving | surviving | $26426 | $51164 | route |
+| WDOG | 47 | predicted-surviving | surviving | $6730 | $16403 | route |
+| BROCKEN | 68 | predicted-rug/dead | rug/dead (no-sell-route-and-thin) | $5012 | $14 | no-route |
+| モエ | 47 | predicted-surviving | surviving | $13846 | $60552 | route |
+| QEPE | 22 | predicted-surviving | surviving | $133047 | $182801 | route |
+| MOONCAT | 35 | predicted-surviving | surviving | $69752 | $226491 | route |
+| AUGER | 66 | predicted-rug/dead | rug/dead (reserve<500) | $1 | $1888 | route |
+| ADAM | 41 | predicted-surviving | surviving | $48823 | $636104 | route |
+| TA | 29 | predicted-surviving | surviving | $68375 | $982741 | route |
+| BEAT | 25 | predicted-surviving | surviving | $134162 | $5956403 | route |
+| NOAF | 18 | predicted-surviving | surviving | $958071 | $100892 | route |
+| CALYPSO | 41 | predicted-surviving | surviving | $178634 | $2532798 | route |
+
+### Prospective confusion matrix at risk threshold 50
+|  | Actual rug/dead | Actual surviving |
+|---|---|---|
+| **Predicted rug (≥50)** | TP 24 | FP 3 |
+| **Predicted surviving (<50)** | FN 1 | TN 12 |
+Precision 88.9% · Recall 96.0% · F1 92.3% · False-positive rate 20.0% · Accuracy 90.0% (scored n=40, indeterminate=0, no-verdict=0)
+Wrote /home/hatch/workspace/longtail-dd-agent/data/prospective/evaluation-interim-2026-12-14.json

@@ -107,7 +107,7 @@ const data = {
     fpr: "18.0%",
     accuracy: "77.0%",
     tp: 36, fp: 9, tn: 41, fn: 14,
-    note: "Chronological split test precision 88.9% / recall 61.5% (n=20). Features recorded after outcomes were known — descriptive, not proven pre-rug predictive accuracy. Labeled set 100/500 toward target. All 9 false positives are the surviving-low-liquidity class; 11 of the 14 misses are post-collapse zombies.",
+    note: "Chronological split test precision 88.9% / recall 61.5% (n=20). Features recorded after outcomes were known — descriptive, not proven pre-rug predictive accuracy. Labeled set 100/500 toward target. All 9 false positives are the surviving-low-liquidity class; 11 of the 14 misses are post-collapse zombies. Prospective 48h endpoint (40 young tokens locked 2026-12-13 before outcomes, scored 2026-12-15): TP 27 / FP 0 / FN 1 / TN 12 — precision 100.0%, recall 96.4%, F1 98.2%; one cohort, 70% rug/dead base rate, see docs/prospective-validation.md.",
   },
   stressRecorded: {
     label: "Recorded live verification, 2026-12-12 — BONK, Jupiter sell quotes (simulated, not guaranteed execution)",

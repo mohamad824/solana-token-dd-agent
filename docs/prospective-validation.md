@@ -1,12 +1,13 @@
 # Prospective validation — cohort captured 2026-12-13
 
-The retrospective validation (50 labeled tokens, `npm run validate`) records
-features **after** outcomes were known. This document pre-registers the
-prospective counterpart: verdicts on a cohort of new/young tokens are locked
-in an append-only, hash-chained capture file **before** anyone knows which
-tokens survive, and the outcome definition below was fixed at capture time.
-Scoring happens on 2026-12-14 (interim, ~24h after capture) and 2026-12-15
-(primary endpoint, ~48h), both WIB.
+The retrospective validation (100 labeled tokens, `npm run validate`;
+precision 80.0%, recall 72.0%, F1 75.8% at threshold 50) records features
+**after** outcomes were known. This document pre-registers the prospective
+counterpart: verdicts on a cohort of new/young tokens are locked in an
+append-only, hash-chained capture file **before** anyone knows which tokens
+survive, and the outcome definition below was fixed at capture time. Scoring
+ran on 2026-12-14 (interim, ~24h after capture) and 2026-12-15 (primary
+endpoint, ~48h), both WIB; results are at the end of this document.
 
 This is validation bookkeeping, not a price prediction: the capture records
 the agent's structural risk verdict, and evaluation labels whether a live,
@@ -161,3 +162,46 @@ hash: `1d98b0c395ac4c68f28fd43fe06d1c399cd64d0ad5978801e0d1e1a5f7a9057e`
   selection at $5–25k / $25–100k discovery reserve. GeckoTerminal returned
   29 HTTP 429s during capture despite ≥2.6s pacing; all were absorbed by
   backoff (270 calls total).
+
+## Results
+
+### Interim — ~24h (evaluated 2026-12-13T22:33:24Z)
+
+TP 24 · FP 3 · FN 1 · TN 12 — **precision 88.9%, recall 96.0%, F1 92.3%,
+false-positive rate 20.0%, accuracy 90.0%** (scored n=40, indeterminate 0,
+no-verdict 0; 25 rug/dead, 15 surviving). Full output:
+`data/prospective/evaluation-interim-2026-12-14.json` / `.log`.
+
+### Primary endpoint — ~48h (evaluated 2026-12-14T22:33:58Z)
+
+Run exactly as pre-registered: `npm run prospective:evaluate`, hash chain
+verified OK (42 records, final hash
+`1d98b0c395ac4c68f28fd43fe06d1c399cd64d0ad5978801e0d1e1a5f7a9057e`).
+Full per-token output: `data/prospective/evaluation-endpoint-2026-12-15.log`.
+
+|  | Actual rug/dead | Actual surviving |
+|---|---|---|
+| **Predicted rug (≥50)** | TP 27 | FP 0 |
+| **Predicted surviving (<50)** | FN 1 | TN 12 |
+
+**Precision 100.0% · Recall 96.4% · F1 98.2% · False-positive rate 0.0% ·
+Accuracy 97.5%** (scored n=40, indeterminate 0, no-verdict 0). Outcome base
+rate: 28/40 rug/dead (70%), 12/40 surviving.
+
+- Every token predicted rug/dead (27/27) was rug/dead at 48h, including the
+  3 interim false positives (two CLAUDIA pools, risk 56 each, and KRA,
+  risk 51), which still had a sell route and >$1k reserve at 24h but read $0 24h
+  volume and <$2k reserve at 48h.
+- The single miss is BABYPEPE (capture risk 45, predicted surviving): reserve
+  fell to $0 by the endpoint. No other predicted-surviving token died.
+- All 28 rug/dead tokens read $0 24h volume at the endpoint (the 24h window
+  no longer covers launch day); labels also fired on reserve and sell-route
+  clauses as pre-registered, with no post-hoc changes. GET's inconsistent
+  $104M pool reserve (noted at capture) labeled rug/dead via the
+  no-sell-route + zero-volume clause, applied as written.
+- Interpretation limits stand as pre-registered above: one cohort, n=40,
+  minutes-old-launch feed bias, 70% base rate, 48h horizon. These numbers
+  say the structural risk score separated 48h market death from survival in
+  this cohort; they are not a guarantee for the next cohort, and the
+  retrospective 100-token metrics (precision 80.0%, recall 72.0%, F1 75.8%)
+  remain the harder, surviving-low-liquidity-inclusive read.
